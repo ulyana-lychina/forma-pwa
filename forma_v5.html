@@ -192,6 +192,7 @@ const EXERCISES = {
   band_pulldown:{name:'Пуловер с резинкой',cat:'spine',eq:'band',knee:'low',flute:'low',alts:['lat_pulldown'],note:'Прямые руки'},
   superman:{name:'Лодочка',cat:'core',eq:'body',knee:'low',flute:'low',alts:['superman'],note:'Не запрокидывай голову'},
   dead_bug:{name:'Мёртвый жук',cat:'core',eq:'body',knee:'low',flute:'low',alts:['plank'],note:'Подкрути таз чуть на себя. Дыши ровно.'},
+  cat_cow:{name:'Кошка-корова',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['cat_cow'],note:'10 медленных повторов'},
   goblet_squat:{name:'Кубковые приседания',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['bodyweight_squat'],note:'Поддерживающий объём'},
   leg_press:{name:'Жим ногами',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['goblet_squat'],note:'Пятки не отрывать, колени ровно',cheat:'Стопы на ширине плеч, поясница прижата к спинке. Не разгибай колени в «замок» до упора вверху.'},
   rdl:{name:'Румынская тяга с гантелями',cat:'legs',eq:'gym',knee:'low',flute:'low',alts:['glute_bridge'],note:'Спина ровная, движение от таза',cheat:'Таз назад, гантели скользят близко к ногам, колени чуть согнуты. Опускай до лёгкого натяжения сзади бедра.'},
@@ -236,8 +237,7 @@ const EXERCISES = {
 
 const MODES = {
   gym:{name:'Зал',icon:'🏋️',version:'V1',desc:'Обычная неделя в DDX'},
-  dorm:{name:'Общежитие',icon:'🏠',version:'V3',desc:'Дом / учёба — вес тела и резинка'},
-  light:{name:'Форс-мажор',icon:'🚨',version:'V2',desc:'Лёгкая неделя, 2×30 мин'}
+  home:{name:'Дом',icon:'🏠',version:'V3',desc:'Дома / в комнате — вес тела и резинка'}
 };
 
 const GROUP_TEMPLATES = {
@@ -331,7 +331,7 @@ const TEMPLATES = {
     E('shoulder_mobility',1,'5 мин',0,'Плечи и кисти'),
     E('calf_stretch',1,'5 мин',0,'Икры и задняя поверхность бедра')
   ],'—','При плохом самочувствии — только мобильность'),
-  'V3-Mon':T('V3','Mon','Общежитие А','Спина, хват, кор',38,[
+  'V3-Mon':T('V3','Mon','Дом А','Спина, хват, кор',38,[
     E('band_row',3,'12-15',60,'К поясу, лопатки вместе'),
     E('band_face_pull',3,'12-15',60,'Локти на уровне плеч'),
     E('table_row',3,'8-12',75,'Корпус ровный'),
@@ -342,14 +342,14 @@ const TEMPLATES = {
   'V3-Tue':T('V3','Tue','Прогулка / лестница','Кардио',30,[
     E('brisk_walk',1,'20 мин',0,'Или лестница 15 мин')
   ],'—','1 прогулка / лестница на неделе'),
-  'V3-Wed':T('V3','Wed','Общежитие Б','Ноги, плечи, баланс',38,[
+  'V3-Wed':T('V3','Wed','Дом Б','Ноги, плечи, баланс',38,[
     E('reverse_lunge',3,'8-10',75,'Колено не уходит за носок'),
     E('glute_bridge_one',3,'10-12',60,'Таз ровный'),
     E('incline_pushup',3,'10-12',75,'Корпус ровный'),
     E('band_lateral',3,'12-15',60,'Мягкий контроль'),
     E('folding',1,'5-7 мин',0,'Без боли')
   ],'—','Без зала. «Домик» временно отложи до адаптации плеч.'),
-  'V3-Fri':T('V3','Fri','Общежитие В','Калистеника, статика',33,[
+  'V3-Fri':T('V3','Fri','Дом В','Калистеника, статика',33,[
     E('band_pushdown',3,'12-15',60,'Безопасная замена брусьев'),
     E('band_row',3,'12',60,'Одной рукой'),
     E('wall_sit',3,'25-40 сек',60,'Бёдра параллельно полу'),
@@ -357,6 +357,52 @@ const TEMPLATES = {
     E('l_sit_prep',3,'8-10 сек',60,'Упор руками или на предплечьях')
   ],'—','Короткая силовая')
 };
+
+const FORCE_TEMPLATES = {
+  'F-GYM-1':{id:'F-GYM-1',v:'F',day:'',location:'gym',name:'Короткий круг на всё тело',focus:'Форс-мажор · зал',dur:25,exercises:[
+    E('lat_pulldown',2,'10-12',50,'Лёгкий вес; нейтральный хват при усталости кистей'),
+    E('leg_press',2,'10-12',50,'Или приседания с гантелью'),
+    E('incline_pushup',2,'8-10',50,'Или разгибание на трицепс с резинкой/блоком'),
+    E('face_pull',2,'12',50,'Спокойно, без рывка'),
+    E('plank',2,'20-30 сек',50,'Или «мёртвый жук» 8 на сторону')
+  ],'Разминка: 3 мин быстрый шаг на дорожке или эллипсе','2 круга, отдых между упражнениями 45–60 сек, не чаще 1–2 раз в неделю'},
+  'F-GYM-2':{id:'F-GYM-2',v:'F',day:'',location:'gym',name:'Кардио и растяжка',focus:'Форс-мажор · зал',dur:25,exercises:[
+    E('bike',1,'15-20 мин',0,'Велотренажёр, эллипс или быстрый шаг с небольшим наклоном'),
+    E('thoracic_mobility',1,'2-3 мин',0,'Растяжка грудного отдела'),
+    E('neck_mobility',1,'1-2 мин',0,'Мягкие наклоны'),
+    E('calf_stretch',1,'2 мин',0,'Икры')
+  ],'—','Если колени спокойны — 1 мин лёгкого бега / 2 мин шага; если реагируют — только вело или эллипс'},
+  'F-GYM-3':{id:'F-GYM-3',v:'F',day:'',location:'gym',name:'Ноги и кор',focus:'Форс-мажор · зал',dur:30,exercises:[
+    E('leg_press',2,'12',60,'Спокойно'),
+    E('rdl',2,'12',60,'Лёгкие гантели; при усталом хвате — ремни или ягодичный мостик 2×15'),
+    E('calf_raise',2,'15',45,'Подъёмы на носки'),
+    E('plank',2,'20-30 сек',45,'Или «мёртвый жук» 2×20–30 сек'),
+    E('band_row',2,'12-15',60,'Если это единственная тренировка недели'),
+    E('face_pull',2,'12-15',60,'Если это единственная тренировка недели')
+  ],'—','Разносить с тяжёлыми ногами и бегом минимум на 24 часа'},
+  'F-HOME-1':{id:'F-HOME-1',v:'F',day:'',location:'home',name:'Скакалка (интервалы)',focus:'Форс-мажор · дом',dur:15,exercises:[
+    E('jump_rope',4,'20-30 сек',40,'3–4 раунда; мягкое покрытие и приземление'),
+    E('calf_stretch',1,'2-3 мин',0,'Икры и задняя поверхность бедра')
+  ],'Разминка: 2 мин (голеностоп, колени, плечи, кисти)','Не в день тяжёлой спины/хвата; при реакции колен или кистей — замена на быстрый шаг, лестницу или вело'},
+  'F-HOME-2':{id:'F-HOME-2',v:'F',day:'',location:'home',name:'Мобильность и осанка',focus:'Форс-мажор · дом',dur:15,exercises:[
+    E('cat_cow',1,'10 повторов',0,'Медленно'),
+    E('thoracic_mobility',1,'8 на сторону',0,'Раскрытие грудного отдела лёжа на боку или у стены'),
+    E('neck_mobility',1,'5 мин',0,'Мягкие наклоны и повороты, без резкого запрокидывания'),
+    E('band_external_rotation',2,'12',30,'Или «ангел у стены» в комфортной амплитуде'),
+    E('hand_open_close',1,'1-2 мин',0,'Раскрытие–сжатие кистей и растяжка предплечий')
+  ],'—','Спокойно, без боли'},
+  'F-HOME-3':{id:'F-HOME-3',v:'F',day:'',location:'home',name:'Домашний круг с резинкой',focus:'Форс-мажор · дом',dur:25,exercises:[
+    E('bodyweight_squat',2,'12-15',50,'Комфортный темп'),
+    E('incline_pushup',2,'8-12',50,'От устойчивой опоры, запястья нейтрально'),
+    E('band_row',2,'12-15',50,'Или горизонтальные подтягивания под столом 8–12'),
+    E('band_face_pull',2,'12-15',50,'Локти на уровне плеч'),
+    E('dead_bug',2,'8 на сторону',50,'Поясница прижата'),
+    E('superman',2,'10-12',50,'Маленькая амплитуда, рёбра вниз, голову не запрокидывать'),
+    E('wall_sit',2,'20-30 сек',50,'Только если колени спокойны')
+  ],'—','2 круга, отдых 45–60 сек'}
+};
+
+const ALL_TEMPLATES = Object.assign({}, TEMPLATES, FORCE_TEMPLATES);
 
 // ============ UTILS ============
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -397,6 +443,21 @@ function dateForWeekDay(week, day){
   d.setDate(d.getDate()+offset);
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
+function templateIdForDate(dateStr, day){
+  const ov=state.dayOverrides[dateStr];
+  if(ov){
+    if(ov.force&&ALL_TEMPLATES[ov.force])return ov.force;
+    if(ov.mode&&MODES[ov.mode])return `${MODES[ov.mode].version}-${day}`;
+  }
+  const w=weekOfDate(state,dateStr);
+  const m=weekMode(w);
+  return `${MODES[m].version}-${day}`;
+}
+function getTemplateForDate(dateStr, day){
+  const id=templateIdForDate(dateStr,day);
+  return ALL_TEMPLATES[id]||null;
+}
+function getTodayTemplate(){return getTemplateForDate(todayStr(), todayDay());}
 function exRepsIsTime(reps){return /сек|мин|—/.test(reps);}
 function feelLabel(v){
   if(!v)return '—';
@@ -410,8 +471,9 @@ const SKEY='forma_session_v3';
 function defaultState(){return{
   startDate:todayStr(),
   weekMode:{},
+  dayOverrides:{},
   groupDays:{},
-  flags:{afterFlute:false,snow:false,knees:false},
+  flags:{snow:false,knees:false},
   sessions:[],
   benchmarks:{hangSec:[],pushups:[],plankSec:[]},
   weights:[],
@@ -430,9 +492,9 @@ let progTab='stats';
 let libFilter={cat:'all',eq:'all',knee:false,flute:false};
 let timer={active:false,endAt:0,total:0,id:null};
 let modalData=null;
-let photoCache={}; // id -> objectURL for display
+let photoCache={};
 let compareMode=false;
-let compareSel=[]; // up to 2 photo ids
+let compareSel=[];
 let deferredInstallPrompt=null;
 
 function migrateState(s){
@@ -448,6 +510,7 @@ function migrateState(s){
     if(sess.isGroup===undefined)sess.isGroup=false;
   });
   if(!s.weekMode)s.weekMode={};
+  if(!s.dayOverrides)s.dayOverrides={};
   if(!s.groupDays)s.groupDays={};
   if(!s.benchmarks)s.benchmarks={hangSec:[],pushups:[],plankSec:[]};
   if(!s.benchmarks.hangSec)s.benchmarks.hangSec=[];
@@ -455,11 +518,17 @@ function migrateState(s){
   if(!s.benchmarks.plankSec)s.benchmarks.plankSec=[];
   if(s.xp===undefined)s.xp=s.sessions.length*10;
   if(!s.badges)s.badges=[];
-  if(!s.flags)s.flags={afterFlute:false,snow:false,knees:false};
+  if(!s.flags)s.flags={snow:false,knees:false};
   if(!s.settings)s.settings={forceWeek:null,forceDay:null};
   if(!s.weights)s.weights=[];
   if(!s.photos)s.photos=[];
   if(!s.profile)s.profile={name:''};
+  if(s.weekMode){
+    Object.keys(s.weekMode).forEach(k=>{
+      if(s.weekMode[k]==='dorm')s.weekMode[k]='home';
+      if(s.weekMode[k]==='light')s.weekMode[k]='gym';
+    });
+  }
   return s;
 }
 function loadState(){
@@ -471,7 +540,7 @@ function saveSession(){try{if(session)localStorage.setItem(SKEY,JSON.stringify(s
 function clearSession(){try{localStorage.removeItem(SKEY);}catch(e){}}
 function loadSession(){try{const r=localStorage.getItem(SKEY);if(r)return JSON.parse(r);}catch(e){}return null;}
 
-// ============ PHOTO DB (IndexedDB) ============
+// ============ PHOTO DB ============
 const PDB='forma_photos_v1';
 function openPhotoDB(){
   return new Promise((resolve,reject)=>{
@@ -594,7 +663,6 @@ function calcStreak(){
   const days=new Set(state.sessions.map(s=>s.date));
   let streak=0;
   const d=new Date();
-  // allow today or yesterday as start
   const today=todayStr();
   const yest=(()=>{const x=new Date();x.setDate(x.getDate()-1);return `${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;})();
   if(!days.has(today)&&!days.has(yest))return 0;
@@ -611,7 +679,6 @@ function header(title,sub){
   const xpInLevel=state.xp%50;
   const xpPct=(xpInLevel/50)*100;
   const streak=calcStreak();
-  const name=state.profile.name?esc(state.profile.name):'Профиль';
   return `<div class="header">
     <div><div class="title">${title}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>
     <div style="text-align:right;flex-shrink:0">
@@ -637,31 +704,35 @@ function barChart(data){
 // ============ TODAY ============
 function renderToday(){
   const w=weekNum();
-  const m=weekMode(w);
-  const mode=MODES[m];
-  const v=mode.version;
-  const day=todayDay();
-  const tplId=`${v}-${day}`;
-  const tpl=TEMPLATES[tplId];
-  const deload=w===7||w===8;
   const todayStr_=todayStr();
+  const todayOverride=state.dayOverrides[todayStr_]||null;
+  const effForce=todayOverride&&todayOverride.force?todayOverride.force:null;
+  const effMode=todayOverride&&todayOverride.mode?todayOverride.mode:weekMode(w);
+  const tpl=getTodayTemplate();
+  const tplId=tpl?tpl.id:null;
+  const deload=w===7||w===8;
   const done=state.sessions.find(s=>s.date===todayStr_&&s.templateId===tplId&&!s.isGroup);
   const groupType=state.groupDays[todayStr_];
   const groupDone=state.sessions.find(s=>s.date===todayStr_&&s.isGroup);
   let h=header('Сегодня',`${fmtRu(todayStr_)} · Неделя ${w} · ${phase(w)}`);
 
-  h+=`<h3 class="mb">Режим недели</h3>`;
+  h+=`<h3 class="mb">Режим на сегодня</h3>`;
   h+=`<div class="mode-grid">`;
-  Object.entries(MODES).forEach(([id,md])=>{
-    h+=`<button class="mode-btn ${m===id?'active':''}" data-action="set-mode" data-mode="${id}"><span class="ico">${md.icon}</span>${md.name}</button>`;
-  });
+  h+=`<button class="mode-btn ${!effForce&&effMode==='gym'?'active':''}" data-action="set-mode-today" data-mode="gym"><span class="ico">🏋️</span>Зал</button>`;
+  h+=`<button class="mode-btn ${!effForce&&effMode==='home'?'active':''}" data-action="set-mode-today" data-mode="home"><span class="ico">🏠</span>Дом</button>`;
+  h+=`<button class="mode-btn ${effForce?'active':''}" data-action="open-force-picker" data-date="${todayStr_}"><span class="ico">🚨</span>Форс-мажор</button>`;
   h+=`</div>`;
-  h+=`<div class="hint">Меняет набор тренировок на <b>этой</b> неделе. Для любой другой недели — в «Плане».</div>`;
+  h+=`<div class="hint">Меняет <b>только сегодня</b>. Режим всей недели — в «Плане». Сейчас неделя: ${MODES[weekMode(w)].icon} ${MODES[weekMode(w)].name}.</div>`;
 
+  if(effForce&&tpl){
+    h+=`<div class="banner info">
+      Форс-мажор на сегодня: <b>${esc(tpl.name)}</b>
+      <button class="btn sm ghost" style="margin-left:8px" data-action="clear-day-override">Сбросить</button>
+    </div>`;
+  }
   if(deload)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
-  if(m==='light')h+=`<div class="banner info">Форс-мажор: цель — сохранить привычку, а не расти.</div>`;
 
-  const target={gym:4,dorm:3,light:2}[m]||4;
+  const target=weekMode(w)==='gym'?4:3;
   const doneThisWeek=state.sessions.filter(s=>weekOfDate(state,s.date)===w).length;
   const pct=Math.min(100,(doneThisWeek/target)*100);
   h+=`<div class="weekly-progress">
@@ -670,7 +741,6 @@ function renderToday(){
   </div>`;
 
   h+=`<div class="row wrap gap mb">
-    <button class="chip ${state.flags.afterFlute?'active':''}" data-flag="afterFlute">🎼 После флейты</button>
     <button class="chip ${state.flags.snow?'active':''}" data-flag="snow">❄ Был снег</button>
     <button class="chip ${state.flags.knees?'active':''}" data-flag="knees">🦵 Колени</button>
   </div>`;
@@ -700,7 +770,6 @@ function renderToday(){
     </div>`;
   }
 
-  // GROUP SECTION
   h+=`<div class="row between mb mt">
     <h3>Групповое · опционально</h3>
     <button class="chip ${groupType?'active':''}" data-action="open-group-picker" data-date="${todayStr_}">👥 ${groupType?'Изменить':'Добавить'}</button>
@@ -728,9 +797,10 @@ function renderToday(){
 
   h+=`<h3 class="mb mt">Дальше</h3>`;
   for(let i=1;i<=3;i++){
-    const d=new Date();d.setDate(d.getDate()+i);
-    const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
-    const t=TEMPLATES[`${v}-${dn}`];
+    const nd=new Date();nd.setDate(nd.getDate()+i);
+    const ds=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.getDate())}`;
+    const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd.getDay()];
+    const t=getTemplateForDate(ds,dn);
     if(t&&t.exercises.length>0){
       h+=`<div class="card clickable" data-action="view-template" data-tpl="${t.id}">
         <div class="row between">
@@ -763,15 +833,14 @@ function renderPlan(){
   }
   h+=`</div>`;
 
-  h+=`<div class="small muted mb">Настрой режим для недели ${vw}:</div>`;
-  h+=`<div class="mode-grid">`;
+  h+=`<div class="small muted mb">Режим недели ${vw}:</div>`;
+  h+=`<div class="mode-grid" style="grid-template-columns:repeat(2,1fr)">`;
   Object.entries(MODES).forEach(([id,md])=>{
     h+=`<button class="mode-btn ${m===id?'active':''}" data-action="set-week-mode" data-week="${vw}" data-mode="${id}"><span class="ico">${md.icon}</span>${md.name}</button>`;
   });
   h+=`</div>`;
 
   if(deload)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
-  if(m==='light')h+=`<div class="banner info">Форс-мажор: 2 тренировки по 30 минут.</div>`;
 
   h+=`<div class="week-grid">`;
   DAY_ORDER.forEach(dn=>{
@@ -791,15 +860,82 @@ function renderPlan(){
   });
   h+=`</div>`;
 
-  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. 👥 — групповое добавлено в этот день.</div></div>`;
+  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. 👥 — групповое добавлено в этот день. Форс-мажор — только на «Сегодня».</div></div>`;
   return h;
 }
 
 // ============ WORKOUT ============
+function getEntryConfig(exId){
+  const tpl=ALL_TEMPLATES[session.templateId];
+  const tplEx=tpl.exercises.find(x=>x.ex===exId);
+  const extra=(session.extra||[]).find(x=>x.ex===exId);
+  const base=extra||tplEx;
+  if(!base)return null;
+  const ov=session.overrides&&session.overrides[exId];
+  return {
+    reps:(ov&&ov.reps!=null)?ov.reps:base.reps,
+    rest:(ov&&ov.rest!=null)?ov.rest:base.rest
+  };
+}
+function defaultExConfig(exId){
+  const e=EXERCISES[exId];
+  if(!e)return {sets:3,reps:'10-12',rest:60};
+  if(e.cat==='cardio')return {sets:1,reps:'10-15 мин',rest:60};
+  if(e.cat==='mobility')return {sets:1,reps:'5-10 мин',rest:30};
+  if(e.cat==='static')return {sets:3,reps:'20-30 сек',rest:60};
+  return {sets:3,reps:'10-12',rest:60};
+}
+function addSetForEx(exId){
+  if(!session)return;
+  const cfg=getEntryConfig(exId)||defaultExConfig(exId);
+  const isTime=exRepsIsTime(cfg.reps);
+  const count=session.sets.filter(s=>s.ex===exId).length;
+  const reps=isTime?'':(cfg.reps.split('-')[0].split(' ')[0]||'10');
+  session.sets.push({ex:exId,idx:count,weight:'',reps,done:false});
+  saveSession();
+  render();
+}
+function removeLastSet(exId){
+  if(!session)return;
+  const idxs=session.sets.map((s,i)=>s.ex===exId?i:-1).filter(i=>i>=0);
+  if(!idxs.length)return;
+  session.sets.splice(idxs[idxs.length-1],1);
+  let n=0;
+  session.sets.forEach(s=>{if(s.ex===exId)s.idx=n++;});
+  saveSession();
+  render();
+}
+function addExerciseToSession(exId){
+  if(!session)return;
+  if(session.sets.some(s=>s.ex===exId)){
+    addSetForEx(exId);
+    toast('Упражнение уже есть — добавил подход');
+    return;
+  }
+  const cfg=defaultExConfig(exId);
+  if(!session.extra)session.extra=[];
+  session.extra.push({ex:exId,sets:cfg.sets,reps:cfg.reps,rest:cfg.rest,note:EXERCISES[exId].note});
+  const isTime=exRepsIsTime(cfg.reps);
+  const reps=isTime?'':(cfg.reps.split('-')[0].split(' ')[0]||'10');
+  for(let i=0;i<cfg.sets;i++){
+    session.sets.push({ex:exId,idx:i,weight:'',reps,done:false});
+  }
+  saveSession();
+  closeModal();
+  render();
+  toast('Упражнение добавлено');
+}
 function renderWorkout(){
   if(!session)return `<div class="empty">Нет активной тренировки.<br><button class="btn primary mt" data-nav="today">К сегодня</button></div>`;
-  const tpl=TEMPLATES[session.templateId];
+  const tpl=ALL_TEMPLATES[session.templateId];
   const elapsed=Math.floor((Date.now()-session.startedAt)/1000);
+  const entries=[];
+  tpl.exercises.forEach(ex=>{
+    if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:false});
+  });
+  (session.extra||[]).forEach(ex=>{
+    if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:true});
+  });
 
   let h=`<div class="row between mb">
     <div><div style="font-size:20px;font-weight:600">${esc(tpl.name)}</div><div class="muted xs">${esc(tpl.focus)}</div></div>
@@ -823,17 +959,19 @@ function renderWorkout(){
     </ul>
   </div>`;
 
-  tpl.exercises.forEach((ex,exIdx)=>{
-    const e=EXERCISES[ex.ex];
-    const sets=session.sets.filter(s=>s.ex===ex.ex);
+  entries.forEach((entry,exIdx)=>{
+    const e=EXERCISES[entry.ex];
+    const cfg=getEntryConfig(entry.ex)||entry;
+    const sets=session.sets.filter(s=>s.ex===entry.ex);
     const allDone=sets.length&&sets.every(s=>s.done);
-    const isTime=exRepsIsTime(ex.reps);
+    const isTime=exRepsIsTime(cfg.reps);
+    const note=entry.note||e.note;
     h+=`<div class="ex-card ${allDone?'done':''}">
       <div class="row between">
         <div class="grow">
           <div style="font-weight:600">${exIdx+1}. ${esc(e.name)}</div>
-          <div class="xs muted mt">${ex.sets}×${ex.reps}${ex.rest?` · отдых ${ex.rest}с`:''}</div>
-          ${ex.note?`<div class="xs muted">${esc(ex.note)}</div>`:''}
+          <div class="xs muted mt">${sets.length}×${esc(cfg.reps)}${cfg.rest?` · отдых ${cfg.rest}с`:''}</div>
+          ${note?`<div class="xs muted">${esc(note)}</div>`:''}
         </div>
       </div>
       <div class="sets">`;
@@ -850,12 +988,18 @@ function renderWorkout(){
     });
     h+=`</div>
       <div class="row gap mt">
-        <button class="btn sm ghost grow" data-action="replace-ex" data-ex="${ex.ex}">Заменить</button>
-        <button class="btn sm ghost grow" data-action="skip-ex" data-ex="${ex.ex}">Пропустить</button>
+        <button class="btn sm ghost grow" data-action="add-set" data-ex="${entry.ex}">＋ подход</button>
+        <button class="btn sm ghost grow" data-action="remove-set" data-ex="${entry.ex}">－ подход</button>
+      </div>
+      <div class="row gap mt">
+        <button class="btn sm ghost grow" data-action="replace-ex" data-ex="${entry.ex}">Заменить</button>
+        <button class="btn sm ghost grow" data-action="skip-ex" data-ex="${entry.ex}">Пропустить</button>
+        <button class="btn sm ghost grow" data-action="edit-ex-params" data-ex="${entry.ex}">Параметры</button>
       </div>
     </div>`;
   });
 
+  h+=`<button class="btn ghost block mt" data-action="open-add-ex">＋ Добавить упражнение</button>`;
   h+=`<button class="btn primary block mt" data-action="finish-workout">Завершить тренировку</button><div style="height:20px"></div>`;
   return h;
 }
@@ -872,7 +1016,6 @@ function renderProgress(){
   if(progTab==='gallery')return h+renderGallery();
   if(progTab==='history')return h+renderHistory();
 
-  // STATS
   const bench=state.benchmarks;
   const lastHang=bench.hangSec.length?bench.hangSec[bench.hangSec.length-1].v:'—';
   const lastPush=bench.pushups.length?bench.pushups[bench.pushups.length-1].v:'—';
@@ -891,7 +1034,6 @@ function renderProgress(){
     <div class="stat"><div class="v">${state.photos.length}</div><div class="l">Фото</div></div>
   </div>`;
 
-  // Weight
   const lastW=state.weights.length?state.weights[state.weights.length-1]:null;
   h+=`<div class="card"><h3 class="mb">Вес тела</h3>
     ${lastW?`<div class="small mb">Последний: <b>${lastW.v}</b> кг · ${fmtRu(lastW.d)}</div>`:`<div class="xs muted mb">Пока не записан</div>`}
@@ -923,7 +1065,6 @@ function renderProgress(){
 function renderGallery(){
   const photos=[...state.photos].reverse();
   let h=`<div class="hint">Фото только на этом устройстве. Сжатие ~900px. Для «до/после» включи сравнение и выбери 2 фото.</div>`;
-
   h+=`<div class="compare-bar row gap">
     <button class="chip ${compareMode?'active':''}" data-action="toggle-compare">${compareMode?'✓ Сравнение':'Сравнить 2 фото'}</button>
     ${compareMode?`<button class="btn sm primary ${compareSel.length===2?'':'ghost'}" data-action="show-compare" ${compareSel.length===2?'':'disabled style="opacity:.5"'}>Показать (${compareSel.length}/2)</button>
@@ -955,7 +1096,6 @@ function openCompareModal(){
   if(compareSel.length!==2)return;
   const [a,b]=compareSel.map(id=>state.photos.find(p=>p.id===id)).filter(Boolean);
   if(!a||!b)return;
-  // older left, newer right if dates differ
   let left=a,right=b;
   if(a.date>b.date){left=b;right=a;}
   const srcL=photoCache[left.id]||'';
@@ -989,7 +1129,7 @@ function renderHistory(){
   });
   h+=`</div>`;
   h+=`<div class="card"><h3 class="mb">Данные</h3><div class="row gap"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div>
-  <div class="xs muted mt">Экспорт не включает фото (они в IndexedDB). Для полного бэкапа используй оба места.</div></div>`;
+  <div class="xs muted mt">Экспорт не включает фото (они в IndexedDB).</div></div>`;
   return h;
 }
 
@@ -1039,6 +1179,16 @@ function renderLibrary(){
       if(!any)h+=`<div class="xs muted">Нет тренировок</div>`;
       h+=`</div>`;
     });
+    h+=`<h3 class="mb mt">🚨 Форс-мажор (на день)</h3>`;
+    h+=`<div class="card">`;
+    Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{
+      h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}">
+        <div class="d">${t.location==='gym'?'🏋️':'🏠'}</div>
+        <div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div>
+        <div class="xs muted">${t.dur?t.dur+'м':''}</div>
+      </div>`;
+    });
+    h+=`<div class="xs muted mt">Выбирается на «Сегодня» через кнопку «Форс-мажор».</div></div>`;
     h+=`<h3 class="mb mt">👥 Групповые (опционально)</h3>`;
     h+=`<div class="card">`;
     Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{
@@ -1077,20 +1227,18 @@ function renderSettings(){
   </div>
   <div class="card"><h3 class="mb">Как это работает</h3>
     <div class="xs muted" style="line-height:1.6">
-      <b>Режим недели</b> — набор тренировок на неделю (Зал / Общежитие / Форс-мажор).<br>
-      На «Сегодня» — меняешь текущую неделю.<br>
-      В «Плане» — выбираешь любую неделю и настраиваешь её.<br>
+      <b>Режим недели</b> — Зал / Дом. Настраивается в «Плане».<br>
+      <b>Режим на сегодня</b> — на «Сегодня»: Зал / Дом / Форс-мажор. Меняет только текущий день.<br>
+      <b>Форс-мажор</b> — короткая тренировка на день: в зале или дома.<br>
       <b>Групповые</b> — опционально в конкретный день, не заменяют основную тренировку.<br>
-      <b>Галерея</b> — фото прогресса в разделе «Прогресс» → «Галерея».<br>
-      <b>XP</b> — за тренировки, заметки, хорошую оценку и рекорды. Жми на чип уровня, чтобы открыть этот экран.
+      <b>В тренировке</b> можно добавлять упражнения, менять число подходов и параметры (повторы/отдых).
     </div>
   </div>
   <div class="card"><h3 class="mb">Установка на телефон</h3>
     ${deferredInstallPrompt?`<div class="install-banner"><div class="grow">Можно добавить на домашний экран</div><button class="btn sm primary" data-action="install-pwa">Установить</button></div>`:''}
     <div class="xs muted" style="line-height:1.55">
-      <b>Android (Chrome):</b> меню ⋮ → «Установить приложение» или кнопка выше, если появилась.<br>
-      <b>iPhone (Safari):</b> Поделиться → «На экран „Домой“».<br>
-      Нужен доступ по HTTPS или localhost. Файлы <code>forma_v5.html</code>, <code>manifest.webmanifest</code>, <code>sw.js</code> и папка <code>icons/</code> должны лежать рядом.
+      <b>Android (Chrome):</b> меню ⋮ → «Установить приложение».<br>
+      <b>iPhone (Safari):</b> Поделиться → «На экран „Домой“».
     </div>
   </div>
   <div class="card"><h3 class="mb">Данные</h3>
@@ -1103,7 +1251,7 @@ function renderSettings(){
 // ============ SESSION ============
 function makeSession(tplId){
   const w=weekNum();
-  const tpl=TEMPLATES[tplId];
+  const tpl=ALL_TEMPLATES[tplId];
   const m=weekMode(w);
   const s={
     templateId:tplId,
@@ -1115,6 +1263,8 @@ function makeSession(tplId){
     mode:m,
     warmupDone:false,
     sets:[],
+    extra:[],
+    overrides:{},
     feel:null,
     note:'',
     light:false,
@@ -1133,7 +1283,7 @@ function makeSession(tplId){
 }
 
 function startWorkout(tplId){
-  const tpl=TEMPLATES[tplId];
+  const tpl=ALL_TEMPLATES[tplId];
   if(!tpl||!tpl.exercises.length){toast('Нет тренировки');return;}
   session=makeSession(tplId);
   saveSession();
@@ -1143,15 +1293,13 @@ function startWorkout(tplId){
 }
 
 function start15Min(){
-  const w=weekNum();
-  const v=MODES[weekMode(w)].version;
-  const tpl=TEMPLATES[`${v}-${todayDay()}`];
+  const tpl=getTodayTemplate();
   if(!tpl||!tpl.exercises.length){toast('Сегодня нет тренировки');return;}
   const firstEx=tpl.exercises[0];
   session={
     templateId:tpl.id,templateTitle:tpl.name,templateName:tpl.name,
-    date:todayStr(),startedAt:Date.now(),week:w,mode:weekMode(w),
-    warmupDone:false,sets:[],feel:null,note:'',light:true,isGroup:false
+    date:todayStr(),startedAt:Date.now(),week:weekNum(),mode:weekMode(weekNum()),
+    warmupDone:false,sets:[],extra:[],overrides:{},feel:null,note:'',light:true,isGroup:false
   };
   const isTime=exRepsIsTime(firstEx.reps);
   session.sets.push({ex:firstEx.ex,idx:0,weight:'',reps:isTime?'':firstEx.reps.split('-')[0].split(' ')[0],done:false});
@@ -1166,9 +1314,10 @@ function toggleSet(idx){
   s.done=!s.done;
   saveSession();
   if(s.done){
-    const tpl=TEMPLATES[session.templateId];
+    const tpl=ALL_TEMPLATES[session.templateId];
     const ex=tpl.exercises.find(x=>x.ex===s.ex);
-    if(ex&&ex.rest>0)startTimer(ex.rest);
+    const cfg=getEntryConfig(s.ex)||ex;
+    if(cfg&&cfg.rest>0)startTimer(cfg.rest);
   }
   render();
 }
@@ -1177,6 +1326,7 @@ function skipEx(exId){
   if(!session)return;
   if(!confirm('Пропустить это упражнение?'))return;
   session.sets=session.sets.filter(s=>s.ex!==exId);
+  if(session.extra)session.extra=session.extra.filter(x=>x.ex!==exId);
   saveSession();
   render();
 }
@@ -1184,15 +1334,16 @@ function skipEx(exId){
 function doReplace(oldId,newId){
   if(!session)return;
   const oldSets=session.sets.filter(s=>s.ex===oldId);
+  const oldCfg=getEntryConfig(oldId)||defaultExConfig(newId);
   session.sets=session.sets.filter(s=>s.ex!==oldId);
-  const tpl=TEMPLATES[session.templateId];
-  const ex=tpl.exercises.find(x=>x.ex===oldId);
-  const newEx=EXERCISES[newId];
-  if(ex&&newEx){
-    const isTime=exRepsIsTime(ex.reps);
-    for(let i=0;i<oldSets.length;i++){
-      session.sets.push({ex:newId,idx:i,weight:'',reps:isTime?'':ex.reps.split('-')[0].split(' ')[0],done:false});
-    }
+  if(session.extra)session.extra=session.extra.filter(x=>x.ex!==oldId);
+  if(!session.extra)session.extra=[];
+  const newEntry={ex:newId,sets:oldSets.length||oldCfg.sets,reps:oldCfg.reps,rest:oldCfg.rest,note:EXERCISES[newId].note};
+  session.extra.push(newEntry);
+  const isTime=exRepsIsTime(newEntry.reps);
+  const count=oldSets.length||1;
+  for(let i=0;i<count;i++){
+    session.sets.push({ex:newId,idx:i,weight:'',reps:isTime?'':newEntry.reps.split('-')[0].split(' ')[0],done:false});
   }
   saveSession();
   closeModal();
@@ -1252,7 +1403,6 @@ function logGroupSession(dateStr,type,feel){
   };
   state.xp+=5;
   state.sessions.push(sess);
-  // Badges check
   BADGES.forEach(b=>{
     if(!state.badges.includes(b.id)&&b.cond(state)){
       state.badges.push(b.id);
@@ -1398,7 +1548,7 @@ function playDing(){
 
 // ============ MODALS ============
 function openTemplateModal(tplId,dateStr){
-  const tpl=TEMPLATES[tplId];
+  const tpl=ALL_TEMPLATES[tplId];
   if(!tpl||tpl.exercises.length===0){
     openModal(`<h2>Отдых</h2><p class="muted small mb">Свободный день или отдых.</p><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
     return;
@@ -1411,7 +1561,6 @@ function openTemplateModal(tplId,dateStr){
   if(tpl.extra&&tpl.extra!=='—')html+=`<div class="xs muted mt">+ ${esc(tpl.extra)}</div>`;
   html+=`<div class="xs muted mt">${esc(tpl.logic)}</div>`;
 
-  // GROUP toggle for this day
   if(dateStr){
     const g=state.groupDays[dateStr];
     html+=`<div class="mt" style="padding-top:12px;border-top:1px solid var(--border)">
@@ -1453,6 +1602,25 @@ function openGroupInfo(type){
     <button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
 }
 
+function openForcePicker(dateStr){
+  const cur=state.dayOverrides[dateStr]&&state.dayOverrides[dateStr].force;
+  let html=`<div class="row between mb"><h2>Форс-мажор на день</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
+  <div class="xs muted mb">Короткая тренировка, если нет сил на полную. Выбери место.</div>`;
+  ['gym','home'].forEach(loc=>{
+    html+=`<h3 class="mb mt">${loc==='gym'?'🏋️ В зале (DDX)':'🏠 Дома / в общежитии'}</h3>`;
+    Object.entries(FORCE_TEMPLATES).filter(([,t])=>t.location===loc).forEach(([id,t])=>{
+      html+=`<div class="card clickable" data-action="set-force-day" data-date="${dateStr}" data-force="${id}">
+        <div style="font-weight:600">${esc(t.name)}</div>
+        <div class="xs muted">${esc(t.focus)} · ~${t.dur} мин</div>
+        ${cur===id?`<div class="tag ok mt">✓ Выбрано</div>`:''}
+      </div>`;
+    });
+  });
+  if(cur)html+=`<button class="btn ghost block mt" data-action="clear-day-override">Сбросить на режим недели</button>`;
+  html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
+  openModal(html);
+}
+
 function openReplaceModal(oldExId){
   const e=EXERCISES[oldExId];if(!e)return;
   modalData={type:'replace',oldExId,search:'',catFilter:'all'};
@@ -1490,6 +1658,42 @@ function renderReplaceModal(){
   openModal(html);
 }
 
+function openAddExModal(){
+  modalData={type:'add-ex',search:'',catFilter:'all'};
+  renderAddExModal();
+}
+function renderAddExModal(){
+  const {search,catFilter}=modalData;
+  let html=`<div class="row between mb"><h2>Добавить упражнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>`;
+  html+=`<input type="text" placeholder="Поиск..." value="${esc(search)}" id="add-ex-search" class="mb">`;
+  html+=`<div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="add-ex-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
+  let list=Object.entries(EXERCISES);
+  if(catFilter!=='all')list=list.filter(([,x])=>x.cat===catFilter);
+  if(search)list=list.filter(([,x])=>x.name.toLowerCase().includes(search.toLowerCase()));
+  list.forEach(([id,a])=>{
+    html+=`<div class="card clickable" data-action="add-ex" data-ex="${id}">
+      <div style="font-weight:600">${esc(a.name)}</div>
+      <div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div>
+    </div>`;
+  });
+  html+=`<button class="btn ghost block mt" data-action="close-modal">Отмена</button>`;
+  openModal(html);
+}
+
+function openParamsModal(exId){
+  const cfg=getEntryConfig(exId)||defaultExConfig(exId);
+  modalData={type:'params',ex:exId};
+  let html=`<div class="row between mb"><h2>Параметры</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
+    <div class="small muted mb">${esc(EXERCISES[exId].name)}</div>
+    <label class="field mb">Повторы / время<input type="text" id="paramReps" value="${esc(cfg.reps)}"></label>
+    <label class="field mb">Отдых, сек<input type="number" id="paramRest" value="${cfg.rest||0}"></label>
+    <div class="row gap">
+      <button class="btn ghost grow" data-action="close-modal">Отмена</button>
+      <button class="btn primary grow" data-action="save-params">Сохранить</button>
+    </div>`;
+  openModal(html);
+}
+
 // ============ NAVIGATION ============
 function navigate(s){
   screen=s;
@@ -1503,10 +1707,8 @@ function handleAction(d,el){
   const a=d.action;
 
   if(a==='start-today'){
-    const w=weekNum();
-    const v=MODES[weekMode(w)].version;
-    const tplId=`${v}-${todayDay()}`;
-    if(TEMPLATES[tplId]&&TEMPLATES[tplId].exercises.length>0)startWorkout(tplId);
+    const tpl=getTodayTemplate();
+    if(tpl&&tpl.exercises.length>0)startWorkout(tpl.id);
     else toast('Сегодня нет тренировки');
     return;
   }
@@ -1522,13 +1724,53 @@ function handleAction(d,el){
   if(a==='view-ex'){openExerciseModal(d.ex);return;}
   if(a==='view-group-info'){openGroupInfo(d.type);return;}
   if(a==='view-week'){planViewWeek=+d.week;render();return;}
-  if(a==='set-mode'){state.weekMode[weekNum()]=d.mode;saveState();render();return;}
+  if(a==='set-mode-today'){
+    state.dayOverrides[todayStr()]={mode:d.mode};
+    saveState();
+    toast('Режим на сегодня изменён');
+    render();
+    return;
+  }
+  if(a==='open-force-picker'){openForcePicker(d.date||todayStr());return;}
+  if(a==='set-force-day'){
+    state.dayOverrides[d.date]={force:d.force};
+    saveState();
+    closeModal();
+    toast('Форс-мажор на сегодня выбран');
+    render();
+    return;
+  }
+  if(a==='clear-day-override'){
+    delete state.dayOverrides[todayStr()];
+    saveState();
+    closeModal();
+    toast('Сброшено на режим недели');
+    render();
+    return;
+  }
   if(a==='set-week-mode'){state.weekMode[+d.week]=d.mode;saveState();render();return;}
-  if(a==='light-version'){state.weekMode[weekNum()]='light';saveState();toast('Переключено на лёгкую неделю');render();return;}
-  if(a==='bad-day'){state.weekMode[weekNum()]='light';saveState();toast('Форс-мажор: сегодня можно просто отдохнуть');render();return;}
+  if(a==='light-version'){openForcePicker(todayStr());return;}
+  if(a==='bad-day'){openForcePicker(todayStr());return;}
   if(a==='15min'){start15Min();return;}
   if(a==='toggle-warmup'){if(session){session.warmupDone=!session.warmupDone;saveSession();render();}return;}
   if(a==='toggle-set'){toggleSet(+d.idx);return;}
+  if(a==='add-set'){addSetForEx(d.ex);return;}
+  if(a==='remove-set'){removeLastSet(d.ex);return;}
+  if(a==='edit-ex-params'){openParamsModal(d.ex);return;}
+  if(a==='save-params'){
+    if(!session||!modalData)return;
+    const reps=document.getElementById('paramReps').value;
+    const rest=+document.getElementById('paramRest').value||0;
+    if(!session.overrides)session.overrides={};
+    session.overrides[modalData.ex]={reps,rest};
+    saveSession();
+    closeModal();
+    render();
+    return;
+  }
+  if(a==='open-add-ex'){openAddExModal();return;}
+  if(a==='add-ex'){addExerciseToSession(d.ex);return;}
+  if(a==='add-ex-cat'){if(modalData&&modalData.type==='add-ex'){modalData.catFilter=d.cat;renderAddExModal();}return;}
   if(a==='skip-ex'){skipEx(d.ex);return;}
   if(a==='replace-ex'){openReplaceModal(d.ex);return;}
   if(a==='do-replace'){doReplace(d.old,d.new);return;}
@@ -1596,7 +1838,6 @@ function handleAction(d,el){
   if(a==='lib-toggle-knee'){libFilter.knee=!libFilter.knee;render();return;}
   if(a==='lib-toggle-flute'){libFilter.flute=!libFilter.flute;render();return;}
   if(a==='timer-skip'){stopTimer();return;}
-  // GROUP
   if(a==='open-group-picker'){openGroupPicker(d.date);return;}
   if(a==='set-group'){state.groupDays[d.date]=d.type;saveState();closeModal();toast('Групповое добавлено');render();return;}
   if(a==='clear-group'){delete state.groupDays[d.date];saveState();closeModal();toast('Групповое убрано');render();return;}
@@ -1620,12 +1861,7 @@ function handleAction(d,el){
     if(progTab==='gallery'){loadPhotoUrls().then(()=>render());}else render();
     return;
   }
-  if(a==='toggle-compare'){
-    compareMode=!compareMode;
-    compareSel=[];
-    render();
-    return;
-  }
+  if(a==='toggle-compare'){compareMode=!compareMode;compareSel=[];render();return;}
   if(a==='cancel-compare'){compareMode=false;compareSel=[];render();return;}
   if(a==='toggle-photo-sel'){
     const id=d.id;
@@ -1757,9 +1993,23 @@ document.addEventListener('input',e=>{
     if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
     return;
   }
+  if(e.target.id==='add-ex-search'&&modalData&&modalData.type==='add-ex'){
+    modalData.search=e.target.value;
+    const pos=e.target.selectionStart;
+    renderAddExModal();
+    const inp=document.getElementById('add-ex-search');
+    if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
+    return;
+  }
 });
 
 // ============ INIT ============
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  render();
+});
+
 function init(){
   const saved=loadSession();
   if(saved){
@@ -1768,29 +2018,20 @@ function init(){
     } else {clearSession();}
   }
   render();
-  // preload photo URLs in background
-  if(state.photos.length)loadPhotoUrls().then(()=>{if(screen==='progress'&&progTab==='gallery')render();});
   setInterval(()=>{
     if(screen==='workout'&&session){
       const el=document.getElementById('elapsed');
       if(el)el.textContent=fmtTime(Math.floor((Date.now()-session.startedAt)/1000));
     }
   },1000);
-
-  // PWA: install prompt (Chrome/Android)
-  window.addEventListener('beforeinstallprompt',(e)=>{
-    e.preventDefault();
-    deferredInstallPrompt=e;
-    render();
-  });
-  window.addEventListener('appinstalled',()=>{
-    deferredInstallPrompt=null;
-    toast('Форма установлена');
-  });
-
-  // Service worker
   if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW',err));
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{
+      if(!sessionStorage.getItem('sw-reloaded')){
+        sessionStorage.setItem('sw-reloaded','1');
+        location.reload();
+      }
+    });
   }
 }
 init();
