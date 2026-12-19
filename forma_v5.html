@@ -172,6 +172,8 @@ nav#nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .small{font-size:13px}.xs{font-size:11px}.mt{margin-top:12px}.mb{margin-bottom:12px}
 .group-card{background:linear-gradient(135deg, rgba(125,211,167,.08), rgba(79,209,197,.04));border:1px solid rgba(125,211,167,.3);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.ct-ex{background:var(--elev);border-radius:12px;padding:10px;margin-bottom:6px}
+.ct-ex .row-top{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -181,21 +183,21 @@ nav#nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;
 <script>
 // ============ DATA ============
 const EXERCISES = {
-  lat_pulldown:{name:'Тяга верхнего блока к груди',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['band_pulldown','assisted_pullup'],note:'Без раскачки корпуса',cheat:'Грудь вверх, плечи вниз. Тяни локти к бокам, гриф к верху груди (не за голову). Без раскачки спиной.'},
-  cable_row:{name:'Тяга горизонтального блока',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['band_row','table_row'],note:'Своди лопатки, береги шею',cheat:'Спина ровная, сначала сведи лопатки, потом дотяни рукоять к низу живота. Не задирай плечи к ушам.'},
-  assisted_pullup:{name:'Гравитрон / негативные подтягивания',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['lat_pulldown','band_pulldown'],note:'Медленное опускание 3–4 сек. Негативы — с 4-й недели.',cheat:'Подбери вес помощи так, чтобы делать чисто без рывка. Внизу не «виси» на расслабленных связках плеч.'},
+  lat_pulldown:{name:'Тяга верхнего блока к груди',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['band_pulldown','assisted_pullup'],note:'Без раскачки корпуса',cheat:'Грудь вверх, плечи вниз. Тяни локти к бокам, гриф к верху груди (не за голову).'},
+  cable_row:{name:'Тяга горизонтального блока',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['band_row','table_row'],note:'Своди лопатки, береги шею'},
+  assisted_pullup:{name:'Гравитрон / негативные подтягивания',cat:'spine',eq:'gym',knee:'low',flute:'med',alts:['lat_pulldown','band_pulldown'],note:'Медленное опускание 3–4 сек'},
   dead_hang:{name:'Вис на турнике',cat:'static',eq:'gym',knee:'low',flute:'high',alts:['dead_hang'],note:'Не проваливайся в плечах'},
   band_row:{name:'Тяга резинки в наклоне',cat:'spine',eq:'band',knee:'low',flute:'low',alts:['cable_row','table_row'],note:'К поясу, лопатки вместе'},
-  face_pull:{name:'Face Pull (тяга к лицу)',cat:'spine',eq:'gym',knee:'low',flute:'low',alts:['band_face_pull'],note:'Для осанки, шеи и плеч',cheat:'Лёгкий вес, канат тяни ко лбу, локти выше запястий, в конце раскрой плечи и задержи на 1 сек.'},
+  face_pull:{name:'Face Pull (тяга к лицу)',cat:'spine',eq:'gym',knee:'low',flute:'low',alts:['band_face_pull'],note:'Для осанки, шеи и плеч'},
   band_face_pull:{name:'Face Pull с резинкой',cat:'spine',eq:'band',knee:'low',flute:'low',alts:['face_pull'],note:'Локти на уровне плеч'},
   table_row:{name:'Горизонтальные подтягивания под столом',cat:'spine',eq:'body',knee:'low',flute:'med',alts:['cable_row','band_row'],note:'Корпус ровный'},
   band_pulldown:{name:'Пуловер с резинкой',cat:'spine',eq:'band',knee:'low',flute:'low',alts:['lat_pulldown'],note:'Прямые руки'},
   superman:{name:'Лодочка',cat:'core',eq:'body',knee:'low',flute:'low',alts:['superman'],note:'Не запрокидывай голову'},
-  dead_bug:{name:'Мёртвый жук',cat:'core',eq:'body',knee:'low',flute:'low',alts:['plank'],note:'Подкрути таз чуть на себя. Дыши ровно.'},
+  dead_bug:{name:'Мёртвый жук',cat:'core',eq:'body',knee:'low',flute:'low',alts:['plank'],note:'Подкрути таз чуть на себя'},
   cat_cow:{name:'Кошка-корова',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['cat_cow'],note:'10 медленных повторов'},
   goblet_squat:{name:'Кубковые приседания',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['bodyweight_squat'],note:'Поддерживающий объём'},
-  leg_press:{name:'Жим ногами',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['goblet_squat'],note:'Пятки не отрывать, колени ровно',cheat:'Стопы на ширине плеч, поясница прижата к спинке. Не разгибай колени в «замок» до упора вверху.'},
-  rdl:{name:'Румынская тяга с гантелями',cat:'legs',eq:'gym',knee:'low',flute:'low',alts:['glute_bridge'],note:'Спина ровная, движение от таза',cheat:'Таз назад, гантели скользят близко к ногам, колени чуть согнуты. Опускай до лёгкого натяжения сзади бедра.'},
+  leg_press:{name:'Жим ногами',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['goblet_squat'],note:'Пятки не отрывать, колени ровно'},
+  rdl:{name:'Румынская тяга с гантелями',cat:'legs',eq:'gym',knee:'low',flute:'low',alts:['glute_bridge'],note:'Спина ровная, движение от таза'},
   glute_bridge:{name:'Ягодичный мостик',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge_one'],note:'Пауза 1 сек в верхней точке'},
   glute_bridge_one:{name:'Ягодичный мостик на одной ноге',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge'],note:'Таз ровный'},
   lunge:{name:'Выпады на месте',cat:'legs',eq:'body',knee:'med',flute:'low',alts:['reverse_lunge'],note:'Баланс и стабильность коленей'},
@@ -204,33 +206,33 @@ const EXERCISES = {
   wall_sit:{name:'Стульчик у стены',cat:'static',eq:'body',knee:'med',flute:'low',alts:['wall_sit'],note:'Бёдра параллельно полу'},
   bodyweight_squat:{name:'Приседания с весом тела',cat:'legs',eq:'body',knee:'med',flute:'low',alts:['goblet_squat'],note:'Комфортный темп'},
   seated_press:{name:'Жим в тренажёре сидя',cat:'chest',eq:'gym',knee:'low',flute:'high',alts:['pushup'],note:'Плечи опущены'},
-  db_shoulder_press:{name:'Жим гантелей сидя вверх',cat:'shoulders',eq:'gym',knee:'low',flute:'high',alts:['band_press'],note:'Лёгкий вес, нейтральный хват, не за голову'},
-  band_press:{name:'Жим над головой с резинкой',cat:'shoulders',eq:'band',knee:'low',flute:'med',alts:['db_shoulder_press'],note:'Лёгкий вес, нейтральный хват'},
-  pushup:{name:'Отжимания от пола',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['incline_pushup','bench_dip_short'],note:'Ровный корпус. При усталости кистей — на рукоятках или кулаках.'},
+  db_shoulder_press:{name:'Жим гантелей сидя вверх',cat:'shoulders',eq:'gym',knee:'low',flute:'high',alts:['band_press'],note:'Лёгкий вес, нейтральный хват'},
+  band_press:{name:'Жим над головой с резинкой',cat:'shoulders',eq:'band',knee:'low',flute:'med',alts:['db_shoulder_press'],note:'Лёгкий вес'},
+  pushup:{name:'Отжимания от пола',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['incline_pushup','bench_dip_short'],note:'Ровный корпус'},
   incline_pushup:{name:'Отжимания от возвышенности',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['pushup'],note:'Легче, для объёма'},
   bench_dip:{name:'Обратные отжимания от стула',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['pushup','band_pushdown'],note:'Не проваливай плечи'},
-  bench_dip_short:{name:'Обратные отжимания (короткая амплитуда)',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['band_pushdown','incline_pushup'],note:'Ограниченная амплитуда — бережно к плечам'},
-  band_pushdown:{name:'Жим вниз с резинкой / блоком',cat:'chest',eq:'band',knee:'low',flute:'low',alts:['bench_dip_short','pushup'],note:'Безопасная замена брусьев для кистей'},
+  bench_dip_short:{name:'Обратные отжимания (короткая амплитуда)',cat:'chest',eq:'body',knee:'low',flute:'med',alts:['band_pushdown','incline_pushup'],note:'Бережно к плечам'},
+  band_pushdown:{name:'Жим вниз с резинкой / блоком',cat:'chest',eq:'band',knee:'low',flute:'low',alts:['bench_dip_short','pushup'],note:'Безопасная замена брусьев'},
   band_lateral:{name:'Разведения рук с резинкой',cat:'shoulders',eq:'band',knee:'low',flute:'low',alts:['band_lateral'],note:'Мягкий контроль'},
-  pike_pushup:{name:'Отжимания «домиком»',cat:'shoulders',eq:'body',knee:'low',flute:'high',alts:['db_shoulder_press'],note:'Короткая амплитуда. В общежитии — временно отложи.'},
-  plank:{name:'Планка на предплечьях',cat:'core',eq:'body',knee:'low',flute:'med',alts:['side_plank'],note:'Без прогиба в пояснице',cheat:'Подкрути таз чуть на себя, чтобы поясница не проваливалась. Дыши ровно, не задерживай воздух.'},
+  pike_pushup:{name:'Отжимания «домиком»',cat:'shoulders',eq:'body',knee:'low',flute:'high',alts:['db_shoulder_press'],note:'Короткая амплитуда'},
+  plank:{name:'Планка на предплечьях',cat:'core',eq:'body',knee:'low',flute:'med',alts:['side_plank'],note:'Без прогиба в пояснице'},
   side_plank:{name:'Боковая планка',cat:'core',eq:'body',knee:'low',flute:'med',alts:['plank'],note:'С колен или со стоп'},
-  knee_raise:{name:'Подъём коленей к груди',cat:'core',eq:'body',knee:'low',flute:'high',alts:['l_sit_prep'],note:'Подводящее к L-sit. При усталости кистей — на предплечьях.'},
-  l_sit_prep:{name:'L-sit подводящее',cat:'static',eq:'body',knee:'low',flute:'high',alts:['knee_raise'],note:'Упор руками или на предплечьях, 8–10 сек.'},
+  knee_raise:{name:'Подъём коленей к груди',cat:'core',eq:'body',knee:'low',flute:'high',alts:['l_sit_prep'],note:'Подводящее к L-sit'},
+  l_sit_prep:{name:'L-sit подводящее',cat:'static',eq:'body',knee:'low',flute:'high',alts:['knee_raise'],note:'Упор руками или на предплечьях, 8–10 сек'},
   folding:{name:'Складка / шпагатная растяжка',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['folding'],note:'Без боли'},
-  treadmill_intervals:{name:'Дорожка: интервалы',cat:'cardio',eq:'gym',knee:'high',flute:'low',alts:['bike','elliptical'],note:'Разговорный бег. Первые 2 недели — 6–8 циклов «1 мин бег / 2 мин шаг».'},
-  bike:{name:'Велотренажёр',cat:'cardio',eq:'gym',knee:'low',flute:'low',alts:['treadmill_intervals','elliptical'],note:'Спокойный пульс. Замена при сигналах коленей.'},
+  treadmill_intervals:{name:'Дорожка: интервалы',cat:'cardio',eq:'gym',knee:'high',flute:'low',alts:['bike','elliptical'],note:'Разговорный бег'},
+  bike:{name:'Велотренажёр',cat:'cardio',eq:'gym',knee:'low',flute:'low',alts:['treadmill_intervals','elliptical'],note:'Спокойный пульс'},
   elliptical:{name:'Эллипс',cat:'cardio',eq:'gym',knee:'low',flute:'low',alts:['bike','treadmill_intervals'],note:'Мягко для коленей'},
   stairs:{name:'Лестница',cat:'cardio',eq:'body',knee:'med',flute:'low',alts:['brisk_walk'],note:'Вверх — шаг, вниз — спокойно'},
   brisk_walk:{name:'Быстрый шаг',cat:'cardio',eq:'body',knee:'low',flute:'low',alts:['bike'],note:'5–10 мин для разминки'},
-  jump_rope:{name:'Скакалка',cat:'cardio',eq:'gym',knee:'med',flute:'med',alts:['brisk_walk'],note:'3–5 мин сетами 30–45 сек. Локти близко к корпусу, крути кистями. Приземляйся мягко.',cheat:'Локти близко к корпусу, крути кистями, а не всей рукой. Приземляйся мягко и тихо.'},
+  jump_rope:{name:'Скакалка',cat:'cardio',eq:'gym',knee:'med',flute:'med',alts:['brisk_walk'],note:'3–5 мин сетами 30–45 сек'},
   shoulder_mobility:{name:'Мобильность плеч и кистей',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['shoulder_mobility'],note:'10–15 мин'},
   thoracic_mobility:{name:'Мобильность грудного отдела',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['thoracic_mobility'],note:'Раскрытие, без резких движений'},
   neck_mobility:{name:'Мягкие наклоны шеи',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['neck_mobility'],note:'Без запрокидываний'},
   hip_mobility:{name:'Мобильность таза',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['hip_mobility'],note:'Круги тазом'},
   calf_stretch:{name:'Икры и задняя поверхность бедра',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['calf_stretch'],note:'Мягкая растяжка'},
   band_external_rotation:{name:'Наружная ротация плеча с резинкой',cat:'mobility',eq:'band',knee:'low',flute:'low',alts:['band_external_rotation'],note:'2×12–15 в конце разминки'},
-  hand_open_close:{name:'Раскрыть–сжать кисть',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['hand_open_close'],note:'1–2 мин без боли после флейты'},
+  hand_open_close:{name:'Раскрыть–сжать кисть',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['hand_open_close'],note:'1–2 мин без боли'},
   calf_raise:{name:'Подъёмы на носки',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['calf_raise'],note:'2×12–15 для голени и стабильности колена'},
   band_hip_abduction:{name:'Отведение бедра с резинкой',cat:'legs',eq:'band',knee:'low',flute:'low',alts:['band_hip_abduction'],note:'2×15 для стабильности колена'}
 };
@@ -242,7 +244,7 @@ const MODES = {
 
 const GROUP_TEMPLATES = {
   stretch:{name:'Stretching / Pilates / Yoga', focus:'Мягкое групповое', desc:'Утренние слоты DDX 9:00–10:00. Иди спокойно, не гонись за инструктором.'},
-  active:{name:'Functional / Pump / Step', focus:'Активное групповое', desc:'Утренние слоты DDX 9:00–10:00. Бери веса на 1–2 шага легче. Если было силовым — не добивай ноги и плечи в этот день.'}
+  active:{name:'Functional / Pump / Step', focus:'Активное групповое', desc:'Утренние слоты DDX 9:00–10:00. Бери веса на 1–2 шага легче.'}
 };
 
 const FEELS = [
@@ -265,7 +267,8 @@ const BADGES = [
   {id:'mini',name:'Правило 15 минут',desc:'Мини-тренировка',icon:'⏱',cond:s=>s.sessions.some(x=>x.light)},
   {id:'calm',name:'Спокойствие',desc:'5 тренировок с оценкой 4+',icon:'🌿',cond:s=>s.sessions.filter(x=>x.feel>=4).length>=5},
   {id:'week4',name:'Месяц в деле',desc:'4 недели с тренировками',icon:'📅',cond:s=>new Set(s.sessions.map(x=>x.week||1)).size>=4},
-  {id:'group3',name:'Компания',desc:'3 групповых занятия',icon:'👥',cond:s=>s.sessions.filter(x=>x.isGroup).length>=3}
+  {id:'group3',name:'Компания',desc:'3 групповых занятия',icon:'👥',cond:s=>s.sessions.filter(x=>x.isGroup).length>=3},
+  {id:'custom1',name:'Автор',desc:'Своя тренировка',icon:'✏️',cond:s=>Object.keys(s.customTemplates||{}).length>=1}
 ];
 
 const CATS = {spine:'Спина',legs:'Ноги',chest:'Грудь',shoulders:'Плечи',core:'Кор',static:'Статика',cardio:'Кардио',mobility:'Мобильность'};
@@ -282,57 +285,57 @@ const TEMPLATES = {
   'V1-Mon':T('V1','Mon','Силовая 1','Спина, хват, кор + лёгкие ноги',60,[
     E('lat_pulldown',3,'10-12',90,'Без раскачки корпуса'),
     E('cable_row',3,'10-12',90,'Своди лопатки, береги шею'),
-    E('assisted_pullup',3,'6-8',110,'Медленное опускание 3–4 сек. Негативы — с 4-й недели.'),
+    E('assisted_pullup',3,'6-8',110,'Медленное опускание 3–4 сек'),
     E('goblet_squat',3,'10-12',75,'Поддерживающий объём'),
     E('dead_hang',3,'20-35 сек',60,'Не проваливайся в плечах'),
     E('plank',3,'20-30 сек',60,'Без прогиба в пояснице')
-  ],'Мобильность плеч и кистей (10–15 мин)','Старт недели без длинного бега'),
+  ],'Мобильность плеч и кистей','Старт недели без длинного бега'),
   'V1-Tue':T('V1','Tue','Кардио 1','Дорожка, база под полумарафон',38,[
-    E('treadmill_intervals',1,'35-40 мин',0,'5 мин шаг → 4–5 циклов (2–3 мин бег + 2 мин шаг) → 5 мин шаг. Первые 2 недели: 6–8 циклов «1 мин бег / 2 мин шаг».')
+    E('treadmill_intervals',1,'35-40 мин',0,'5 мин шаг → 4–5 циклов (2–3 мин бег + 2 мин шаг) → 5 мин шаг')
   ],'—','До тяжёлых ног в среду > 24 часов'),
   'V1-Wed':T('V1','Wed','Силовая 2','Ноги, грудь, плечи',60,[
-    E('leg_press',3,'10-12',90,'Пятки не отрывать, колени ровно'),
-    E('rdl',3,'10-12',90,'Спина ровная, движение от таза'),
+    E('leg_press',3,'10-12',90,'Пятки не отрывать'),
+    E('rdl',3,'10-12',90,'Спина ровная'),
     E('seated_press',3,'10-12',90,'Плечи опущены'),
-    E('db_shoulder_press',3,'10-12',75,'Лёгкий вес, нейтральный хват'),
+    E('db_shoulder_press',3,'10-12',75,'Лёгкий вес'),
     E('face_pull',3,'12-15',60,'Для осанки, шеи и плеч'),
-    E('glute_bridge',3,'12-15',60,'Пауза 1 сек в верхней точке'),
-    E('calf_raise',2,'12-15',45,'Для голени и стабильности колена'),
-    E('band_hip_abduction',2,'15',45,'Для стабильности колена')
-  ],'Мобильность / гибкость (15–20 мин)','Ноги в зале, без длинного бега'),
+    E('glute_bridge',3,'12-15',60,'Пауза 1 сек'),
+    E('calf_raise',2,'12-15',45,'Для голени'),
+    E('band_hip_abduction',2,'15',45,'Для колена')
+  ],'Мобильность / гибкость','Ноги в зале'),
   'V1-Thu':T('V1','Thu','Свободный / прогулка','Восстановление',0,[
     E('hip_mobility',1,'5-7 мин',0,'Мягкие круги'),
     E('thoracic_mobility',1,'5-7 мин',0,'Раскрытие')
-  ],'Прогулка / снег','Восстановление после ног и флейты'),
+  ],'Прогулка / снег','Восстановление'),
   'V1-Fri':T('V1','Fri','Силовая 3','Калистеника, статика, всё тело',60,[
     E('assisted_pullup',3,'6-8',90,'Фокус на контроле'),
-    E('bench_dip_short',3,'10-12',75,'Ограниченная амплитуда. При усталости кистей — жим вниз с резинкой.'),
-    E('incline_pushup',3,'8-12',75,'Ровный корпус. При усталости кистей — на рукоятках/кулаках.'),
-    E('lunge',3,'8-10',60,'Баланс и стабильность коленей'),
+    E('bench_dip_short',3,'10-12',75,'Ограниченная амплитуда'),
+    E('incline_pushup',3,'8-12',75,'Ровный корпус'),
+    E('lunge',3,'8-10',60,'Баланс и стабильность'),
     E('knee_raise',3,'8-10',60,'Подводящее к L-sit'),
     E('bike',1,'15 мин',0,'Спокойный пульс')
-  ],'Лёгкое кардио после (15–20 мин)','Сначала силовая, затем лёгкое кардио'),
+  ],'Лёгкое кардио после','Сначала силовая, затем кардио'),
   'V1-Sat':T('V1','Sat','Кардио 2','Опционально',30,[
-    E('bike',1,'30 мин',0,'Спокойный темп. Можно заменить на лестницу / эллипс / скакалку.')
+    E('bike',1,'30 мин',0,'Спокойный темп')
   ],'—','От тяжёлых ног среды > 48 часов'),
   'V1-Sun':T('V1','Sun','Отдых','Мягкий стретчинг / йога',20,[
     E('calf_stretch',1,'10 мин',0,'Мягкая растяжка'),
     E('folding',1,'10 мин',0,'Без боли')
-  ],'—','Перезагрузка перед новой неделей'),
+  ],'—','Перезагрузка'),
   'V2-Mon':T('V2','Mon','Экспресс «Всё тело»','3 круга суперсетов',30,[
     E('lat_pulldown',3,'10-12',30,'Сразу к следующему'),
     E('bodyweight_squat',3,'10-12',30,'Комфортный темп'),
     E('incline_pushup',3,'8-10',30,'Без отказа'),
     E('plank',3,'20-30 сек',90,'Финиш круга')
-  ],'—','Минимум для сохранения привычки'),
-  'V2-Thu':T('V2','Thu','Кардио + анти-флейта мобильность','Мобильность',30,[
-    E('brisk_walk',1,'10 мин',0,'5 мин шаг + 10 мин лёгкий бег / шаг в горку + 5 мин шаг'),
+  ],'—','Минимум для привычки'),
+  'V2-Thu':T('V2','Thu','Кардио + анти-флейта','Мобильность',30,[
+    E('brisk_walk',1,'10 мин',0,'5 мин шаг + 10 мин лёгкий бег + 5 мин шаг'),
     E('neck_mobility',1,'5 мин',0,'Мягкие наклоны'),
     E('shoulder_mobility',1,'5 мин',0,'Плечи и кисти'),
-    E('calf_stretch',1,'5 мин',0,'Икры и задняя поверхность бедра')
+    E('calf_stretch',1,'5 мин',0,'Икры')
   ],'—','При плохом самочувствии — только мобильность'),
   'V3-Mon':T('V3','Mon','Дом А','Спина, хват, кор',38,[
-    E('band_row',3,'12-15',60,'К поясу, лопатки вместе'),
+    E('band_row',3,'12-15',60,'К поясу'),
     E('band_face_pull',3,'12-15',60,'Локти на уровне плеч'),
     E('table_row',3,'8-12',75,'Корпус ровный'),
     E('bodyweight_squat',3,'15',60,'Комфортный темп'),
@@ -343,63 +346,63 @@ const TEMPLATES = {
     E('brisk_walk',1,'20 мин',0,'Или лестница 15 мин')
   ],'—','1 прогулка / лестница на неделе'),
   'V3-Wed':T('V3','Wed','Дом Б','Ноги, плечи, баланс',38,[
-    E('reverse_lunge',3,'8-10',75,'Колено не уходит за носок'),
+    E('reverse_lunge',3,'8-10',75,'Колено не за носок'),
     E('glute_bridge_one',3,'10-12',60,'Таз ровный'),
     E('incline_pushup',3,'10-12',75,'Корпус ровный'),
     E('band_lateral',3,'12-15',60,'Мягкий контроль'),
     E('folding',1,'5-7 мин',0,'Без боли')
-  ],'—','Без зала. «Домик» временно отложи до адаптации плеч.'),
+  ],'—','Без зала'),
   'V3-Fri':T('V3','Fri','Дом В','Калистеника, статика',33,[
-    E('band_pushdown',3,'12-15',60,'Безопасная замена брусьев'),
+    E('band_pushdown',3,'12-15',60,'Замена брусьев'),
     E('band_row',3,'12',60,'Одной рукой'),
-    E('wall_sit',3,'25-40 сек',60,'Бёдра параллельно полу'),
+    E('wall_sit',3,'25-40 сек',60,'Бёдра параллельно'),
     E('side_plank',2,'20-30 сек',45,'С колен или со стоп'),
-    E('l_sit_prep',3,'8-10 сек',60,'Упор руками или на предплечьях')
+    E('l_sit_prep',3,'8-10 сек',60,'Упор руками')
   ],'—','Короткая силовая')
 };
 
 const FORCE_TEMPLATES = {
   'F-GYM-1':{id:'F-GYM-1',v:'F',day:'',location:'gym',name:'Короткий круг на всё тело',focus:'Форс-мажор · зал',dur:25,exercises:[
-    E('lat_pulldown',2,'10-12',50,'Лёгкий вес; нейтральный хват при усталости кистей'),
+    E('lat_pulldown',2,'10-12',50,'Лёгкий вес; нейтральный хват'),
     E('leg_press',2,'10-12',50,'Или приседания с гантелью'),
-    E('incline_pushup',2,'8-10',50,'Или разгибание на трицепс с резинкой/блоком'),
-    E('face_pull',2,'12',50,'Спокойно, без рывка'),
-    E('plank',2,'20-30 сек',50,'Или «мёртвый жук» 8 на сторону')
-  ],'Разминка: 3 мин быстрый шаг на дорожке или эллипсе','2 круга, отдых между упражнениями 45–60 сек, не чаще 1–2 раз в неделю'},
+    E('incline_pushup',2,'8-10',50,'Или разгибание с резинкой'),
+    E('face_pull',2,'12',50,'Спокойно'),
+    E('plank',2,'20-30 сек',50,'Или мёртвый жук 8 на сторону')
+  ],extra:'Разминка: 3 мин быстрый шаг',logic:'2 круга, отдых 45–60 сек, не чаще 1–2 раз в неделю'},
   'F-GYM-2':{id:'F-GYM-2',v:'F',day:'',location:'gym',name:'Кардио и растяжка',focus:'Форс-мажор · зал',dur:25,exercises:[
-    E('bike',1,'15-20 мин',0,'Велотренажёр, эллипс или быстрый шаг с небольшим наклоном'),
-    E('thoracic_mobility',1,'2-3 мин',0,'Растяжка грудного отдела'),
+    E('bike',1,'15-20 мин',0,'Велотренажёр, эллипс или быстрый шаг'),
+    E('thoracic_mobility',1,'2-3 мин',0,'Растяжка'),
     E('neck_mobility',1,'1-2 мин',0,'Мягкие наклоны'),
     E('calf_stretch',1,'2 мин',0,'Икры')
-  ],'—','Если колени спокойны — 1 мин лёгкого бега / 2 мин шага; если реагируют — только вело или эллипс'},
+  ],extra:'—',logic:'Колени спокойны — 1 мин бег/2 мин шаг; иначе — вело или эллипс'},
   'F-GYM-3':{id:'F-GYM-3',v:'F',day:'',location:'gym',name:'Ноги и кор',focus:'Форс-мажор · зал',dur:30,exercises:[
     E('leg_press',2,'12',60,'Спокойно'),
-    E('rdl',2,'12',60,'Лёгкие гантели; при усталом хвате — ремни или ягодичный мостик 2×15'),
+    E('rdl',2,'12',60,'Лёгкие гантели; при усталом хвате — ремни'),
     E('calf_raise',2,'15',45,'Подъёмы на носки'),
-    E('plank',2,'20-30 сек',45,'Или «мёртвый жук» 2×20–30 сек'),
+    E('plank',2,'20-30 сек',45,'Или мёртвый жук'),
     E('band_row',2,'12-15',60,'Если это единственная тренировка недели'),
     E('face_pull',2,'12-15',60,'Если это единственная тренировка недели')
-  ],'—','Разносить с тяжёлыми ногами и бегом минимум на 24 часа'},
+  ],extra:'—',logic:'Разносить с тяжёлыми ногами и бегом минимум на 24 часа'},
   'F-HOME-1':{id:'F-HOME-1',v:'F',day:'',location:'home',name:'Скакалка (интервалы)',focus:'Форс-мажор · дом',dur:15,exercises:[
-    E('jump_rope',4,'20-30 сек',40,'3–4 раунда; мягкое покрытие и приземление'),
+    E('jump_rope',4,'20-30 сек',40,'3–4 раунда; мягкое приземление'),
     E('calf_stretch',1,'2-3 мин',0,'Икры и задняя поверхность бедра')
-  ],'Разминка: 2 мин (голеностоп, колени, плечи, кисти)','Не в день тяжёлой спины/хвата; при реакции колен или кистей — замена на быстрый шаг, лестницу или вело'},
+  ],extra:'Разминка: 2 мин (голеностоп, колени, плечи, кисти)',logic:'Не в день тяжёлой спины/хвата; при реакции колен или кистей — замена на шаг, лестницу или вело'},
   'F-HOME-2':{id:'F-HOME-2',v:'F',day:'',location:'home',name:'Мобильность и осанка',focus:'Форс-мажор · дом',dur:15,exercises:[
     E('cat_cow',1,'10 повторов',0,'Медленно'),
-    E('thoracic_mobility',1,'8 на сторону',0,'Раскрытие грудного отдела лёжа на боку или у стены'),
-    E('neck_mobility',1,'5 мин',0,'Мягкие наклоны и повороты, без резкого запрокидывания'),
-    E('band_external_rotation',2,'12',30,'Или «ангел у стены» в комфортной амплитуде'),
-    E('hand_open_close',1,'1-2 мин',0,'Раскрытие–сжатие кистей и растяжка предплечий')
-  ],'—','Спокойно, без боли'},
+    E('thoracic_mobility',1,'8 на сторону',0,'Раскрытие грудного отдела'),
+    E('neck_mobility',1,'5 мин',0,'Мягкие наклоны'),
+    E('band_external_rotation',2,'12',30,'Или «ангел у стены»'),
+    E('hand_open_close',1,'1-2 мин',0,'Раскрытие–сжатие кистей')
+  ],extra:'—',logic:'Спокойно, без боли'},
   'F-HOME-3':{id:'F-HOME-3',v:'F',day:'',location:'home',name:'Домашний круг с резинкой',focus:'Форс-мажор · дом',dur:25,exercises:[
     E('bodyweight_squat',2,'12-15',50,'Комфортный темп'),
-    E('incline_pushup',2,'8-12',50,'От устойчивой опоры, запястья нейтрально'),
-    E('band_row',2,'12-15',50,'Или горизонтальные подтягивания под столом 8–12'),
+    E('incline_pushup',2,'8-12',50,'Запястья нейтрально'),
+    E('band_row',2,'12-15',50,'Или подтягивания под столом'),
     E('band_face_pull',2,'12-15',50,'Локти на уровне плеч'),
     E('dead_bug',2,'8 на сторону',50,'Поясница прижата'),
-    E('superman',2,'10-12',50,'Маленькая амплитуда, рёбра вниз, голову не запрокидывать'),
+    E('superman',2,'10-12',50,'Рёбра вниз, голову не запрокидывать'),
     E('wall_sit',2,'20-30 сек',50,'Только если колени спокойны')
-  ],'—','2 круга, отдых 45–60 сек'}
+  ],extra:'—',logic:'2 круга, отдых 45–60 сек'}
 };
 
 const ALL_TEMPLATES = Object.assign({}, TEMPLATES, FORCE_TEMPLATES);
@@ -443,19 +446,24 @@ function dateForWeekDay(week, day){
   d.setDate(d.getDate()+offset);
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
+function getTpl(id){
+  if(!id)return null;
+  return ALL_TEMPLATES[id] || (state.customTemplates && state.customTemplates[id]) || null;
+}
 function templateIdForDate(dateStr, day){
   const ov=state.dayOverrides[dateStr];
   if(ov){
-    if(ov.force&&ALL_TEMPLATES[ov.force])return ov.force;
+    if(ov.force&&getTpl(ov.force))return ov.force;
     if(ov.mode&&MODES[ov.mode])return `${MODES[ov.mode].version}-${day}`;
   }
   const w=weekOfDate(state,dateStr);
+  const wov=state.weekOverrides[w];
+  if(wov&&wov[day]&&getTpl(wov[day]))return wov[day];
   const m=weekMode(w);
   return `${MODES[m].version}-${day}`;
 }
 function getTemplateForDate(dateStr, day){
-  const id=templateIdForDate(dateStr,day);
-  return ALL_TEMPLATES[id]||null;
+  return getTpl(templateIdForDate(dateStr,day));
 }
 function getTodayTemplate(){return getTemplateForDate(todayStr(), todayDay());}
 function exRepsIsTime(reps){return /сек|мин|—/.test(reps);}
@@ -463,6 +471,13 @@ function feelLabel(v){
   if(!v)return '—';
   const f=FEELS.find(x=>x.v===v);
   return f?`${f.emoji} ${f.label}`:String(v);
+}
+function allTplOptions(){
+  const opts=[];
+  Object.entries(TEMPLATES).forEach(([id,t])=>{if(t.exercises&&t.exercises.length)opts.push({id,name:t.name,group:'Встроенные'});});
+  Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{opts.push({id,name:'🚨 '+t.name,group:'Форс-мажор'});});
+  Object.entries(state.customTemplates||{}).forEach(([id,t])=>{opts.push({id,name:'✏️ '+t.name,group:'Мои'});});
+  return opts;
 }
 
 // ============ STATE ============
@@ -472,6 +487,8 @@ function defaultState(){return{
   startDate:todayStr(),
   weekMode:{},
   dayOverrides:{},
+  weekOverrides:{},
+  customTemplates:{},
   groupDays:{},
   flags:{snow:false,knees:false},
   sessions:[],
@@ -511,6 +528,8 @@ function migrateState(s){
   });
   if(!s.weekMode)s.weekMode={};
   if(!s.dayOverrides)s.dayOverrides={};
+  if(!s.weekOverrides)s.weekOverrides={};
+  if(!s.customTemplates)s.customTemplates={};
   if(!s.groupDays)s.groupDays={};
   if(!s.benchmarks)s.benchmarks={hangSec:[],pushups:[],plankSec:[]};
   if(!s.benchmarks.hangSec)s.benchmarks.hangSec=[];
@@ -542,94 +561,17 @@ function loadSession(){try{const r=localStorage.getItem(SKEY);if(r)return JSON.p
 
 // ============ PHOTO DB ============
 const PDB='forma_photos_v1';
-function openPhotoDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(PDB,1);
-    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos',{keyPath:'id'});};
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function savePhotoBlob(id,blob){
-  const db=await openPhotoDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('photos','readwrite');
-    tx.objectStore('photos').put({id,blob,ts:Date.now()});
-    tx.oncomplete=()=>resolve();
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function getPhotoBlob(id){
-  const db=await openPhotoDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('photos','readonly');
-    const req=tx.objectStore('photos').get(id);
-    req.onsuccess=()=>resolve(req.result?req.result.blob:null);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function deletePhotoBlob(id){
-  const db=await openPhotoDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('photos','readwrite');
-    tx.objectStore('photos').delete(id);
-    tx.oncomplete=()=>resolve();
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function loadPhotoUrls(){
-  for(const p of state.photos){
-    if(photoCache[p.id])continue;
-    try{
-      const blob=await getPhotoBlob(p.id);
-      if(blob)photoCache[p.id]=URL.createObjectURL(blob);
-    }catch(e){}
-  }
-}
-function compressImage(file,maxSide=900,quality=0.72){
-  return new Promise((resolve,reject)=>{
-    const img=new Image();
-    const url=URL.createObjectURL(file);
-    img.onload=()=>{
-      URL.revokeObjectURL(url);
-      let w=img.width,h=img.height;
-      if(w>maxSide||h>maxSide){
-        if(w>h){h=Math.round(h*(maxSide/w));w=maxSide;}
-        else{w=Math.round(w*(maxSide/h));h=maxSide;}
-      }
-      const c=document.createElement('canvas');
-      c.width=w;c.height=h;
-      c.getContext('2d').drawImage(img,0,0,w,h);
-      c.toBlob(b=>b?resolve(b):reject(new Error('compress fail')),'image/jpeg',quality);
-    };
-    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('load fail'));};
-    img.src=url;
-  });
-}
+function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PDB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function savePhotoBlob(id,blob){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').put({id,blob,ts:Date.now()});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+async function getPhotoBlob(id){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readonly');const req=tx.objectStore('photos').get(id);req.onsuccess=()=>resolve(req.result?req.result.blob:null);req.onerror=()=>reject(req.error);});}
+async function deletePhotoBlob(id){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+async function loadPhotoUrls(){for(const p of state.photos){if(photoCache[p.id])continue;try{const blob=await getPhotoBlob(p.id);if(blob)photoCache[p.id]=URL.createObjectURL(blob);}catch(e){}}}
+function compressImage(file,maxSide=900,quality=0.72){return new Promise((resolve,reject)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);let w=img.width,h=img.height;if(w>maxSide||h>maxSide){if(w>h){h=Math.round(h*(maxSide/w));w=maxSide;}else{w=Math.round(w*(maxSide/h));h=maxSide;}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);c.toBlob(b=>b?resolve(b):reject(new Error('fail')),'image/jpeg',quality);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('fail'));};img.src=url;});}
 
-// ============ TOAST ============
-function toast(msg){
-  const t=document.getElementById('toast');
-  if(!t)return;
-  t.textContent=msg;
-  t.classList.add('show');
-  clearTimeout(t._timer);
-  t._timer=setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-// ============ MODAL ============
-function openModal(html){
-  let host=document.getElementById('modal-host');
-  if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}
-  host.innerHTML=`<div class="modal-bg"><div class="modal">${html}</div></div>`;
-  document.body.style.overflow='hidden';
-}
-function closeModal(){
-  const host=document.getElementById('modal-host');
-  if(host)host.innerHTML='';
-  modalData=null;
-  document.body.style.overflow='';
-}
+// ============ TOAST / MODAL ============
+function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2500);}
+function openModal(html){let host=document.getElementById('modal-host');if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}host.innerHTML=`<div class="modal-bg"><div class="modal">${html}</div></div>`;document.body.style.overflow='hidden';}
+function closeModal(){const host=document.getElementById('modal-host');if(host)host.innerHTML='';modalData=null;document.body.style.overflow='';}
 
 // ============ RENDER ============
 function render(){
@@ -645,7 +587,6 @@ function render(){
   renderNav();
   renderTimerBar();
 }
-
 function renderNav(){
   const items=[
     ['today','Сегодня','M3 3v18h18M3 9h18'],
@@ -653,11 +594,8 @@ function renderNav(){
     ['progress','Прогресс','M3 3v18h18M7 14l4-4 4 4 4-4'],
     ['library','Библиотека','M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 0-2 2H6.5A2.5 2.5 0 0 1 4 19.5z']
   ];
-  document.getElementById('nav').innerHTML=items.map(([id,label,path])=>
-    `<button class="${screen===id?'active':''}" data-nav="${id}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${label}</button>`
-  ).join('');
+  document.getElementById('nav').innerHTML=items.map(([id,label,path])=>`<button class="${screen===id?'active':''}" data-nav="${id}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${label}</button>`).join('');
 }
-
 function calcStreak(){
   if(!state.sessions.length)return 0;
   const days=new Set(state.sessions.map(s=>s.date));
@@ -682,23 +620,16 @@ function header(title,sub){
   return `<div class="header">
     <div><div class="title">${title}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>
     <div style="text-align:right;flex-shrink:0">
-      <div class="level-chip" data-action="open-profile" title="Профиль и настройки">
-        <span class="lv">Ур. ${lvl}</span>
-        <span class="muted">${state.xp} XP</span>
-        <span class="muted" style="font-size:11px">⚙</span>
-      </div>
+      <div class="level-chip" data-action="open-profile"><span class="lv">Ур. ${lvl}</span><span class="muted">${state.xp} XP</span><span class="muted" style="font-size:11px">⚙</span></div>
       <div class="xp-bar"><div class="fill" style="width:${xpPct}%"></div></div>
       ${streak>0?`<div class="streak-pill" style="margin-top:6px">🔥 ${streak} дн.</div>`:''}
     </div>
   </div>`;
 }
-
 function barChart(data){
   if(!data.length)return `<div class="xs muted">Нет данных</div>`;
   const max=Math.max(...data.map(d=>d.v),1);
-  return `<div class="bar-chart">${data.slice(-8).map(d=>
-    `<div class="bar" style="height:${Math.max(4,(d.v/max)*100)}%"><span class="lbl">${d.v}</span><span class="dt">${d.d.slice(5)}</span></div>`
-  ).join('')}</div>`;
+  return `<div class="bar-chart">${data.slice(-8).map(d=>`<div class="bar" style="height:${Math.max(4,(d.v/max)*100)}%"><span class="lbl">${d.v}</span><span class="dt">${d.d.slice(5)}</span></div>`).join('')}</div>`;
 }
 
 // ============ TODAY ============
@@ -725,73 +656,32 @@ function renderToday(){
   h+=`<div class="hint">Меняет <b>только сегодня</b>. Режим всей недели — в «Плане». Сейчас неделя: ${MODES[weekMode(w)].icon} ${MODES[weekMode(w)].name}.</div>`;
 
   if(effForce&&tpl){
-    h+=`<div class="banner info">
-      Форс-мажор на сегодня: <b>${esc(tpl.name)}</b>
-      <button class="btn sm ghost" style="margin-left:8px" data-action="clear-day-override">Сбросить</button>
-    </div>`;
+    h+=`<div class="banner info">Форс-мажор на сегодня: <b>${esc(tpl.name)}</b> <button class="btn sm ghost" style="margin-left:8px" data-action="clear-day-override">Сбросить</button></div>`;
   }
   if(deload)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
 
   const target=weekMode(w)==='gym'?4:3;
   const doneThisWeek=state.sessions.filter(s=>weekOfDate(state,s.date)===w).length;
   const pct=Math.min(100,(doneThisWeek/target)*100);
-  h+=`<div class="weekly-progress">
-    <div class="row between"><span class="small">На этой неделе</span><span class="small"><b>${doneThisWeek}</b> / ${target}</span></div>
-    <div class="weekly-bar"><div class="fill" style="width:${pct}%"></div></div>
-  </div>`;
+  h+=`<div class="weekly-progress"><div class="row between"><span class="small">На этой неделе</span><span class="small"><b>${doneThisWeek}</b> / ${target}</span></div><div class="weekly-bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
 
-  h+=`<div class="row wrap gap mb">
-    <button class="chip ${state.flags.snow?'active':''}" data-flag="snow">❄ Был снег</button>
-    <button class="chip ${state.flags.knees?'active':''}" data-flag="knees">🦵 Колени</button>
-  </div>`;
+  h+=`<div class="row wrap gap mb"><button class="chip ${state.flags.snow?'active':''}" data-flag="snow">❄ Был снег</button><button class="chip ${state.flags.knees?'active':''}" data-flag="knees">🦵 Колени</button></div>`;
 
   if(!tpl||tpl.exercises.length===0){
-    h+=`<div class="card"><h2>Отдых</h2><p class="muted small">Сегодня по плану отдых или свободный день.</p></div>`;
+    h+=`<div class="card"><h2>Отдых</h2><p class="muted small">Сегодня по плану отдых.</p></div>`;
   } else if(done){
-    h+=`<div class="card">
-      <div class="row between mb">
-        <div><h2>${esc(tpl.name)}</h2><div class="muted small">${esc(tpl.focus)}</div></div>
-        <div class="tag ok">✓ Выполнено</div>
-      </div>
-      <div class="small muted">Оценка: ${feelLabel(done.feel)}${done.note?` · ${esc(done.note)}`:''}${done.xpGained?` · +${done.xpGained} XP`:''}</div>
-    </div>`;
+    h+=`<div class="card"><div class="row between mb"><div><h2>${esc(tpl.name)}</h2><div class="muted small">${esc(tpl.focus||'')}</div></div><div class="tag ok">✓ Выполнено</div></div><div class="small muted">Оценка: ${feelLabel(done.feel)}${done.note?` · ${esc(done.note)}`:''}${done.xpGained?` · +${done.xpGained} XP`:''}</div></div>`;
   } else {
-    h+=`<div class="card">
-      <div class="row between mb">
-        <div><h2>${esc(tpl.name)}</h2><div class="muted small">${esc(tpl.focus)}${tpl.dur?` · ~${tpl.dur} мин`:''}</div></div>
-      </div>
-      ${tpl.exercises.length?`<div class="small muted mb">${tpl.exercises.length} упражнений</div>`:''}
-      <button class="btn primary block" data-action="start-today">Начать тренировку</button>
-      <div class="row gap mt">
-        <button class="btn sm ghost grow" data-action="light-version">Лёгкая версия</button>
-        <button class="btn sm ghost grow" data-action="15min">15 минут</button>
-        <button class="btn sm ghost grow" data-action="bad-day">Плохо</button>
-      </div>
-    </div>`;
+    h+=`<div class="card"><div class="row between mb"><div><h2>${esc(tpl.name)}</h2><div class="muted small">${esc(tpl.focus||'')}${tpl.dur?` · ~${tpl.dur} мин`:''}</div></div></div>${tpl.exercises.length?`<div class="small muted mb">${tpl.exercises.length} упражнений</div>`:''}<button class="btn primary block" data-action="start-today">Начать тренировку</button><button class="btn sm ghost block mt" data-action="light-version">Лёгкая версия</button></div>`;
   }
 
-  h+=`<div class="row between mb mt">
-    <h3>Групповое · опционально</h3>
-    <button class="chip ${groupType?'active':''}" data-action="open-group-picker" data-date="${todayStr_}">👥 ${groupType?'Изменить':'Добавить'}</button>
-  </div>`;
+  h+=`<div class="row between mb mt"><h3>Групповое · опционально</h3><button class="chip ${groupType?'active':''}" data-action="open-group-picker" data-date="${todayStr_}">👥 ${groupType?'Изменить':'Добавить'}</button></div>`;
   if(groupType){
     const g=GROUP_TEMPLATES[groupType];
     if(groupDone){
-      h+=`<div class="group-card">
-        <div class="row between">
-          <div><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted">${esc(g.focus)}</div></div>
-          <div class="tag ok">✓</div>
-        </div>
-      </div>`;
+      h+=`<div class="group-card"><div class="row between"><div><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted">${esc(g.focus)}</div></div><div class="tag ok">✓</div></div></div>`;
     } else {
-      h+=`<div class="group-card">
-        <div style="font-weight:600">${esc(g.name)}</div>
-        <div class="xs muted mt">${esc(g.desc)}</div>
-        <div class="row gap mt">
-          <button class="btn sm ghost grow" data-action="open-group-finish" data-date="${todayStr_}" data-type="${groupType}">Отметить выполненным</button>
-          <button class="btn sm ghost" data-action="clear-group" data-date="${todayStr_}">Убрать</button>
-        </div>
-      </div>`;
+      h+=`<div class="group-card"><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted mt">${esc(g.desc)}</div><div class="row gap mt"><button class="btn sm ghost grow" data-action="open-group-finish" data-date="${todayStr_}" data-type="${groupType}">Отметить</button><button class="btn sm ghost" data-action="clear-group" data-date="${todayStr_}">Убрать</button></div></div>`;
     }
   }
 
@@ -802,12 +692,7 @@ function renderToday(){
     const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd.getDay()];
     const t=getTemplateForDate(ds,dn);
     if(t&&t.exercises.length>0){
-      h+=`<div class="card clickable" data-action="view-template" data-tpl="${t.id}">
-        <div class="row between">
-          <div><div class="small">${DAYS[dn]} · ${esc(t.name)}</div><div class="xs muted">${esc(t.focus)}</div></div>
-          <div class="muted xs">${t.dur?t.dur+' мин':''}</div>
-        </div>
-      </div>`;
+      h+=`<div class="card clickable" data-action="view-template" data-tpl="${t.id}"><div class="row between"><div><div class="small">${DAYS[dn]} · ${esc(t.name)}</div><div class="xs muted">${esc(t.focus||'')}</div></div><div class="muted xs">${t.dur?t.dur+' мин':''}</div></div></div>`;
     }
   }
   return h;
@@ -819,7 +704,6 @@ function renderPlan(){
   if(!planViewWeek||planViewWeek<1)planViewWeek=w;
   const vw=planViewWeek;
   const m=weekMode(vw);
-  const v=MODES[m].version;
   const deload=vw===7||vw===8;
   let h=header('План',`Сейчас: неделя ${w}`);
 
@@ -844,14 +728,15 @@ function renderPlan(){
 
   h+=`<div class="week-grid">`;
   DAY_ORDER.forEach(dn=>{
-    const t=TEMPLATES[`${v}-${dn}`];
     const date=dateForWeekDay(vw,dn);
+    const t=getTemplateForDate(date,dn);
     const isToday=dn===todayDay()&&vw===w;
     const hasS=t&&state.sessions.some(s=>s.templateId===t.id&&weekOfDate(state,s.date)===vw&&!s.isGroup);
     const hasGroup=state.groupDays[date];
+    const hasOv=state.weekOverrides[vw]&&state.weekOverrides[vw][dn];
     const title=t&&t.name&&t.exercises.length>0?t.name:'—';
     h+=`<div class="day-cell ${isToday?'today':''} ${hasS?'done':''}" data-action="view-day" data-day="${dn}" data-week="${vw}">
-      <div class="d">${DAYS[dn]}</div>
+      <div class="d">${DAYS[dn]}${hasOv?' ✏️':''}</div>
       <div class="t">${esc(title)}</div>
       ${t&&t.dur?`<div class="xs muted">${t.dur}м</div>`:''}
       ${hasGroup?`<div class="xs">👥</div>`:''}
@@ -860,26 +745,22 @@ function renderPlan(){
   });
   h+=`</div>`;
 
-  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. 👥 — групповое добавлено в этот день. Форс-мажор — только на «Сегодня».</div></div>`;
+  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. ✏️ — на день назначен свой шаблон.</div></div>`;
   return h;
 }
 
 // ============ WORKOUT ============
 function getEntryConfig(exId){
-  const tpl=ALL_TEMPLATES[session.templateId];
+  const tpl=getTpl(session.templateId);
   const tplEx=tpl.exercises.find(x=>x.ex===exId);
   const extra=(session.extra||[]).find(x=>x.ex===exId);
   const base=extra||tplEx;
   if(!base)return null;
   const ov=session.overrides&&session.overrides[exId];
-  return {
-    reps:(ov&&ov.reps!=null)?ov.reps:base.reps,
-    rest:(ov&&ov.rest!=null)?ov.rest:base.rest
-  };
+  return {reps:(ov&&ov.reps!=null)?ov.reps:base.reps,rest:(ov&&ov.rest!=null)?ov.rest:base.rest};
 }
 function defaultExConfig(exId){
-  const e=EXERCISES[exId];
-  if(!e)return {sets:3,reps:'10-12',rest:60};
+  const e=EXERCISES[exId];if(!e)return {sets:3,reps:'10-12',rest:60};
   if(e.cat==='cardio')return {sets:1,reps:'10-15 мин',rest:60};
   if(e.cat==='mobility')return {sets:1,reps:'5-10 мин',rest:30};
   if(e.cat==='static')return {sets:3,reps:'20-30 сек',rest:60};
@@ -892,72 +773,39 @@ function addSetForEx(exId){
   const count=session.sets.filter(s=>s.ex===exId).length;
   const reps=isTime?'':(cfg.reps.split('-')[0].split(' ')[0]||'10');
   session.sets.push({ex:exId,idx:count,weight:'',reps,done:false});
-  saveSession();
-  render();
+  saveSession();render();
 }
 function removeLastSet(exId){
   if(!session)return;
   const idxs=session.sets.map((s,i)=>s.ex===exId?i:-1).filter(i=>i>=0);
   if(!idxs.length)return;
   session.sets.splice(idxs[idxs.length-1],1);
-  let n=0;
-  session.sets.forEach(s=>{if(s.ex===exId)s.idx=n++;});
-  saveSession();
-  render();
+  let n=0;session.sets.forEach(s=>{if(s.ex===exId)s.idx=n++;});
+  saveSession();render();
 }
 function addExerciseToSession(exId){
   if(!session)return;
-  if(session.sets.some(s=>s.ex===exId)){
-    addSetForEx(exId);
-    toast('Упражнение уже есть — добавил подход');
-    return;
-  }
+  if(session.sets.some(s=>s.ex===exId)){addSetForEx(exId);toast('Уже есть — добавил подход');return;}
   const cfg=defaultExConfig(exId);
   if(!session.extra)session.extra=[];
   session.extra.push({ex:exId,sets:cfg.sets,reps:cfg.reps,rest:cfg.rest,note:EXERCISES[exId].note});
   const isTime=exRepsIsTime(cfg.reps);
   const reps=isTime?'':(cfg.reps.split('-')[0].split(' ')[0]||'10');
-  for(let i=0;i<cfg.sets;i++){
-    session.sets.push({ex:exId,idx:i,weight:'',reps,done:false});
-  }
-  saveSession();
-  closeModal();
-  render();
-  toast('Упражнение добавлено');
+  for(let i=0;i<cfg.sets;i++)session.sets.push({ex:exId,idx:i,weight:'',reps,done:false});
+  saveSession();closeModal();render();toast('Добавлено');
 }
 function renderWorkout(){
   if(!session)return `<div class="empty">Нет активной тренировки.<br><button class="btn primary mt" data-nav="today">К сегодня</button></div>`;
-  const tpl=ALL_TEMPLATES[session.templateId];
+  const tpl=getTpl(session.templateId);
+  if(!tpl)return `<div class="empty">Шаблон не найден.<br><button class="btn primary mt" data-action="abort-workout">К сегодня</button></div>`;
   const elapsed=Math.floor((Date.now()-session.startedAt)/1000);
   const entries=[];
-  tpl.exercises.forEach(ex=>{
-    if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:false});
-  });
-  (session.extra||[]).forEach(ex=>{
-    if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:true});
-  });
+  tpl.exercises.forEach(ex=>{if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:false});});
+  (session.extra||[]).forEach(ex=>{if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:true});});
 
-  let h=`<div class="row between mb">
-    <div><div style="font-size:20px;font-weight:600">${esc(tpl.name)}</div><div class="muted xs">${esc(tpl.focus)}</div></div>
-    <div class="row gap">
-      <span class="muted small" id="elapsed">${fmtTime(elapsed)}</span>
-      <button class="btn sm ghost" data-action="abort-workout">✕</button>
-    </div>
-  </div>`;
+  let h=`<div class="row between mb"><div><div style="font-size:20px;font-weight:600">${esc(tpl.name)}</div><div class="muted xs">${esc(tpl.focus||'')}</div></div><div class="row gap"><span class="muted small" id="elapsed">${fmtTime(elapsed)}</span><button class="btn sm ghost" data-action="abort-workout">✕</button></div></div>`;
 
-  h+=`<div class="warmup-card ${session.warmupDone?'done':''}">
-    <div class="row between">
-      <div style="font-weight:600">Разминка 7–10 мин</div>
-      <button class="check ${session.warmupDone?'on':''}" data-action="toggle-warmup">${session.warmupDone?'✓':''}</button>
-    </div>
-    <ul class="warmup-list">
-      <li>Вращения кистями, локтями, плечами</li>
-      <li>Грудной отдел, мягкие наклоны шеи</li>
-      <li>«Кошка-корова» / круги тазом</li>
-      <li>10–15 полуприседов + 3–5 мин ходьбы</li>
-      <li>Для флейтистки: наружная ротация 2×12–15, «раскрыть–сжать» кисть 1–2 мин</li>
-    </ul>
-  </div>`;
+  h+=`<div class="warmup-card ${session.warmupDone?'done':''}"><div class="row between"><div style="font-weight:600">Разминка 7–10 мин</div><button class="check ${session.warmupDone?'on':''}" data-action="toggle-warmup">${session.warmupDone?'✓':''}</button></div><ul class="warmup-list"><li>Вращения кистями, локтями, плечами</li><li>Грудной отдел, мягкие наклоны шеи</li><li>«Кошка-корова» / круги тазом</li><li>10–15 полуприседов + 3–5 мин ходьбы</li><li>Для флейтистки: наружная ротация 2×12–15, «раскрыть–сжать» кисть 1–2 мин</li></ul></div>`;
 
   entries.forEach((entry,exIdx)=>{
     const e=EXERCISES[entry.ex];
@@ -966,238 +814,113 @@ function renderWorkout(){
     const allDone=sets.length&&sets.every(s=>s.done);
     const isTime=exRepsIsTime(cfg.reps);
     const note=entry.note||e.note;
-    h+=`<div class="ex-card ${allDone?'done':''}">
-      <div class="row between">
-        <div class="grow">
-          <div style="font-weight:600">${exIdx+1}. ${esc(e.name)}</div>
-          <div class="xs muted mt">${sets.length}×${esc(cfg.reps)}${cfg.rest?` · отдых ${cfg.rest}с`:''}</div>
-          ${note?`<div class="xs muted">${esc(note)}</div>`:''}
-        </div>
-      </div>
-      <div class="sets">`;
+    h+=`<div class="ex-card ${allDone?'done':''}"><div class="row between"><div class="grow"><div style="font-weight:600">${exIdx+1}. ${esc(e.name)}</div><div class="xs muted mt">${sets.length}×${esc(cfg.reps)}${cfg.rest?` · отдых ${cfg.rest}с`:''}</div>${note?`<div class="xs muted">${esc(note)}</div>`:''}</div></div><div class="sets">`;
     sets.forEach(s=>{
       const idx=session.sets.indexOf(s);
-      h+=`<div class="set-row ${s.done?'done':''}">
-        <span class="sn">${s.idx+1}</span>
-        ${isTime?``:`<input class="num" type="text" inputmode="decimal" placeholder="вес" value="${esc(s.weight||'')}" data-set-weight="${idx}">`}
-        ${isTime?``:`<span class="xs muted">×</span>`}
-        <input class="num" type="text" placeholder="${isTime?'сек/мин':'повт'}" value="${esc(s.reps||'')}" data-set-reps="${idx}">
-        <div class="grow"></div>
-        <button class="check ${s.done?'on':''}" data-action="toggle-set" data-idx="${idx}">${s.done?'✓':''}</button>
-      </div>`;
+      h+=`<div class="set-row ${s.done?'done':''}"><span class="sn">${s.idx+1}</span>${isTime?``:`<input class="num" type="text" inputmode="decimal" placeholder="вес" value="${esc(s.weight||'')}" data-set-weight="${idx}">`}${isTime?``:`<span class="xs muted">×</span>`}<input class="num" type="text" placeholder="${isTime?'сек/мин':'повт'}" value="${esc(s.reps||'')}" data-set-reps="${idx}"><div class="grow"></div><button class="check ${s.done?'on':''}" data-action="toggle-set" data-idx="${idx}">${s.done?'✓':''}</button></div>`;
     });
-    h+=`</div>
-      <div class="row gap mt">
-        <button class="btn sm ghost grow" data-action="add-set" data-ex="${entry.ex}">＋ подход</button>
-        <button class="btn sm ghost grow" data-action="remove-set" data-ex="${entry.ex}">－ подход</button>
-      </div>
-      <div class="row gap mt">
-        <button class="btn sm ghost grow" data-action="replace-ex" data-ex="${entry.ex}">Заменить</button>
-        <button class="btn sm ghost grow" data-action="skip-ex" data-ex="${entry.ex}">Пропустить</button>
-        <button class="btn sm ghost grow" data-action="edit-ex-params" data-ex="${entry.ex}">Параметры</button>
-      </div>
-    </div>`;
+    h+=`</div><div class="row gap mt"><button class="btn sm ghost grow" data-action="add-set" data-ex="${entry.ex}">＋ подход</button><button class="btn sm ghost grow" data-action="remove-set" data-ex="${entry.ex}">－ подход</button></div><div class="row gap mt"><button class="btn sm ghost grow" data-action="replace-ex" data-ex="${entry.ex}">Заменить</button><button class="btn sm ghost grow" data-action="skip-ex" data-ex="${entry.ex}">Пропустить</button><button class="btn sm ghost grow" data-action="edit-ex-params" data-ex="${entry.ex}">Параметры</button></div></div>`;
   });
 
-  h+=`<button class="btn ghost block mt" data-action="open-add-ex">＋ Добавить упражнение</button>`;
-  h+=`<button class="btn primary block mt" data-action="finish-workout">Завершить тренировку</button><div style="height:20px"></div>`;
+  h+=`<button class="btn ghost block mt" data-action="open-add-ex">＋ Добавить упражнение</button><button class="btn primary block mt" data-action="finish-workout">Завершить тренировку</button><div style="height:20px"></div>`;
   return h;
 }
 
 // ============ PROGRESS ============
 function renderProgress(){
   let h=header('Прогресс',`Тренировок: ${state.sessions.length} · Наград: ${state.badges.length}/${BADGES.length}`);
-  h+=`<div class="prog-tabs">
-    <button class="${progTab==='stats'?'active':''}" data-action="prog-tab" data-tab="stats">Статы</button>
-    <button class="${progTab==='gallery'?'active':''}" data-action="prog-tab" data-tab="gallery">Галерея</button>
-    <button class="${progTab==='history'?'active':''}" data-action="prog-tab" data-tab="history">История</button>
-  </div>`;
-
+  h+=`<div class="prog-tabs"><button class="${progTab==='stats'?'active':''}" data-action="prog-tab" data-tab="stats">Статы</button><button class="${progTab==='gallery'?'active':''}" data-action="prog-tab" data-tab="gallery">Галерея</button><button class="${progTab==='history'?'active':''}" data-action="prog-tab" data-tab="history">История</button></div>`;
   if(progTab==='gallery')return h+renderGallery();
   if(progTab==='history')return h+renderHistory();
-
   const bench=state.benchmarks;
   const lastHang=bench.hangSec.length?bench.hangSec[bench.hangSec.length-1].v:'—';
   const lastPush=bench.pushups.length?bench.pushups[bench.pushups.length-1].v:'—';
   const lastPlank=bench.plankSec.length?bench.plankSec[bench.plankSec.length-1].v:'—';
   const streak=calcStreak();
-
-  h+=`<div class="stat-row">
-    <div class="stat"><div class="v">${lastHang}</div><div class="l">Вис, сек</div></div>
-    <div class="stat"><div class="v">${lastPush}</div><div class="l">Отжимания</div></div>
-    <div class="stat"><div class="v">${lastPlank}</div><div class="l">Планка, сек</div></div>
-  </div>`;
-
-  h+=`<div class="stat-row">
-    <div class="stat"><div class="v">${streak}</div><div class="l">Стрик, дн</div></div>
-    <div class="stat"><div class="v">${state.sessions.length}</div><div class="l">Всего</div></div>
-    <div class="stat"><div class="v">${state.photos.length}</div><div class="l">Фото</div></div>
-  </div>`;
-
+  h+=`<div class="stat-row"><div class="stat"><div class="v">${lastHang}</div><div class="l">Вис, сек</div></div><div class="stat"><div class="v">${lastPush}</div><div class="l">Отжимания</div></div><div class="stat"><div class="v">${lastPlank}</div><div class="l">Планка, сек</div></div></div>`;
+  h+=`<div class="stat-row"><div class="stat"><div class="v">${streak}</div><div class="l">Стрик, дн</div></div><div class="stat"><div class="v">${state.sessions.length}</div><div class="l">Всего</div></div><div class="stat"><div class="v">${state.photos.length}</div><div class="l">Фото</div></div></div>`;
   const lastW=state.weights.length?state.weights[state.weights.length-1]:null;
-  h+=`<div class="card"><h3 class="mb">Вес тела</h3>
-    ${lastW?`<div class="small mb">Последний: <b>${lastW.v}</b> кг · ${fmtRu(lastW.d)}</div>`:`<div class="xs muted mb">Пока не записан</div>`}
-    ${barChart(state.weights.map(w=>({d:w.d,v:w.v})))}
-    <div class="weight-row">
-      <input class="num" type="number" step="0.1" placeholder="кг" id="inWeight" style="width:90px">
-      <button class="btn sm" data-action="add-weight">Записать</button>
-    </div>
-  </div>`;
-
+  h+=`<div class="card"><h3 class="mb">Вес тела</h3>${lastW?`<div class="small mb">Последний: <b>${lastW.v}</b> кг · ${fmtRu(lastW.d)}</div>`:`<div class="xs muted mb">Пока не записан</div>`}${barChart(state.weights.map(w=>({d:w.d,v:w.v})))}<div class="weight-row"><input class="num" type="number" step="0.1" placeholder="кг" id="inWeight" style="width:90px"><button class="btn sm" data-action="add-weight">Записать</button></div></div>`;
   h+=`<div class="card"><h3 class="mb">Вис на турнике, сек</h3>${barChart(bench.hangSec)}<div class="row gap mt"><input class="num" type="number" placeholder="сек" id="inHang"><button class="btn sm" data-action="add-bench" data-type="hangSec">Записать</button></div></div>`;
   h+=`<div class="card"><h3 class="mb">Отжимания (макс.)</h3>${barChart(bench.pushups)}<div class="row gap mt"><input class="num" type="number" placeholder="раз" id="inPush"><button class="btn sm" data-action="add-bench" data-type="pushups">Записать</button></div></div>`;
   h+=`<div class="card"><h3 class="mb">Планка, сек</h3>${barChart(bench.plankSec)}<div class="row gap mt"><input class="num" type="number" placeholder="сек" id="inPlank"><button class="btn sm" data-action="add-bench" data-type="plankSec">Записать</button></div></div>`;
-
-  h+=`<h3 class="mb mt">Награды</h3>`;
-  h+=`<div class="card"><div class="badge-grid">`;
-  BADGES.forEach(b=>{
-    const unlocked=state.badges.includes(b.id);
-    h+=`<div class="badge ${unlocked?'unlocked':''}">
-      <div class="bi">${b.icon}</div>
-      <div class="bn">${esc(b.name)}</div>
-      <div class="bd">${esc(b.desc)}</div>
-    </div>`;
-  });
+  h+=`<h3 class="mb mt">Награды</h3><div class="card"><div class="badge-grid">`;
+  BADGES.forEach(b=>{const unlocked=state.badges.includes(b.id);h+=`<div class="badge ${unlocked?'unlocked':''}"><div class="bi">${b.icon}</div><div class="bn">${esc(b.name)}</div><div class="bd">${esc(b.desc)}</div></div>`;});
   h+=`</div></div>`;
   return h;
 }
-
 function renderGallery(){
   const photos=[...state.photos].reverse();
-  let h=`<div class="hint">Фото только на этом устройстве. Сжатие ~900px. Для «до/после» включи сравнение и выбери 2 фото.</div>`;
-  h+=`<div class="compare-bar row gap">
-    <button class="chip ${compareMode?'active':''}" data-action="toggle-compare">${compareMode?'✓ Сравнение':'Сравнить 2 фото'}</button>
-    ${compareMode?`<button class="btn sm primary ${compareSel.length===2?'':'ghost'}" data-action="show-compare" ${compareSel.length===2?'':'disabled style="opacity:.5"'}>Показать (${compareSel.length}/2)</button>
-    <button class="btn sm ghost" data-action="cancel-compare">Отмена</button>`:''}
-  </div>`;
-
+  let h=`<div class="hint">Фото только на этом устройстве. Для «до/после» включи сравнение и выбери 2 фото.</div>`;
+  h+=`<div class="compare-bar row gap"><button class="chip ${compareMode?'active':''}" data-action="toggle-compare">${compareMode?'✓ Сравнение':'Сравнить 2 фото'}</button>${compareMode?`<button class="btn sm primary ${compareSel.length===2?'':'ghost'}" data-action="show-compare" ${compareSel.length===2?'':'disabled style="opacity:.5"'}>Показать (${compareSel.length}/2)</button><button class="btn sm ghost" data-action="cancel-compare">Отмена</button>`:''}</div>`;
   h+=`<div class="gallery-grid">`;
-  if(!compareMode){
-    h+=`<label class="gallery-upload"><span style="font-size:28px">＋</span><span>Добавить фото</span><input type="file" accept="image/*" id="photoInput"></label>`;
-  }
-  photos.forEach(p=>{
-    const src=photoCache[p.id]||'';
-    const sel=compareSel.includes(p.id);
-    const action=compareMode?'toggle-photo-sel':'view-photo';
-    h+=`<div class="gallery-item ${sel?'selected':''}" data-action="${action}" data-id="${p.id}">
-      <div class="sel-mark">✓</div>
-      ${src?`<img src="${src}" alt="" loading="lazy">`:`<div class="muted xs" style="padding:20px;text-align:center">…</div>`}
-      <div class="meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div>
-      ${!compareMode?`<button class="del" data-action="del-photo" data-id="${p.id}" title="Удалить">✕</button>`:''}
-    </div>`;
-  });
+  if(!compareMode)h+=`<label class="gallery-upload"><span style="font-size:28px">＋</span><span>Добавить фото</span><input type="file" accept="image/*" id="photoInput"></label>`;
+  photos.forEach(p=>{const src=photoCache[p.id]||'';const sel=compareSel.includes(p.id);const action=compareMode?'toggle-photo-sel':'view-photo';h+=`<div class="gallery-item ${sel?'selected':''}" data-action="${action}" data-id="${p.id}"><div class="sel-mark">✓</div>${src?`<img src="${src}" alt="" loading="lazy">`:`<div class="muted xs" style="padding:20px;text-align:center">…</div>`}<div class="meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div>${!compareMode?`<button class="del" data-action="del-photo" data-id="${p.id}">✕</button>`:''}</div>`;});
   h+=`</div>`;
-  if(!photos.length)h+=`<div class="empty">Пока нет фото. Добавь первое — до/после, осанка, прогресс.</div>`;
+  if(!photos.length)h+=`<div class="empty">Пока нет фото.</div>`;
   else if(photos.length<2)h+=`<div class="xs muted mt">Для сравнения нужно минимум 2 фото.</div>`;
   return h;
 }
-
 function openCompareModal(){
   if(compareSel.length!==2)return;
   const [a,b]=compareSel.map(id=>state.photos.find(p=>p.id===id)).filter(Boolean);
   if(!a||!b)return;
-  let left=a,right=b;
-  if(a.date>b.date){left=b;right=a;}
-  const srcL=photoCache[left.id]||'';
-  const srcR=photoCache[right.id]||'';
-  const html=`<div class="row between mb"><h2>Сравнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="compare-view">
-      <div class="col">
-        ${srcL?`<img src="${srcL}" alt="">`:'—'}
-        <div class="cap">${fmtRu(left.date)}${left.note?`<br>${esc(left.note)}`:''}</div>
-      </div>
-      <div class="col">
-        ${srcR?`<img src="${srcR}" alt="">`:'—'}
-        <div class="cap">${fmtRu(right.date)}${right.note?`<br>${esc(right.note)}`:''}</div>
-      </div>
-    </div>
-    <div class="xs muted mt" style="text-align:center">Слева — раньше · справа — позже</div>
-    <button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
-  openModal(html);
+  let left=a,right=b;if(a.date>b.date){left=b;right=a;}
+  const srcL=photoCache[left.id]||'',srcR=photoCache[right.id]||'';
+  openModal(`<div class="row between mb"><h2>Сравнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="compare-view"><div class="col">${srcL?`<img src="${srcL}">`:'—'}<div class="cap">${fmtRu(left.date)}</div></div><div class="col">${srcR?`<img src="${srcR}">`:'—'}<div class="cap">${fmtRu(right.date)}</div></div></div><button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`);
 }
-
 function renderHistory(){
   let h=`<div class="card"><h3 class="mb">История тренировок</h3>`;
   const recent=state.sessions.slice().reverse();
-  if(!recent.length)h+=`<div class="muted small">Пока пусто. Начни первую тренировку.</div>`;
-  else recent.forEach(s=>{
-    const tag=s.isGroup?'👥 ':s.light?'⏱ ':'';
-    h+=`<div class="sess-item">
-      <div><div class="small">${fmtRu(s.date)} · ${tag}${esc(s.templateTitle||s.templateName||s.templateId)}</div>
-      <div class="xs muted">${feelLabel(s.feel)}${s.note?` · ${esc(s.note)}`:''}${s.xpGained?` · +${s.xpGained} XP`:''}</div></div>
-    </div>`;
-  });
-  h+=`</div>`;
-  h+=`<div class="card"><h3 class="mb">Данные</h3><div class="row gap"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div>
-  <div class="xs muted mt">Экспорт не включает фото (они в IndexedDB).</div></div>`;
+  if(!recent.length)h+=`<div class="muted small">Пока пусто.</div>`;
+  else recent.forEach(s=>{const tag=s.isGroup?'👥 ':s.light?'⏱ ':'';h+=`<div class="sess-item"><div><div class="small">${fmtRu(s.date)} · ${tag}${esc(s.templateTitle||s.templateName||s.templateId)}</div><div class="xs muted">${feelLabel(s.feel)}${s.note?` · ${esc(s.note)}`:''}${s.xpGained?` · +${s.xpGained} XP`:''}</div></div></div>`;});
+  h+=`</div><div class="card"><h3 class="mb">Данные</h3><div class="row gap"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div><div class="xs muted mt">Экспорт включает свои тренировки и назначения на недели. Фото — отдельно (IndexedDB).</div></div>`;
   return h;
 }
 
 // ============ LIBRARY ============
 function renderLibrary(){
   let h=header('Библиотека','Упражнения и все тренировки');
-  h+=`<div class="lib-tabs">
-    <button class="${libTab==='exercises'?'active':''}" data-action="lib-tab" data-tab="exercises">Упражнения</button>
-    <button class="${libTab==='templates'?'active':''}" data-action="lib-tab" data-tab="templates">Тренировки</button>
-  </div>`;
-
+  h+=`<div class="lib-tabs"><button class="${libTab==='exercises'?'active':''}" data-action="lib-tab" data-tab="exercises">Упражнения</button><button class="${libTab==='templates'?'active':''}" data-action="lib-tab" data-tab="templates">Тренировки</button></div>`;
   if(libTab==='exercises'){
     h+=`<div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${libFilter.cat===c?'active':''}" data-action="lib-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
-    h+=`<div class="filter-row">${['all',...Object.keys(EQS)].map(e=>`<button class="chip ${libFilter.eq===e?'active':''}" data-action="lib-eq" data-eq="${e}">${e==='all'?'Любое':EQS[e]}</button>`).join('')}
-      <button class="chip ${libFilter.knee?'active':''}" data-action="lib-toggle-knee">Колени↓</button>
-      <button class="chip ${libFilter.flute?'active':''}" data-action="lib-toggle-flute">Флейта↓</button>
-    </div>`;
+    h+=`<div class="filter-row">${['all',...Object.keys(EQS)].map(e=>`<button class="chip ${libFilter.eq===e?'active':''}" data-action="lib-eq" data-eq="${e}">${e==='all'?'Любое':EQS[e]}</button>`).join('')}<button class="chip ${libFilter.knee?'active':''}" data-action="lib-toggle-knee">Колени↓</button><button class="chip ${libFilter.flute?'active':''}" data-action="lib-toggle-flute">Флейта↓</button></div>`;
     let list=Object.entries(EXERCISES);
     if(libFilter.cat!=='all')list=list.filter(([,e])=>e.cat===libFilter.cat);
     if(libFilter.eq!=='all')list=list.filter(([,e])=>e.eq===libFilter.eq);
     if(libFilter.knee)list=list.filter(([,e])=>e.knee!=='high');
     if(libFilter.flute)list=list.filter(([,e])=>e.flute!=='high');
     if(!list.length)h+=`<div class="empty">Ничего не найдено</div>`;
-    else list.forEach(([id,e])=>{
-      h+=`<div class="card clickable" data-action="view-ex" data-ex="${id}">
-        <div style="font-weight:600">${esc(e.name)}</div>
-        <div class="xs muted mt">${CATS[e.cat]} · ${EQS[e.eq]}</div>
-        <div class="xs muted">${esc(e.note)}</div>
-      </div>`;
-    });
+    else list.forEach(([id,e])=>{h+=`<div class="card clickable" data-action="view-ex" data-ex="${id}"><div style="font-weight:600">${esc(e.name)}</div><div class="xs muted mt">${CATS[e.cat]} · ${EQS[e.eq]}</div><div class="xs muted">${esc(e.note)}</div></div>`;});
   } else {
     Object.entries(MODES).forEach(([modeId,md])=>{
       const v=md.version;
-      h+=`<h3 class="mb mt">${md.icon} ${md.name} <span class="muted" style="text-transform:none;font-weight:400">· ${md.desc}</span></h3>`;
-      h+=`<div class="card">`;
+      h+=`<h3 class="mb mt">${md.icon} ${md.name} <span class="muted" style="text-transform:none;font-weight:400">· ${md.desc}</span></h3><div class="card">`;
       let any=false;
       DAY_ORDER.forEach(dn=>{
         const t=TEMPLATES[`${v}-${dn}`];
         if(!t||t.exercises.length===0)return;
         any=true;
-        h+=`<div class="tpl-row" data-action="view-template" data-tpl="${t.id}">
-          <div class="d">${DAYS[dn]}</div>
-          <div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div>
-          <div class="xs muted">${t.dur?t.dur+'м':''}</div>
-        </div>`;
+        h+=`<div class="tpl-row" data-action="view-template" data-tpl="${t.id}"><div class="d">${DAYS[dn]}</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;
       });
       if(!any)h+=`<div class="xs muted">Нет тренировок</div>`;
       h+=`</div>`;
     });
-    h+=`<h3 class="mb mt">🚨 Форс-мажор (на день)</h3>`;
-    h+=`<div class="card">`;
-    Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{
-      h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}">
-        <div class="d">${t.location==='gym'?'🏋️':'🏠'}</div>
-        <div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div>
-        <div class="xs muted">${t.dur?t.dur+'м':''}</div>
-      </div>`;
+
+    h+=`<div class="row between mb mt"><h3>✏️ Мои тренировки</h3><button class="chip" data-action="new-custom-tpl">+ Создать</button></div><div class="card">`;
+    const cts=Object.entries(state.customTemplates||{});
+    if(!cts.length)h+=`<div class="xs muted">Собери свою тренировку из упражнений — она появится в списке шаблонов на «Плане».</div>`;
+    else cts.forEach(([id,t])=>{
+      h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}"><div class="d">✏️</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus||'')} · ${t.exercises.length} упр.</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;
     });
+    h+=`</div>`;
+
+    h+=`<h3 class="mb mt">🚨 Форс-мажор (на день)</h3><div class="card">`;
+    Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}"><div class="d">${t.location==='gym'?'🏋️':'🏠'}</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;});
     h+=`<div class="xs muted mt">Выбирается на «Сегодня» через кнопку «Форс-мажор».</div></div>`;
-    h+=`<h3 class="mb mt">👥 Групповые (опционально)</h3>`;
-    h+=`<div class="card">`;
-    Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{
-      h+=`<div class="tpl-row" data-action="view-group-info" data-type="${id}">
-        <div class="d">👥</div>
-        <div class="grow"><div class="t">${esc(g.name)}</div><div class="s">${esc(g.focus)}</div></div>
-        <div class="xs muted">60м</div>
-      </div>`;
-    });
+
+    h+=`<h3 class="mb mt">👥 Групповые (опционально)</h3><div class="card">`;
+    Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{h+=`<div class="tpl-row" data-action="view-group-info" data-type="${id}"><div class="d">👥</div><div class="grow"><div class="t">${esc(g.name)}</div><div class="s">${esc(g.focus)}</div></div><div class="xs muted">60м</div></div>`;});
     h+=`<div class="xs muted mt">Добавляются в конкретный день через «Сегодня» или карточку дня в «Плане».</div></div>`;
   }
   return h;
@@ -1208,129 +931,63 @@ function renderSettings(){
   const lvl=Math.floor(state.xp/50)+1;
   const streak=calcStreak();
   return `${header('Профиль','Настройки и данные')}
-  <div class="profile-card">
-    <div class="row between">
-      <div>
-        <div style="font-size:20px;font-weight:600">${state.profile.name?esc(state.profile.name):'Без имени'}</div>
-        <div class="xs muted mt">Уровень ${lvl} · ${state.xp} XP · 🔥 ${streak} дн.</div>
-      </div>
-      <div style="font-size:36px">💪</div>
-    </div>
-  </div>
-  <div class="card"><h3 class="mb">Профиль</h3>
-    <label class="field mb">Имя / ник<input type="text" value="${esc(state.profile.name||'')}" data-input="profileName" placeholder="Как к тебе обращаться"></label>
-  </div>
+  <div class="profile-card"><div class="row between"><div><div style="font-size:20px;font-weight:600">${state.profile.name?esc(state.profile.name):'Без имени'}</div><div class="xs muted mt">Уровень ${lvl} · ${state.xp} XP · 🔥 ${streak} дн.</div></div><div style="font-size:36px">💪</div></div></div>
+  <div class="card"><h3 class="mb">Профиль</h3><label class="field mb">Имя / ник<input type="text" value="${esc(state.profile.name||'')}" data-input="profileName" placeholder="Как к тебе обращаться"></label></div>
   <div class="card"><h3 class="mb">Цикл</h3>
     <label class="field mb">Дата старта<input type="date" value="${state.startDate}" data-input="startDate"></label>
-    <label class="field mb">Принудительная неделя (тест, 0 = авто)<input type="number" min="0" max="99" value="${state.settings.forceWeek||0}" data-input="forceWeek"></label>
+    <label class="field mb">Принудительная неделя (тест)<input type="number" min="0" max="99" value="${state.settings.forceWeek||0}" data-input="forceWeek"></label>
     <label class="field">Принудительный день (тест)<select data-input="forceDay"><option value="">Авто</option>${DAY_ORDER.map(d=>`<option value="${d}" ${state.settings.forceDay===d?'selected':''}>${DAYS[d]}</option>`).join('')}</select></label>
   </div>
-  <div class="card"><h3 class="mb">Как это работает</h3>
-    <div class="xs muted" style="line-height:1.6">
-      <b>Режим недели</b> — Зал / Дом. Настраивается в «Плане».<br>
-      <b>Режим на сегодня</b> — на «Сегодня»: Зал / Дом / Форс-мажор. Меняет только текущий день.<br>
-      <b>Форс-мажор</b> — короткая тренировка на день: в зале или дома.<br>
-      <b>Групповые</b> — опционально в конкретный день, не заменяют основную тренировку.<br>
-      <b>В тренировке</b> можно добавлять упражнения, менять число подходов и параметры (повторы/отдых).
-    </div>
-  </div>
+  <div class="card"><h3 class="mb">Как это работает</h3><div class="xs muted" style="line-height:1.6">
+    <b>Режим недели</b> — Зал / Дом. Настраивается в «Плане».<br>
+    <b>Режим на сегодня</b> — на «Сегодня»: Зал / Дом / Форс-мажор. Только текущий день.<br>
+    <b>Мои тренировки</b> — Библиотека → Тренировки → «+ Создать».<br>
+    <b>Назначить свой шаблон на день недели</b> — План → клик на день → селект внизу. Можно применить «ко всем следующим неделям».
+  </div></div>
   <div class="card"><h3 class="mb">Установка на телефон</h3>
-    ${deferredInstallPrompt?`<div class="install-banner"><div class="grow">Можно добавить на домашний экран</div><button class="btn sm primary" data-action="install-pwa">Установить</button></div>`:''}
-    <div class="xs muted" style="line-height:1.55">
-      <b>Android (Chrome):</b> меню ⋮ → «Установить приложение».<br>
-      <b>iPhone (Safari):</b> Поделиться → «На экран „Домой“».
-    </div>
+    ${deferredInstallPrompt?`<div class="install-banner"><div class="grow">Добавить на домашний экран</div><button class="btn sm primary" data-action="install-pwa">Установить</button></div>`:''}
+    <div class="xs muted" style="line-height:1.55"><b>Android (Chrome):</b> меню ⋮ → «Установить приложение».<br><b>iPhone (Safari):</b> Поделиться → «На экран „Домой“».</div>
   </div>
-  <div class="card"><h3 class="mb">Данные</h3>
-    <div class="row gap mb"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div>
-    <button class="btn danger block" data-action="reset-all">Сбросить все данные</button>
-  </div>
-  <div class="card"><h3 class="mb">О приложении</h3><div class="xs muted">Офлайн-дневник «Форма» (PWA). Данные и фото только локально на устройстве.</div></div>`;
+  <div class="card"><h3 class="mb">Данные</h3><div class="row gap mb"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div><button class="btn danger block" data-action="reset-all">Сбросить все данные</button></div>
+  <div class="card"><h3 class="mb">О приложении</h3><div class="xs muted">Офлайн-дневник «Форма» (PWA). Данные и фото только локально.</div></div>`;
 }
 
 // ============ SESSION ============
 function makeSession(tplId){
   const w=weekNum();
-  const tpl=ALL_TEMPLATES[tplId];
+  const tpl=getTpl(tplId);
   const m=weekMode(w);
-  const s={
-    templateId:tplId,
-    templateTitle:tpl.name,
-    templateName:tpl.name,
-    date:todayStr(),
-    startedAt:Date.now(),
-    week:w,
-    mode:m,
-    warmupDone:false,
-    sets:[],
-    extra:[],
-    overrides:{},
-    feel:null,
-    note:'',
-    light:false,
-    isGroup:false
-  };
+  const s={templateId:tplId,templateTitle:tpl.name,templateName:tpl.name,date:todayStr(),startedAt:Date.now(),week:w,mode:m,warmupDone:false,sets:[],extra:[],overrides:{},feel:null,note:'',light:false,isGroup:false};
   tpl.exercises.forEach(ex=>{
     let sets=ex.sets;
     if(w<=2&&sets>=3)sets=2;
     const repsLower=ex.reps.split('-')[0].split(' ')[0];
     const isTime=exRepsIsTime(ex.reps);
-    for(let i=0;i<sets;i++){
-      s.sets.push({ex:ex.ex,idx:i,weight:'',reps:isTime?'':repsLower,done:false});
-    }
+    for(let i=0;i<sets;i++)s.sets.push({ex:ex.ex,idx:i,weight:'',reps:isTime?'':repsLower,done:false});
   });
   return s;
 }
-
 function startWorkout(tplId){
-  const tpl=ALL_TEMPLATES[tplId];
+  const tpl=getTpl(tplId);
   if(!tpl||!tpl.exercises.length){toast('Нет тренировки');return;}
-  session=makeSession(tplId);
-  saveSession();
-  screen='workout';
-  render();
-  window.scrollTo(0,0);
+  session=makeSession(tplId);saveSession();screen='workout';render();window.scrollTo(0,0);
 }
-
-function start15Min(){
-  const tpl=getTodayTemplate();
-  if(!tpl||!tpl.exercises.length){toast('Сегодня нет тренировки');return;}
-  const firstEx=tpl.exercises[0];
-  session={
-    templateId:tpl.id,templateTitle:tpl.name,templateName:tpl.name,
-    date:todayStr(),startedAt:Date.now(),week:weekNum(),mode:weekMode(weekNum()),
-    warmupDone:false,sets:[],extra:[],overrides:{},feel:null,note:'',light:true,isGroup:false
-  };
-  const isTime=exRepsIsTime(firstEx.reps);
-  session.sets.push({ex:firstEx.ex,idx:0,weight:'',reps:isTime?'':firstEx.reps.split('-')[0].split(' ')[0],done:false});
-  saveSession();
-  screen='workout';
-  render();
-}
-
 function toggleSet(idx){
   if(!session)return;
-  const s=session.sets[idx];
-  s.done=!s.done;
-  saveSession();
+  const s=session.sets[idx];s.done=!s.done;saveSession();
   if(s.done){
-    const tpl=ALL_TEMPLATES[session.templateId];
-    const ex=tpl.exercises.find(x=>x.ex===s.ex);
-    const cfg=getEntryConfig(s.ex)||ex;
+    const cfg=getEntryConfig(s.ex);
     if(cfg&&cfg.rest>0)startTimer(cfg.rest);
   }
   render();
 }
-
 function skipEx(exId){
   if(!session)return;
-  if(!confirm('Пропустить это упражнение?'))return;
+  if(!confirm('Пропустить?'))return;
   session.sets=session.sets.filter(s=>s.ex!==exId);
   if(session.extra)session.extra=session.extra.filter(x=>x.ex!==exId);
-  saveSession();
-  render();
+  saveSession();render();
 }
-
 function doReplace(oldId,newId){
   if(!session)return;
   const oldSets=session.sets.filter(s=>s.ex===oldId);
@@ -1342,416 +999,268 @@ function doReplace(oldId,newId){
   session.extra.push(newEntry);
   const isTime=exRepsIsTime(newEntry.reps);
   const count=oldSets.length||1;
-  for(let i=0;i<count;i++){
-    session.sets.push({ex:newId,idx:i,weight:'',reps:isTime?'':newEntry.reps.split('-')[0].split(' ')[0],done:false});
-  }
-  saveSession();
-  closeModal();
-  render();
+  for(let i=0;i<count;i++)session.sets.push({ex:newId,idx:i,weight:'',reps:isTime?'':newEntry.reps.split('-')[0].split(' ')[0],done:false});
+  saveSession();closeModal();render();
 }
 
 // ============ GROUP ============
 function openGroupPicker(dateStr){
   const cur=state.groupDays[dateStr];
-  let html=`<div class="row between mb"><h2>Групповое</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-  <div class="xs muted mb">Дополнительное занятие в DDX, 9:00–10:00. Не заменяет основную тренировку.</div>`;
-  Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{
-    html+=`<div class="card clickable" data-action="set-group" data-date="${dateStr}" data-type="${id}">
-      <div style="font-weight:600">${esc(g.name)}</div>
-      <div class="xs muted">${esc(g.focus)}</div>
-      ${cur===id?`<div class="tag ok mt">✓ Выбрано</div>`:''}
-    </div>`;
-  });
-  if(cur)html+=`<button class="btn ghost block mt" data-action="clear-group" data-date="${dateStr}">Убрать групповое</button>`;
+  let html=`<div class="row between mb"><h2>Групповое</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="xs muted mb">DDX, 9:00–10:00. Не заменяет основную тренировку.</div>`;
+  Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{html+=`<div class="card clickable" data-action="set-group" data-date="${dateStr}" data-type="${id}"><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted">${esc(g.focus)}</div>${cur===id?`<div class="tag ok mt">✓ Выбрано</div>`:''}</div>`;});
+  if(cur)html+=`<button class="btn ghost block mt" data-action="clear-group" data-date="${dateStr}">Убрать</button>`;
   html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-
 function openGroupFinish(dateStr,type){
   const g=GROUP_TEMPLATES[type];
-  let html=`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-  <div class="xs muted mb">${esc(g.desc)}</div>
-  <div class="small mb">Как прошло?</div>
-  <div class="feel-grid">`;
-  FEELS.forEach(f=>{
-    html+=`<button class="feel-btn" data-action="group-finish" data-date="${dateStr}" data-type="${type}" data-feel="${f.v}">
-      <span class="em">${f.emoji}</span>${f.label}
-    </button>`;
-  });
+  let html=`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="xs muted mb">${esc(g.desc)}</div><div class="small mb">Как прошло?</div><div class="feel-grid">`;
+  FEELS.forEach(f=>{html+=`<button class="feel-btn" data-action="group-finish" data-date="${dateStr}" data-type="${type}" data-feel="${f.v}"><span class="em">${f.emoji}</span>${f.label}</button>`;});
   html+=`</div>`;
   openModal(html);
 }
-
 function logGroupSession(dateStr,type,feel){
   const g=GROUP_TEMPLATES[type];
   const w=weekOfDate(state,dateStr);
-  const sess={
-    templateId:'GROUP-'+type,
-    templateTitle:g.name,
-    templateName:g.focus,
-    date:dateStr,
-    startedAt:Date.now(),
-    endedAt:Date.now(),
-    week:w,
-    mode:weekMode(w),
-    sets:[],
-    feel:feel||4,
-    note:'Групповое занятие',
-    light:true,
-    isGroup:true,
-    xpGained:5
-  };
-  state.xp+=5;
-  state.sessions.push(sess);
-  BADGES.forEach(b=>{
-    if(!state.badges.includes(b.id)&&b.cond(state)){
-      state.badges.push(b.id);
-    }
-  });
-  saveState();
-  closeModal();
-  toast('+5 XP · групповое отмечено');
-  render();
+  const sess={templateId:'GROUP-'+type,templateTitle:g.name,templateName:g.focus,date:dateStr,startedAt:Date.now(),endedAt:Date.now(),week:w,mode:weekMode(w),sets:[],feel:feel||4,note:'Групповое',light:true,isGroup:true,xpGained:5};
+  state.xp+=5;state.sessions.push(sess);
+  BADGES.forEach(b=>{if(!state.badges.includes(b.id)&&b.cond(state))state.badges.push(b.id);});
+  saveState();closeModal();toast('+5 XP');render();
 }
 
 // ============ FINISH ============
-function openFinishModal(){
-  if(!session)return;
-  modalData={type:'finish',feel:null,note:''};
-  renderFinishModal();
-}
-
+function openFinishModal(){if(!session)return;modalData={type:'finish',feel:null,note:''};renderFinishModal();}
 function renderFinishModal(){
-  const feel=modalData.feel;
-  const note=modalData.note||'';
-  let html=`<h2 class="mb">Как прошло?</h2>
-    <div class="xs muted mb">Оцени по ощущениям: чем лучше после тренировки, тем выше оценка.</div>
-    <div class="feel-grid mb">`;
-  FEELS.forEach(f=>{
-    html+=`<button class="feel-btn ${feel===f.v?'active':''}" data-action="set-feel" data-feel="${f.v}">
-      <span class="em">${f.emoji}</span>${f.label}
-    </button>`;
-  });
-  html+=`</div>
-    <label class="field mb">Заметка<textarea id="finNote" rows="2" placeholder="Кисти норм, колени тихо...">${esc(note)}</textarea></label>
-    <div class="row gap">
-      <button class="btn ghost grow" data-action="close-modal">Отмена</button>
-      <button class="btn primary grow" data-action="save-finish" id="saveFinishBtn" ${!feel?'disabled style="opacity:.5"':''}>Сохранить</button>
-    </div>`;
+  const feel=modalData.feel,note=modalData.note||'';
+  let html=`<h2 class="mb">Как прошло?</h2><div class="xs muted mb">Оцени по ощущениям.</div><div class="feel-grid mb">`;
+  FEELS.forEach(f=>{html+=`<button class="feel-btn ${feel===f.v?'active':''}" data-action="set-feel" data-feel="${f.v}"><span class="em">${f.emoji}</span>${f.label}</button>`;});
+  html+=`</div><label class="field mb">Заметка<textarea id="finNote" rows="2" placeholder="Кисти норм, колени тихо...">${esc(note)}</textarea></label><div class="row gap"><button class="btn ghost grow" data-action="close-modal">Отмена</button><button class="btn primary grow" data-action="save-finish" id="saveFinishBtn" ${!feel?'disabled style="opacity:.5"':''}>Сохранить</button></div>`;
   openModal(html);
 }
-
 function saveSessionDone(feel,note){
   if(!session)return;
-  const totalSets=session.sets.length;
-  const doneSets=session.sets.filter(s=>s.done).length;
-
+  const totalSets=session.sets.length,doneSets=session.sets.filter(s=>s.done).length;
   const maxBench={};
-  session.sets.forEach(s=>{
-    if(!s.done)return;
-    const b=BENCH_MAP[s.ex];if(!b)return;
-    const v=parseFloat(s.reps)||0;
-    if(v>0&&(!maxBench[b]||v>maxBench[b]))maxBench[b]=v;
-  });
+  session.sets.forEach(s=>{if(!s.done)return;const b=BENCH_MAP[s.ex];if(!b)return;const v=parseFloat(s.reps)||0;if(v>0&&(!maxBench[b]||v>maxBench[b]))maxBench[b]=v;});
   const prs=[];
-  Object.entries(maxBench).forEach(([k,v])=>{
-    const arr=state.benchmarks[k];
-    const prevMax=arr.reduce((m,x)=>Math.max(m,x.v),0);
-    if(v>prevMax){arr.push({d:session.date,v});prs.push(k);}
-  });
-
-  let xp=10;
-  if(note&&note.trim())xp+=3;
-  if(feel>=4)xp+=5;
-  if(prs.length)xp+=2;
-  if(session.light)xp=Math.min(xp,7);
+  Object.entries(maxBench).forEach(([k,v])=>{const arr=state.benchmarks[k];const prevMax=arr.reduce((m,x)=>Math.max(m,x.v),0);if(v>prevMax){arr.push({d:session.date,v});prs.push(k);}});
+  let xp=10;if(note&&note.trim())xp+=3;if(feel>=4)xp+=5;if(prs.length)xp+=2;if(session.light)xp=Math.min(xp,7);
   state.xp+=xp;
-
   const finalSess={...session,feel,note,doneSets,totalSets,endedAt:Date.now(),xpGained:xp,prs,newBadges:[]};
   state.sessions.push(finalSess);
-
-  BADGES.forEach(b=>{
-    if(!state.badges.includes(b.id)&&b.cond(state)){
-      state.badges.push(b.id);
-      finalSess.newBadges.push(b.id);
-    }
-  });
-
-  saveState();
-  session=null;
-  clearSession();
-  closeModal();
-  screen='today';
-  render();
-
-  const msg=`+${xp} XP`+(prs.length?' · новый рекорд!':'');
-  toast(msg);
-
+  BADGES.forEach(b=>{if(!state.badges.includes(b.id)&&b.cond(state)){state.badges.push(b.id);finalSess.newBadges.push(b.id);}});
+  saveState();session=null;clearSession();closeModal();screen='today';render();
+  toast(`+${xp} XP`+(prs.length?' · новый рекорд!':''));
   if(finalSess.newBadges.length){
     setTimeout(()=>{
       const badgeList=finalSess.newBadges.map(id=>BADGES.find(b=>b.id===id)).filter(Boolean);
-      const html=`<h2 class="mb">Новая награда!</h2>
-        ${badgeList.map(b=>`<div style="text-align:center;margin-bottom:16px"><div style="font-size:48px">${b.icon}</div><div style="font-weight:600;margin-top:8px">${esc(b.name)}</div><div class="xs muted">${esc(b.desc)}</div></div>`).join('')}
-        <button class="btn primary block" data-action="close-modal">Круто!</button>`;
-      openModal(html);
+      openModal(`<h2 class="mb">Новая награда!</h2>${badgeList.map(b=>`<div style="text-align:center;margin-bottom:16px"><div style="font-size:48px">${b.icon}</div><div style="font-weight:600;margin-top:8px">${esc(b.name)}</div><div class="xs muted">${esc(b.desc)}</div></div>`).join('')}<button class="btn primary block" data-action="close-modal">Круто!</button>`);
     },500);
   }
 }
 
 // ============ TIMER ============
-function startTimer(sec){
-  stopTimer();
-  timer.active=true;timer.endAt=Date.now()+sec*1000;timer.total=sec;
-  timer.id=setInterval(tickTimer,250);
-  renderTimerBar();
-}
+function startTimer(sec){stopTimer();timer.active=true;timer.endAt=Date.now()+sec*1000;timer.total=sec;timer.id=setInterval(tickTimer,250);renderTimerBar();}
 function tickTimer(){
   if(!timer.active)return;
   const rem=Math.max(0,Math.ceil((timer.endAt-Date.now())/1000));
   if(rem<=0){stopTimer();playDing();return;}
-  const t=document.getElementById('timer-rem');
-  if(t)t.textContent=fmtTime(rem);
-  const p=document.getElementById('timer-prog-fill');
-  if(p)p.style.width=`${(1-rem/timer.total)*100}%`;
+  const t=document.getElementById('timer-rem');if(t)t.textContent=fmtTime(rem);
+  const p=document.getElementById('timer-prog-fill');if(p)p.style.width=`${(1-rem/timer.total)*100}%`;
 }
-function stopTimer(){
-  if(timer.id)clearInterval(timer.id);
-  timer.active=false;timer.id=null;
-  const b=document.getElementById('timer-bar');
-  if(b)b.remove();
-}
+function stopTimer(){if(timer.id)clearInterval(timer.id);timer.active=false;timer.id=null;const b=document.getElementById('timer-bar');if(b)b.remove();}
 function renderTimerBar(){
-  const existing=document.getElementById('timer-bar');
-  if(existing)existing.remove();
+  const existing=document.getElementById('timer-bar');if(existing)existing.remove();
   if(!timer.active)return;
   const rem=Math.max(0,Math.ceil((timer.endAt-Date.now())/1000));
-  const bar=document.createElement('div');
-  bar.id='timer-bar';bar.className='timer-bar';
-  bar.innerHTML=`<div class="t" id="timer-rem">${fmtTime(rem)}</div>
-    <div class="grow">
-      <div class="timer-prog"><div class="fill" id="timer-prog-fill" style="width:0%"></div></div>
-      <div class="xs muted mt">Отдых</div>
-    </div>
-    <button class="btn sm ghost" data-action="timer-skip">Пропустить</button>`;
+  const bar=document.createElement('div');bar.id='timer-bar';bar.className='timer-bar';
+  bar.innerHTML=`<div class="t" id="timer-rem">${fmtTime(rem)}</div><div class="grow"><div class="timer-prog"><div class="fill" id="timer-prog-fill" style="width:0%"></div></div><div class="xs muted mt">Отдых</div></div><button class="btn sm ghost" data-action="timer-skip">Пропустить</button>`;
   document.body.appendChild(bar);
 }
-function playDing(){
-  try{
-    const ctx=new (window.AudioContext||window.webkitAudioContext)();
-    const o=ctx.createOscillator();const g=ctx.createGain();
-    o.connect(g);g.connect(ctx.destination);
-    o.frequency.value=880;g.gain.setValueAtTime(.2,ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
-    o.start();o.stop(ctx.currentTime+.5);
-  }catch(e){}
+function playDing(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.start();o.stop(ctx.currentTime+.5);}catch(e){}}
+
+// ============ CUSTOM TEMPLATE EDITOR ============
+function openCustomEditor(id){
+  if(id&&state.customTemplates[id]){
+    modalData={type:'custom-edit',id,draft:JSON.parse(JSON.stringify(state.customTemplates[id]))};
+  } else {
+    modalData={type:'custom-edit',id:null,draft:{id:null,name:'',focus:'',dur:30,exercises:[],custom:true}};
+  }
+  renderCustomEditor();
+}
+function renderCustomEditor(){
+  const d=modalData.draft;
+  let html=`<div class="row between mb"><h2>${modalData.id?'Редактировать':'Новая тренировка'}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
+  <label class="field mb">Название<input type="text" id="ctName" value="${esc(d.name)}" placeholder="Например, Мой зал А"></label>
+  <label class="field mb">Фокус<input type="text" id="ctFocus" value="${esc(d.focus||'')}" placeholder="Спина + кор"></label>
+  <label class="field mb">Длительность, мин<input type="number" id="ctDur" value="${d.dur||30}" min="5" max="180"></label>
+  <h3 class="mb mt">Упражнения (${d.exercises.length})</h3>`;
+  d.exercises.forEach((ex,i)=>{
+    const e=EXERCISES[ex.ex];
+    html+=`<div class="ct-ex">
+      <div class="row-top">
+        <div class="grow"><div class="small" style="font-weight:600">${esc(e.name)}</div></div>
+        <button class="btn icon ghost" data-action="ct-remove-ex" data-idx="${i}">✕</button>
+      </div>
+      <div class="row gap mt">
+        <input class="num" type="number" min="1" max="10" value="${ex.sets}" data-ct-sets="${i}" placeholder="подх">
+        <input class="num" type="text" value="${esc(ex.reps)}" data-ct-reps="${i}" placeholder="повт">
+        <input class="num" type="number" value="${ex.rest||0}" data-ct-rest="${i}" placeholder="отдых">
+        <span class="xs muted">сек</span>
+      </div>
+    </div>`;
+  });
+  html+=`<button class="btn ghost block mt" data-action="ct-add-ex">＋ Добавить упражнение</button>
+  <div class="row gap mt">
+    ${modalData.id?`<button class="btn danger grow" data-action="ct-delete">Удалить</button>`:''}
+    <button class="btn ghost grow" data-action="close-modal">Отмена</button>
+    <button class="btn primary grow" data-action="ct-save">Сохранить</button>
+  </div>`;
+  openModal(html);
+}
+function addExToCustom(exId){
+  if(!modalData||!modalData.draft)return;
+  const cfg=defaultExConfig(exId);
+  modalData.draft.exercises.push({ex:exId,sets:cfg.sets,reps:cfg.reps,rest:cfg.rest});
+  renderCustomEditor();
 }
 
 // ============ MODALS ============
-function openTemplateModal(tplId,dateStr){
-  const tpl=ALL_TEMPLATES[tplId];
+function openTemplateModal(tplId,dateStr,week,day){
+  const tpl=getTpl(tplId);
   if(!tpl||tpl.exercises.length===0){
     openModal(`<h2>Отдых</h2><p class="muted small mb">Свободный день или отдых.</p><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
     return;
   }
+  const isCustom=!!(state.customTemplates&&state.customTemplates[tpl.id]);
   let html=`<div class="row between mb"><h2>${esc(tpl.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${esc(tpl.focus)}${tpl.dur?` · ~${tpl.dur} мин`:''}</div>`;
+    <div class="small muted mb">${esc(tpl.focus||'')}${tpl.dur?` · ~${tpl.dur} мин`:''}</div>`;
   tpl.exercises.forEach((ex,i)=>{
     html+=`<div class="sess-item"><div><div class="small">${i+1}. ${esc(EXERCISES[ex.ex].name)}</div><div class="xs muted">${ex.sets}×${ex.reps}${ex.rest?` · ${ex.rest}с`:''}</div></div></div>`;
   });
   if(tpl.extra&&tpl.extra!=='—')html+=`<div class="xs muted mt">+ ${esc(tpl.extra)}</div>`;
-  html+=`<div class="xs muted mt">${esc(tpl.logic)}</div>`;
+  if(tpl.logic)html+=`<div class="xs muted mt">${esc(tpl.logic)}</div>`;
 
-  if(dateStr){
-    const g=state.groupDays[dateStr];
+  if(dateStr&&week&&day){
+    const wov=state.weekOverrides[week]&&state.weekOverrides[week][day];
+    const opts=allTplOptions();
     html+=`<div class="mt" style="padding-top:12px;border-top:1px solid var(--border)">
-      <div class="row between">
-        <div class="small">👥 Групповое в этот день</div>
-        <button class="chip ${g?'active':''}" data-action="open-group-picker" data-date="${dateStr}">${g?'Изменить':'Добавить'}</button>
-      </div>
-      ${g?`<div class="xs muted mt">${esc(GROUP_TEMPLATES[g].name)}</div>`:''}
+      <div class="small mb">Шаблон на ${DAYS[day]} · неделя ${week}:</div>
+      <select id="dayTplSelect" data-week="${week}" data-day="${day}">
+        <option value="">По режиму недели</option>
+        ${opts.map(o=>`<option value="${o.id}" ${wov===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}
+      </select>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;cursor:pointer">
+        <input type="checkbox" id="dayTplAll" style="width:auto;margin:0"> Применить ко всем следующим неделям
+      </label>
+      <div class="xs muted mt">Если просто выбрать — изменится только эта неделя.</div>
     </div>`;
   }
 
+  if(dateStr){
+    const g=state.groupDays[dateStr];
+    html+=`<div class="mt" style="padding-top:12px;border-top:1px solid var(--border)"><div class="row between"><div class="small">👥 Групповое в этот день</div><button class="chip ${g?'active':''}" data-action="open-group-picker" data-date="${dateStr}">${g?'Изменить':'Добавить'}</button></div>${g?`<div class="xs muted mt">${esc(GROUP_TEMPLATES[g].name)}</div>`:''}</div>`;
+  }
+
   html+=`<button class="btn primary block mt" data-action="start-tpl" data-tpl="${tpl.id}">Начать</button>`;
+  if(isCustom)html+=`<button class="btn ghost block mt" data-action="edit-custom-from-view" data-id="${tpl.id}">✏️ Редактировать</button>`;
   html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
 
 function openExerciseModal(exId){
-  const e=EXERCISES[exId];
-  if(!e)return;
+  const e=EXERCISES[exId];if(!e)return;
   let html=`<div class="row between mb"><h2>${esc(e.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
     <div class="small muted mb">${CATS[e.cat]} · ${EQS[e.eq]}</div>
-    <div class="row wrap gap mb">
-      <span class="tag">Колени: ${e.knee==='low'?'низк.':e.knee==='med'?'средн.':'высок.'}</span>
-      <span class="tag">Флейта: ${e.flute==='low'?'низк.':e.flute==='med'?'средн.':'высок.'}</span>
-    </div>
+    <div class="row wrap gap mb"><span class="tag">Колени: ${e.knee==='low'?'низк.':e.knee==='med'?'средн.':'высок.'}</span><span class="tag">Флейта: ${e.flute==='low'?'низк.':e.flute==='med'?'средн.':'высок.'}</span></div>
     <div class="small mb">${esc(e.note)}</div>`;
   if(e.cheat)html+=`<div class="xs muted mb"><b>Техника:</b> ${esc(e.cheat)}</div>`;
   html+=`<div class="xs muted mb"><b>Альтернативы:</b> ${e.alts.map(id=>esc(EXERCISES[id]?.name||id)).join(', ')}</div>`;
   html+=`<button class="btn ghost block" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-
 function openGroupInfo(type){
   const g=GROUP_TEMPLATES[type];if(!g)return;
-  openModal(`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${esc(g.focus)} · ~60 мин</div>
-    <div class="small mb">${esc(g.desc)}</div>
-    <div class="xs muted mb">Добавляется в конкретный день через «Сегодня» или карточку дня в «Плане».</div>
-    <button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
+  openModal(`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(g.focus)} · ~60 мин</div><div class="small mb">${esc(g.desc)}</div><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
 }
-
 function openForcePicker(dateStr){
   const cur=state.dayOverrides[dateStr]&&state.dayOverrides[dateStr].force;
-  let html=`<div class="row between mb"><h2>Форс-мажор на день</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-  <div class="xs muted mb">Короткая тренировка, если нет сил на полную. Выбери место.</div>`;
+  let html=`<div class="row between mb"><h2>Форс-мажор на день</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="xs muted mb">Короткая тренировка.</div>`;
   ['gym','home'].forEach(loc=>{
     html+=`<h3 class="mb mt">${loc==='gym'?'🏋️ В зале (DDX)':'🏠 Дома / в общежитии'}</h3>`;
-    Object.entries(FORCE_TEMPLATES).filter(([,t])=>t.location===loc).forEach(([id,t])=>{
-      html+=`<div class="card clickable" data-action="set-force-day" data-date="${dateStr}" data-force="${id}">
-        <div style="font-weight:600">${esc(t.name)}</div>
-        <div class="xs muted">${esc(t.focus)} · ~${t.dur} мин</div>
-        ${cur===id?`<div class="tag ok mt">✓ Выбрано</div>`:''}
-      </div>`;
-    });
+    Object.entries(FORCE_TEMPLATES).filter(([,t])=>t.location===loc).forEach(([id,t])=>{html+=`<div class="card clickable" data-action="set-force-day" data-date="${dateStr}" data-force="${id}"><div style="font-weight:600">${esc(t.name)}</div><div class="xs muted">${esc(t.focus)} · ~${t.dur} мин</div>${cur===id?`<div class="tag ok mt">✓ Выбрано</div>`:''}</div>`;});
   });
   if(cur)html+=`<button class="btn ghost block mt" data-action="clear-day-override">Сбросить на режим недели</button>`;
   html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-
 function openReplaceModal(oldExId){
   const e=EXERCISES[oldExId];if(!e)return;
   modalData={type:'replace',oldExId,search:'',catFilter:'all'};
   renderReplaceModal();
 }
-
 function renderReplaceModal(){
   const {oldExId,search,catFilter}=modalData;
   const e=EXERCISES[oldExId];
-  let html=`<div class="row between mb"><h2>Заменить упражнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${esc(e.name)} →</div>`;
+  let html=`<div class="row between mb"><h2>Заменить</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(e.name)} →</div>`;
   html+=`<h3 class="mb">Рекомендуемые</h3>`;
-  (e.alts||[]).forEach(id=>{
-    const a=EXERCISES[id];
-    if(!a||id===oldExId)return;
-    html+=`<div class="card clickable" data-action="do-replace" data-old="${oldExId}" data-new="${id}">
-      <div style="font-weight:600">${esc(a.name)}</div>
-      <div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div>
-    </div>`;
-  });
-  html+=`<h3 class="mb mt">Все упражнения</h3>`;
-  html+=`<input type="text" placeholder="Поиск..." value="${esc(search)}" id="replace-search" class="mb">`;
-  html+=`<div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="replace-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
+  (e.alts||[]).forEach(id=>{const a=EXERCISES[id];if(!a||id===oldExId)return;html+=`<div class="card clickable" data-action="do-replace" data-old="${oldExId}" data-new="${id}"><div style="font-weight:600">${esc(a.name)}</div><div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div></div>`;});
+  html+=`<h3 class="mb mt">Все упражнения</h3><input type="text" placeholder="Поиск..." value="${esc(search)}" id="replace-search" class="mb"><div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="replace-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
   let list=Object.entries(EXERCISES);
   if(catFilter!=='all')list=list.filter(([,x])=>x.cat===catFilter);
   if(search)list=list.filter(([,x])=>x.name.toLowerCase().includes(search.toLowerCase()));
-  list.forEach(([id,a])=>{
-    if(id===oldExId)return;
-    html+=`<div class="card clickable" data-action="do-replace" data-old="${oldExId}" data-new="${id}">
-      <div style="font-weight:600">${esc(a.name)}</div>
-      <div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]}</div>
-    </div>`;
-  });
+  list.forEach(([id,a])=>{if(id===oldExId)return;html+=`<div class="card clickable" data-action="do-replace" data-old="${oldExId}" data-new="${id}"><div style="font-weight:600">${esc(a.name)}</div><div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]}</div></div>`;});
   html+=`<button class="btn ghost block mt" data-action="close-modal">Отмена</button>`;
   openModal(html);
 }
-
-function openAddExModal(){
-  modalData={type:'add-ex',search:'',catFilter:'all'};
+function openAddExModal(target){
+  modalData={type:'add-ex',search:'',catFilter:'all',target:target||'session'};
   renderAddExModal();
 }
 function renderAddExModal(){
   const {search,catFilter}=modalData;
-  let html=`<div class="row between mb"><h2>Добавить упражнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>`;
-  html+=`<input type="text" placeholder="Поиск..." value="${esc(search)}" id="add-ex-search" class="mb">`;
-  html+=`<div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="add-ex-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
+  let html=`<div class="row between mb"><h2>Добавить упражнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><input type="text" placeholder="Поиск..." value="${esc(search)}" id="add-ex-search" class="mb"><div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="add-ex-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
   let list=Object.entries(EXERCISES);
   if(catFilter!=='all')list=list.filter(([,x])=>x.cat===catFilter);
   if(search)list=list.filter(([,x])=>x.name.toLowerCase().includes(search.toLowerCase()));
-  list.forEach(([id,a])=>{
-    html+=`<div class="card clickable" data-action="add-ex" data-ex="${id}">
-      <div style="font-weight:600">${esc(a.name)}</div>
-      <div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div>
-    </div>`;
-  });
+  list.forEach(([id,a])=>{html+=`<div class="card clickable" data-action="add-ex" data-ex="${id}"><div style="font-weight:600">${esc(a.name)}</div><div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div></div>`;});
   html+=`<button class="btn ghost block mt" data-action="close-modal">Отмена</button>`;
   openModal(html);
 }
-
 function openParamsModal(exId){
   const cfg=getEntryConfig(exId)||defaultExConfig(exId);
   modalData={type:'params',ex:exId};
-  let html=`<div class="row between mb"><h2>Параметры</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${esc(EXERCISES[exId].name)}</div>
-    <label class="field mb">Повторы / время<input type="text" id="paramReps" value="${esc(cfg.reps)}"></label>
-    <label class="field mb">Отдых, сек<input type="number" id="paramRest" value="${cfg.rest||0}"></label>
-    <div class="row gap">
-      <button class="btn ghost grow" data-action="close-modal">Отмена</button>
-      <button class="btn primary grow" data-action="save-params">Сохранить</button>
-    </div>`;
-  openModal(html);
+  openModal(`<div class="row between mb"><h2>Параметры</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(EXERCISES[exId].name)}</div><label class="field mb">Повторы / время<input type="text" id="paramReps" value="${esc(cfg.reps)}"></label><label class="field mb">Отдых, сек<input type="number" id="paramRest" value="${cfg.rest||0}"></label><div class="row gap"><button class="btn ghost grow" data-action="close-modal">Отмена</button><button class="btn primary grow" data-action="save-params">Сохранить</button></div>`);
 }
 
 // ============ NAVIGATION ============
 function navigate(s){
-  screen=s;
-  closeModal();
+  screen=s;closeModal();
   if(s==='plan'&&!planViewWeek)planViewWeek=weekNum();
-  render();
-  window.scrollTo(0,0);
+  render();window.scrollTo(0,0);
 }
-
 function handleAction(d,el){
   const a=d.action;
-
-  if(a==='start-today'){
-    const tpl=getTodayTemplate();
-    if(tpl&&tpl.exercises.length>0)startWorkout(tpl.id);
-    else toast('Сегодня нет тренировки');
-    return;
-  }
+  if(a==='start-today'){const tpl=getTodayTemplate();if(tpl&&tpl.exercises.length>0)startWorkout(tpl.id);else toast('Сегодня нет тренировки');return;}
   if(a==='start-tpl'){closeModal();startWorkout(d.tpl);return;}
   if(a==='view-template'){openTemplateModal(d.tpl);return;}
   if(a==='view-day'){
     const w=+d.week||weekNum();
-    const v=MODES[weekMode(w)].version;
-    const date=dateForWeekDay(w,d.day);
-    openTemplateModal(`${v}-${d.day}`,date);
+    const day=d.day;
+    const date=dateForWeekDay(w,day);
+    const cur=templateIdForDate(date,day);
+    openTemplateModal(cur,date,w,day);
     return;
   }
   if(a==='view-ex'){openExerciseModal(d.ex);return;}
   if(a==='view-group-info'){openGroupInfo(d.type);return;}
   if(a==='view-week'){planViewWeek=+d.week;render();return;}
-  if(a==='set-mode-today'){
-    state.dayOverrides[todayStr()]={mode:d.mode};
-    saveState();
-    toast('Режим на сегодня изменён');
-    render();
-    return;
-  }
+  if(a==='set-mode-today'){state.dayOverrides[todayStr()]={mode:d.mode};saveState();toast('Режим на сегодня изменён');render();return;}
   if(a==='open-force-picker'){openForcePicker(d.date||todayStr());return;}
-  if(a==='set-force-day'){
-    state.dayOverrides[d.date]={force:d.force};
-    saveState();
-    closeModal();
-    toast('Форс-мажор на сегодня выбран');
-    render();
-    return;
-  }
-  if(a==='clear-day-override'){
-    delete state.dayOverrides[todayStr()];
-    saveState();
-    closeModal();
-    toast('Сброшено на режим недели');
-    render();
-    return;
-  }
+  if(a==='set-force-day'){state.dayOverrides[d.date]={force:d.force};saveState();closeModal();toast('Форс-мажор выбран');render();return;}
+  if(a==='clear-day-override'){delete state.dayOverrides[todayStr()];saveState();closeModal();toast('Сброшено');render();return;}
   if(a==='set-week-mode'){state.weekMode[+d.week]=d.mode;saveState();render();return;}
   if(a==='light-version'){openForcePicker(todayStr());return;}
-  if(a==='bad-day'){openForcePicker(todayStr());return;}
-  if(a==='15min'){start15Min();return;}
   if(a==='toggle-warmup'){if(session){session.warmupDone=!session.warmupDone;saveSession();render();}return;}
   if(a==='toggle-set'){toggleSet(+d.idx);return;}
   if(a==='add-set'){addSetForEx(d.ex);return;}
@@ -1763,75 +1272,26 @@ function handleAction(d,el){
     const rest=+document.getElementById('paramRest').value||0;
     if(!session.overrides)session.overrides={};
     session.overrides[modalData.ex]={reps,rest};
-    saveSession();
-    closeModal();
-    render();
+    saveSession();closeModal();render();return;
+  }
+  if(a==='open-add-ex'){openAddExModal('session');return;}
+  if(a==='add-ex'){
+    if(modalData&&modalData.target==='custom')addExToCustom(d.ex);
+    else addExerciseToSession(d.ex);
     return;
   }
-  if(a==='open-add-ex'){openAddExModal();return;}
-  if(a==='add-ex'){addExerciseToSession(d.ex);return;}
   if(a==='add-ex-cat'){if(modalData&&modalData.type==='add-ex'){modalData.catFilter=d.cat;renderAddExModal();}return;}
   if(a==='skip-ex'){skipEx(d.ex);return;}
   if(a==='replace-ex'){openReplaceModal(d.ex);return;}
   if(a==='do-replace'){doReplace(d.old,d.new);return;}
   if(a==='replace-cat'){if(modalData&&modalData.type==='replace'){modalData.catFilter=d.cat;renderReplaceModal();}return;}
   if(a==='finish-workout'){openFinishModal();return;}
-  if(a==='set-feel'){
-    if(modalData&&modalData.type==='finish'){
-      modalData.feel=+d.feel;
-      document.querySelectorAll('.feel-btn').forEach(b=>b.classList.toggle('active',+b.dataset.feel===modalData.feel));
-      const btn=document.getElementById('saveFinishBtn');
-      if(btn){btn.disabled=false;btn.style.opacity='';}
-    }
-    return;
-  }
-  if(a==='save-finish'){
-    if(!modalData||!modalData.feel)return;
-    saveSessionDone(modalData.feel,modalData.note||'');
-    return;
-  }
-  if(a==='abort-workout'){
-    if(confirm('Прервать тренировку без сохранения?')){
-      session=null;clearSession();stopTimer();screen='today';render();
-    }
-    return;
-  }
-  if(a==='add-bench'){
-    const inpId=d.type==='hangSec'?'inHang':d.type==='pushups'?'inPush':'inPlank';
-    const inp=document.getElementById(inpId);
-    const v=parseFloat(inp.value);
-    if(!v)return;
-    state.benchmarks[d.type].push({d:todayStr(),v});
-    saveState();
-    render();
-    return;
-  }
-  if(a==='export'){
-    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob);
-    const a2=document.createElement('a');a2.href=url;a2.download=`forma_backup_${todayStr()}.json`;a2.click();
-    URL.revokeObjectURL(url);
-    return;
-  }
-  if(a==='import'){
-    const inp=document.createElement('input');inp.type='file';inp.accept='application/json';
-    inp.onchange=()=>{
-      const f=inp.files[0];if(!f)return;
-      const r=new FileReader();
-      r.onload=()=>{
-        try{
-          const data=JSON.parse(r.result);
-          state=migrateState(Object.assign(defaultState(),data));
-          saveState();
-          toast('Импорт выполнен');
-          navigate('today');
-        }catch(e){alert('Ошибка импорта: '+e.message);}
-      };
-      r.readAsText(f);
-    };
-    inp.click();
-    return;
-  }
+  if(a==='set-feel'){if(modalData&&modalData.type==='finish'){modalData.feel=+d.feel;document.querySelectorAll('.feel-btn').forEach(b=>b.classList.toggle('active',+b.dataset.feel===modalData.feel));const btn=document.getElementById('saveFinishBtn');if(btn){btn.disabled=false;btn.style.opacity='';}}return;}
+  if(a==='save-finish'){if(!modalData||!modalData.feel)return;saveSessionDone(modalData.feel,modalData.note||'');return;}
+  if(a==='abort-workout'){if(confirm('Прервать?')){session=null;clearSession();stopTimer();screen='today';render();}return;}
+  if(a==='add-bench'){const inpId=d.type==='hangSec'?'inHang':d.type==='pushups'?'inPush':'inPlank';const inp=document.getElementById(inpId);const v=parseFloat(inp.value);if(!v)return;state.benchmarks[d.type].push({d:todayStr(),v});saveState();render();return;}
+  if(a==='export'){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a2=document.createElement('a');a2.href=url;a2.download=`forma_backup_${todayStr()}.json`;a2.click();URL.revokeObjectURL(url);return;}
+  if(a==='import'){const inp=document.createElement('input');inp.type='file';inp.accept='application/json';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);state=migrateState(Object.assign(defaultState(),data));saveState();toast('Импорт выполнен');navigate('today');}catch(e){alert('Ошибка: '+e.message);}};r.readAsText(f);};inp.click();return;}
   if(a==='lib-tab'){libTab=d.tab;render();return;}
   if(a==='lib-cat'){libFilter.cat=d.cat;render();return;}
   if(a==='lib-eq'){libFilter.eq=d.eq;render();return;}
@@ -1840,85 +1300,57 @@ function handleAction(d,el){
   if(a==='timer-skip'){stopTimer();return;}
   if(a==='open-group-picker'){openGroupPicker(d.date);return;}
   if(a==='set-group'){state.groupDays[d.date]=d.type;saveState();closeModal();toast('Групповое добавлено');render();return;}
-  if(a==='clear-group'){delete state.groupDays[d.date];saveState();closeModal();toast('Групповое убрано');render();return;}
+  if(a==='clear-group'){delete state.groupDays[d.date];saveState();closeModal();toast('Убрано');render();return;}
   if(a==='open-group-finish'){openGroupFinish(d.date,d.type);return;}
   if(a==='group-finish'){logGroupSession(d.date,d.type,+d.feel);return;}
-  if(a==='reset-all'){
-    if(confirm('Удалить все данные безвозвратно?')){
-      localStorage.removeItem(KEY);
-      localStorage.removeItem(SKEY);
-      state=defaultState();
-      session=null;
-      photoCache={};
-      navigate('today');
-    }
-    return;
-  }
+  if(a==='reset-all'){if(confirm('Удалить все данные?')){localStorage.removeItem(KEY);localStorage.removeItem(SKEY);state=defaultState();session=null;photoCache={};navigate('today');}return;}
   if(a==='open-profile'){navigate('settings');return;}
-  if(a==='prog-tab'){
-    progTab=d.tab;
-    if(progTab!=='gallery'){compareMode=false;compareSel=[];}
-    if(progTab==='gallery'){loadPhotoUrls().then(()=>render());}else render();
-    return;
-  }
+  if(a==='prog-tab'){progTab=d.tab;if(progTab!=='gallery'){compareMode=false;compareSel=[];}if(progTab==='gallery'){loadPhotoUrls().then(()=>render());}else render();return;}
   if(a==='toggle-compare'){compareMode=!compareMode;compareSel=[];render();return;}
   if(a==='cancel-compare'){compareMode=false;compareSel=[];render();return;}
-  if(a==='toggle-photo-sel'){
-    const id=d.id;
-    if(compareSel.includes(id))compareSel=compareSel.filter(x=>x!==id);
-    else if(compareSel.length<2)compareSel.push(id);
-    else{compareSel=[compareSel[1],id];}
-    render();
-    return;
-  }
+  if(a==='toggle-photo-sel'){const id=d.id;if(compareSel.includes(id))compareSel=compareSel.filter(x=>x!==id);else if(compareSel.length<2)compareSel.push(id);else{compareSel=[compareSel[1],id];}render();return;}
   if(a==='show-compare'){openCompareModal();return;}
-  if(a==='install-pwa'){
-    if(deferredInstallPrompt){
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.finally(()=>{deferredInstallPrompt=null;render();});
-    }else{
-      toast('На iPhone: Поделиться → На экран «Домой»');
-    }
-    return;
-  }
-  if(a==='add-weight'){
-    const inp=document.getElementById('inWeight');
-    const v=parseFloat(inp&&inp.value);
-    if(!v||v<20||v>300){toast('Введи вес в кг');return;}
-    state.weights.push({d:todayStr(),v});
-    saveState();
-    toast('Вес записан');
-    render();
-    return;
-  }
-  if(a==='del-photo'){
-    if(!confirm('Удалить фото?'))return;
-    const id=d.id;
-    state.photos=state.photos.filter(p=>p.id!==id);
-    if(photoCache[id]){URL.revokeObjectURL(photoCache[id]);delete photoCache[id];}
-    deletePhotoBlob(id).catch(()=>{});
-    saveState();
-    toast('Фото удалено');
-    render();
-    return;
-  }
+  if(a==='install-pwa'){if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.finally(()=>{deferredInstallPrompt=null;render();});}else{toast('На iPhone: Поделиться → На экран «Домой»');}return;}
+  if(a==='add-weight'){const inp=document.getElementById('inWeight');const v=parseFloat(inp&&inp.value);if(!v||v<20||v>300){toast('Введи вес');return;}state.weights.push({d:todayStr(),v});saveState();toast('Вес записан');render();return;}
+  if(a==='del-photo'){if(!confirm('Удалить фото?'))return;const id=d.id;state.photos=state.photos.filter(p=>p.id!==id);if(photoCache[id]){URL.revokeObjectURL(photoCache[id]);delete photoCache[id];}deletePhotoBlob(id).catch(()=>{});saveState();toast('Удалено');render();return;}
   if(a==='view-photo'){
-    const p=state.photos.find(x=>x.id===d.id);
-    if(!p)return;
-    const src=photoCache[p.id];
-    if(!src)return;
-    let html=`<div class="lightbox" data-action="close-lightbox">
-      <img src="${src}" alt="">
-      <div class="lb-meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div>
-      <button class="btn ghost mt" data-action="close-lightbox" style="margin-top:16px">Закрыть</button>
-    </div>`;
-    let host=document.getElementById('modal-host');
-    if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}
-    host.innerHTML=html;
-    document.body.style.overflow='hidden';
-    return;
+    const p=state.photos.find(x=>x.id===d.id);if(!p)return;
+    const src=photoCache[p.id];if(!src)return;
+    let host=document.getElementById('modal-host');if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}
+    host.innerHTML=`<div class="lightbox" data-action="close-lightbox"><img src="${src}"><div class="lb-meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div><button class="btn ghost mt" data-action="close-lightbox" style="margin-top:16px">Закрыть</button></div>`;
+    document.body.style.overflow='hidden';return;
   }
   if(a==='close-lightbox'){closeModal();return;}
+  // CUSTOM TEMPLATES
+  if(a==='new-custom-tpl'){openCustomEditor(null);return;}
+  if(a==='edit-custom-tpl'){openCustomEditor(d.id);return;}
+  if(a==='edit-custom-from-view'){closeModal();openCustomEditor(d.id);return;}
+  if(a==='ct-add-ex'){openAddExModal('custom');return;}
+  if(a==='ct-remove-ex'){if(!modalData||!modalData.draft)return;modalData.draft.exercises.splice(+d.idx,1);renderCustomEditor();return;}
+  if(a==='ct-save'){
+    if(!modalData||!modalData.draft)return;
+    const draft=modalData.draft;
+    draft.name=(document.getElementById('ctName')?.value||'').trim();
+    draft.focus=(document.getElementById('ctFocus')?.value||'').trim();
+    draft.dur=+document.getElementById('ctDur')?.value||30;
+    if(!draft.name){toast('Введи название');return;}
+    if(!draft.exercises.length){toast('Добавь упражнения');return;}
+    if(modalData.id){state.customTemplates[modalData.id]=draft;}
+    else{const id='C_'+Date.now();draft.id=id;state.customTemplates[id]=draft;}
+    saveState();closeModal();toast('Сохранено');render();return;
+  }
+  if(a==='ct-delete'){
+    if(!modalData||!modalData.id)return;
+    if(!confirm('Удалить тренировку?'))return;
+    delete state.customTemplates[modalData.id];
+    // убрать ссылки на неё в weekOverrides
+    Object.keys(state.weekOverrides).forEach(w=>{
+      const o=state.weekOverrides[w]||{};
+      Object.keys(o).forEach(day=>{if(o[day]===modalData.id)delete o[day];});
+      if(!Object.keys(o).length)delete state.weekOverrides[w];
+    });
+    saveState();closeModal();toast('Удалено');render();return;
+  }
 }
 
 // ============ EVENTS ============
@@ -1935,18 +1367,12 @@ document.addEventListener('click',e=>{
     return;
   }
   const flagEl=e.target.closest('[data-flag]');
-  if(flagEl){
-    state.flags[flagEl.dataset.flag]=!state.flags[flagEl.dataset.flag];
-    saveState();
-    render();
-    return;
-  }
+  if(flagEl){state.flags[flagEl.dataset.flag]=!state.flags[flagEl.dataset.flag];saveState();render();return;}
 });
 
 document.addEventListener('change',e=>{
   if(e.target.id==='photoInput'&&e.target.files&&e.target.files[0]){
-    const file=e.target.files[0];
-    e.target.value='';
+    const file=e.target.files[0];e.target.value='';
     (async()=>{
       try{
         toast('Сжимаю фото…');
@@ -1954,18 +1380,38 @@ document.addEventListener('change',e=>{
         const id='p_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
         await savePhotoBlob(id,blob);
         photoCache[id]=URL.createObjectURL(blob);
-        const note=prompt('Подпись к фото (необязательно):','')||'';
+        const note=prompt('Подпись (необязательно):','')||'';
         state.photos.push({id,date:todayStr(),note:note.trim(),size:blob.size});
-        saveState();
-        toast('Фото добавлено');
-        progTab='gallery';
-        screen='progress';
-        render();
-      }catch(err){
-        toast('Не удалось загрузить фото');
-        console.error(err);
-      }
+        saveState();toast('Фото добавлено');
+        progTab='gallery';screen='progress';render();
+      }catch(err){toast('Не удалось');console.error(err);}
     })();
+    return;
+  }
+  if(e.target.id==='dayTplSelect'){
+    const v=e.target.value;
+    const week=+e.target.dataset.week;
+    const day=e.target.dataset.day;
+    const applyAll=document.getElementById('dayTplAll')&&document.getElementById('dayTplAll').checked;
+    if(applyAll&&v){
+      const maxW=Math.max(weekNum()+12,20);
+      for(let w=week;w<=maxW;w++){
+        if(!state.weekOverrides[w])state.weekOverrides[w]={};
+        state.weekOverrides[w][day]=v;
+      }
+    } else {
+      if(!state.weekOverrides[week])state.weekOverrides[week]={};
+      if(v)state.weekOverrides[week][day]=v;
+      else delete state.weekOverrides[week][day];
+      if(!Object.keys(state.weekOverrides[week]).length)delete state.weekOverrides[week];
+    }
+    saveState();
+    toast(applyAll?'Применено ко всем следующим':'Шаблон обновлён');
+    // перерисовать модалку
+    const date=dateForWeekDay(week,day);
+    const newId=templateIdForDate(date,day);
+    openTemplateModal(newId,date,week,day);
+    return;
   }
 });
 
@@ -1974,6 +1420,12 @@ document.addEventListener('input',e=>{
   if(wEl&&session){session.sets[+wEl.dataset.setWeight].weight=wEl.value;saveSession();return;}
   const rEl=e.target.closest('[data-set-reps]');
   if(rEl&&session){session.sets[+rEl.dataset.setReps].reps=rEl.value;saveSession();return;}
+  const ctS=e.target.closest('[data-ct-sets]');
+  if(ctS&&modalData&&modalData.draft){modalData.draft.exercises[+ctS.dataset.ctSets].sets=+ctS.value||1;return;}
+  const ctR=e.target.closest('[data-ct-reps]');
+  if(ctR&&modalData&&modalData.draft){modalData.draft.exercises[+ctR.dataset.ctReps].reps=ctR.value;return;}
+  const ctRest=e.target.closest('[data-ct-rest]');
+  if(ctRest&&modalData&&modalData.draft){modalData.draft.exercises[+ctRest.dataset.ctRest].rest=+ctRest.value||0;return;}
   const inpEl=e.target.closest('[data-input]');
   if(inpEl){
     const k=inpEl.dataset.input;
@@ -1981,64 +1433,35 @@ document.addEventListener('input',e=>{
     else if(k==='forceWeek')state.settings.forceWeek=+inpEl.value||null;
     else if(k==='forceDay')state.settings.forceDay=inpEl.value||null;
     else if(k==='profileName'){state.profile.name=inpEl.value;saveState();return;}
-    saveState();
-    return;
+    saveState();return;
   }
   if(e.target.id==='finNote'&&modalData&&modalData.type==='finish'){modalData.note=e.target.value;return;}
   if(e.target.id==='replace-search'&&modalData&&modalData.type==='replace'){
-    modalData.search=e.target.value;
-    const pos=e.target.selectionStart;
-    renderReplaceModal();
-    const inp=document.getElementById('replace-search');
-    if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
+    modalData.search=e.target.value;const pos=e.target.selectionStart;
+    renderReplaceModal();const inp=document.getElementById('replace-search');if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
     return;
   }
   if(e.target.id==='add-ex-search'&&modalData&&modalData.type==='add-ex'){
-    modalData.search=e.target.value;
-    const pos=e.target.selectionStart;
-    renderAddExModal();
-    const inp=document.getElementById('add-ex-search');
-    if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
+    modalData.search=e.target.value;const pos=e.target.selectionStart;
+    renderAddExModal();const inp=document.getElementById('add-ex-search');if(inp){inp.focus();inp.setSelectionRange(pos,pos);}
     return;
   }
 });
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    // Новый SW взял управление — перезагружаем страницу один раз
-    if (!sessionStorage.getItem('sw-reloaded')) {
-      sessionStorage.setItem('sw-reloaded', '1');
-      location.reload();
-    }
-  });
-}
-// ============ INIT ============
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  deferredInstallPrompt=e;
-  render();
-});
+
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;render();});
 
 function init(){
   const saved=loadSession();
   if(saved){
-    if(confirm('Найдена незавершённая тренировка. Продолжить?')){
-      session=saved;screen='workout';
-    } else {clearSession();}
+    if(confirm('Найдена незавершённая тренировка. Продолжить?')){session=saved;screen='workout';}
+    else clearSession();
   }
   render();
-  setInterval(()=>{
-    if(screen==='workout'&&session){
-      const el=document.getElementById('elapsed');
-      if(el)el.textContent=fmtTime(Math.floor((Date.now()-session.startedAt)/1000));
-    }
-  },1000);
+  setInterval(()=>{if(screen==='workout'&&session){const el=document.getElementById('elapsed');if(el)el.textContent=fmtTime(Math.floor((Date.now()-session.startedAt)/1000));}},1000);
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      if(!sessionStorage.getItem('sw-reloaded')){
-        sessionStorage.setItem('sw-reloaded','1');
-        location.reload();
-      }
+      if(!sessionStorage.getItem('sw-reloaded')){sessionStorage.setItem('sw-reloaded','1');location.reload();}
     });
   }
 }
