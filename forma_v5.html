@@ -2002,7 +2002,15 @@ document.addEventListener('input',e=>{
     return;
   }
 });
-
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Новый SW взял управление — перезагружаем страницу один раз
+    if (!sessionStorage.getItem('sw-reloaded')) {
+      sessionStorage.setItem('sw-reloaded', '1');
+      location.reload();
+    }
+  });
+}
 // ============ INIT ============
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
