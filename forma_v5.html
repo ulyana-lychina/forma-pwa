@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F1216">
-<meta name="description" content="Офлайн-дневник тренировок: план, прогресс, галерея">
+<meta name="description" content="Офлайн-дневник тренировок">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -73,7 +73,7 @@ nav#nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;
 .gallery-upload input{display:none}
 .streak-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:rgba(230,180,80,.12);border:1px solid rgba(230,180,80,.3);color:var(--warn);font-size:12px;font-weight:600}
 .prog-tabs{display:flex;gap:0;background:var(--elev);border-radius:12px;padding:4px;margin-bottom:12px}
-.prog-tabs button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .15s}
+.prog-tabs button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:8px;font:inherit;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .15s}
 .prog-tabs button.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .lightbox img{max-width:100%;max-height:70vh;border-radius:12px;object-fit:contain}
@@ -99,6 +99,7 @@ nav#nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;
 .day-cell:active{background:var(--elev)}
 .day-cell.today{border-color:var(--accent)}
 .day-cell.done{background:rgba(125,211,167,.08)}
+.day-cell.before{opacity:.4}
 .day-cell .d{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.3px}
 .day-cell .t{font-size:10px;line-height:1.15;font-weight:500;overflow:hidden;word-break:break-word}
 .day-cell .dot{width:5px;height:5px;border-radius:50%;margin:0 auto}
@@ -234,7 +235,14 @@ const EXERCISES = {
   band_external_rotation:{name:'Наружная ротация плеча с резинкой',cat:'mobility',eq:'band',knee:'low',flute:'low',alts:['band_external_rotation'],note:'2×12–15 в конце разминки'},
   hand_open_close:{name:'Раскрыть–сжать кисть',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['hand_open_close'],note:'1–2 мин без боли'},
   calf_raise:{name:'Подъёмы на носки',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['calf_raise'],note:'2×12–15 для голени и стабильности колена'},
-  band_hip_abduction:{name:'Отведение бедра с резинкой',cat:'legs',eq:'band',knee:'low',flute:'low',alts:['band_hip_abduction'],note:'2×15 для стабильности колена'}
+  band_hip_abduction:{name:'Отведение бедра с резинкой',cat:'legs',eq:'band',knee:'low',flute:'low',alts:['band_hip_abduction'],note:'2×15 для стабильности колена'},
+  box_warmup:{name:'Бокс-разминка',cat:'mobility',eq:'body',knee:'low',flute:'med',alts:['box_warmup'],note:'2–3 мин: вращения кистей, плеч, лёгкий шаг',cheat:'Кулак плотный, но без «перелома» запястья. Плечи не задирать к ушам.'},
+  box_shadow:{name:'Бой с тенью (двойка + уклоны + серии)',cat:'boxing',eq:'body',knee:'low',flute:'med',alts:['box_double','box_slips','box_combos'],note:'2–3 мин раунд, спокойный темп. 3–4 раунда, отдых 45–60 сек.',cheat:'В раунде: двойка (джеб-кросс) + шаг назад/в сторону → уклоны/нырки с переносом веса → короткие серии 1-2-3-4 с возвратом рук к подбородку. Удар от стоп и разворота таза, а не только плечом. Локоть не выбрасывать до полного «щёлчка». Запястье прямое, плечо прикрывает подбородок. Начинать с зеркала, без мешка и спаррингов.'},
+  box_double:{name:'Двойка (джеб-кросс) + шаг',cat:'boxing',eq:'body',knee:'low',flute:'med',alts:['box_shadow'],note:'1–2 мин, спокойный темп',cheat:'После серии — шаг назад или в сторону. Не гонись за скоростью.'},
+  box_slips:{name:'Уклоны и нырки',cat:'boxing',eq:'body',knee:'low',flute:'low',alts:['box_shadow'],note:'1–2 мин, перенос веса с ноги на ногу',cheat:'Нырок — за счёт сгибания ног, а не наклона спины. Глаза на «сопернике».'},
+  box_combos:{name:'Короткие серии 1-2-3-4',cat:'boxing',eq:'body',knee:'low',flute:'med',alts:['box_shadow'],note:'1–2 мин, возврат рук к подбородку',cheat:'После каждого удара — руки назад к подбородку. Не гнаться за скоростью в ущерб технике.'},
+  box_cool:{name:'Бокс-заминка: растяжка',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['box_cool'],note:'2–3 мин: грудные, передняя дельта, предплечья',cheat:'Мягкая растяжка, без боли.'},
+  row_machine:{name:'Гребной тренажёр',cat:'cardio',eq:'gym',knee:'low',flute:'low',alts:['bike','elliptical'],note:'5–25 мин. Damper 3–5 (не 10!), 20–24 гребка/мин, разговорный темп.',cheat:'Порядок фаз: 1) Захват — голени вертикально, спина ровная, руки прямые, плечи расслаблены. 2) Толчок ногами — сначала мощно ноги, корпус чуть вперёд, руки прямые. 3) Протяжка — ноги почти выпрямлены, корпус чуть назад, рукоять к нижним рёбрам. 4) Возврат — сначала руки выпрямляются, потом корпус вперёд, потом колени. Поясницу не округлять, не заваливаться назад.'},
 };
 
 const MODES = {
@@ -243,7 +251,7 @@ const MODES = {
 };
 
 const GROUP_TEMPLATES = {
-  stretch:{name:'Stretching / Pilates / Yoga', focus:'Мягкое групповое', desc:'Утренние слоты DDX 9:00–10:00. Иди спокойно, не гонись за инструктором.'},
+  stretch:{name:'Stretching / Pilates / Yoga', focus:'Мягкое групповое', desc:'Утренние слоты DDX 9:00–10:00. Иди спокойно.'},
   active:{name:'Functional / Pump / Step', focus:'Активное групповое', desc:'Утренние слоты DDX 9:00–10:00. Бери веса на 1–2 шага легче.'}
 };
 
@@ -263,15 +271,15 @@ const BADGES = [
   {id:'fifty',name:'Полсотни',desc:'50 тренировок',icon:'💎',cond:s=>s.sessions.length>=50},
   {id:'hang30',name:'Вис 30',desc:'30 секунд виса',icon:'🧗',cond:s=>s.benchmarks.hangSec.some(x=>x.v>=30)},
   {id:'plank60',name:'Минута планки',desc:'Планка 60 секунд',icon:'🧘',cond:s=>s.benchmarks.plankSec.some(x=>x.v>=60)},
-  {id:'push20',name:'20 отжиманий',desc:'20 отжиманий за подход',icon:'💪',cond:s=>s.benchmarks.pushups.some(x=>x.v>=20)},
+  {id:'push20',name:'20 отжиманий',desc:'20 отжиманий',icon:'💪',cond:s=>s.benchmarks.pushups.some(x=>x.v>=20)},
   {id:'mini',name:'Правило 15 минут',desc:'Мини-тренировка',icon:'⏱',cond:s=>s.sessions.some(x=>x.light)},
   {id:'calm',name:'Спокойствие',desc:'5 тренировок с оценкой 4+',icon:'🌿',cond:s=>s.sessions.filter(x=>x.feel>=4).length>=5},
   {id:'week4',name:'Месяц в деле',desc:'4 недели с тренировками',icon:'📅',cond:s=>new Set(s.sessions.map(x=>x.week||1)).size>=4},
-  {id:'group3',name:'Компания',desc:'3 групповых занятия',icon:'👥',cond:s=>s.sessions.filter(x=>x.isGroup).length>=3},
+  {id:'group3',name:'Компания',desc:'3 групповых',icon:'👥',cond:s=>s.sessions.filter(x=>x.isGroup).length>=3},
   {id:'custom1',name:'Автор',desc:'Своя тренировка',icon:'✏️',cond:s=>Object.keys(s.customTemplates||{}).length>=1}
 ];
 
-const CATS = {spine:'Спина',legs:'Ноги',chest:'Грудь',shoulders:'Плечи',core:'Кор',static:'Статика',cardio:'Кардио',mobility:'Мобильность'};
+const CATS = {spine:'Спина',legs:'Ноги',chest:'Грудь',shoulders:'Плечи',core:'Кор',static:'Статика',cardio:'Кардио',mobility:'Мобильность',boxing:'Бокс'};
 const EQS = {gym:'Зал',body:'Вес тела',band:'Резинка'};
 const DAYS = {Mon:'Пн',Tue:'Вт',Wed:'Ср',Thu:'Чт',Fri:'Пт',Sat:'Сб',Sun:'Вс'};
 const DAY_ORDER = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -368,7 +376,7 @@ const FORCE_TEMPLATES = {
     E('incline_pushup',2,'8-10',50,'Или разгибание с резинкой'),
     E('face_pull',2,'12',50,'Спокойно'),
     E('plank',2,'20-30 сек',50,'Или мёртвый жук 8 на сторону')
-  ],extra:'Разминка: 3 мин быстрый шаг',logic:'2 круга, отдых 45–60 сек, не чаще 1–2 раз в неделю'},
+  ],extra:'Разминка: 3 мин быстрый шаг',logic:'2 круга, отдых 45–60 сек'},
   'F-GYM-2':{id:'F-GYM-2',v:'F',day:'',location:'gym',name:'Кардио и растяжка',focus:'Форс-мажор · зал',dur:25,exercises:[
     E('bike',1,'15-20 мин',0,'Велотренажёр, эллипс или быстрый шаг'),
     E('thoracic_mobility',1,'2-3 мин',0,'Растяжка'),
@@ -377,16 +385,16 @@ const FORCE_TEMPLATES = {
   ],extra:'—',logic:'Колени спокойны — 1 мин бег/2 мин шаг; иначе — вело или эллипс'},
   'F-GYM-3':{id:'F-GYM-3',v:'F',day:'',location:'gym',name:'Ноги и кор',focus:'Форс-мажор · зал',dur:30,exercises:[
     E('leg_press',2,'12',60,'Спокойно'),
-    E('rdl',2,'12',60,'Лёгкие гантели; при усталом хвате — ремни'),
+    E('rdl',2,'12',60,'Лёгкие гантели'),
     E('calf_raise',2,'15',45,'Подъёмы на носки'),
     E('plank',2,'20-30 сек',45,'Или мёртвый жук'),
-    E('band_row',2,'12-15',60,'Если это единственная тренировка недели'),
-    E('face_pull',2,'12-15',60,'Если это единственная тренировка недели')
-  ],extra:'—',logic:'Разносить с тяжёлыми ногами и бегом минимум на 24 часа'},
+    E('band_row',2,'12-15',60,'Если одна тренировка на неделе'),
+    E('face_pull',2,'12-15',60,'Если одна тренировка на неделе')
+  ],extra:'—',logic:'Разносить с тяжёлыми ногами и бегом > 24 ч'},
   'F-HOME-1':{id:'F-HOME-1',v:'F',day:'',location:'home',name:'Скакалка (интервалы)',focus:'Форс-мажор · дом',dur:15,exercises:[
     E('jump_rope',4,'20-30 сек',40,'3–4 раунда; мягкое приземление'),
     E('calf_stretch',1,'2-3 мин',0,'Икры и задняя поверхность бедра')
-  ],extra:'Разминка: 2 мин (голеностоп, колени, плечи, кисти)',logic:'Не в день тяжёлой спины/хвата; при реакции колен или кистей — замена на шаг, лестницу или вело'},
+  ],extra:'Разминка: 2 мин (голеностоп, колени, плечи, кисти)',logic:'Не в день тяжёлой спины/хвата'},
   'F-HOME-2':{id:'F-HOME-2',v:'F',day:'',location:'home',name:'Мобильность и осанка',focus:'Форс-мажор · дом',dur:15,exercises:[
     E('cat_cow',1,'10 повторов',0,'Медленно'),
     E('thoracic_mobility',1,'8 на сторону',0,'Раскрытие грудного отдела'),
@@ -402,7 +410,20 @@ const FORCE_TEMPLATES = {
     E('dead_bug',2,'8 на сторону',50,'Поясница прижата'),
     E('superman',2,'10-12',50,'Рёбра вниз, голову не запрокидывать'),
     E('wall_sit',2,'20-30 сек',50,'Только если колени спокойны')
-  ],extra:'—',logic:'2 круга, отдых 45–60 сек'}
+  ],extra:'—',logic:'2 круга, отдых 45–60 сек'},
+  'F-GYM-4':{id:'F-GYM-4',v:'F',day:'',location:'gym',name:'Бокс-раунд',focus:'Форс-мажор · зал',dur:20,exercises:[
+  E('box_warmup',1,'2-3 мин',0,'Вращения кистей, плеч, лёгкий шаг'),
+  E('box_shadow',3,'2-3 мин',50,'Двойка + уклоны + серии, спокойный темп'),
+  E('box_cool',1,'2-3 мин',0,'Грудные, передняя дельта, предплечья')
+],extra:'Разминка 2–3 мин',logic:'Не в день тяжёлого хвата/виса и не при усталых кистях. Без мешка и спаррингов — только тень и лёгкие интервалы.'},
+  'F-HOME-4':{id:'F-HOME-4',v:'F',day:'',location:'home',name:'Бокс-раунд',focus:'Форс-мажор · дом',dur:20,exercises:[
+  E('box_warmup',1,'2-3 мин',0,'Вращения кистей, плеч, лёгкий шаг'),
+  E('box_shadow',3,'2-3 мин',50,'Двойка + уклоны + серии, спокойный темп'),
+  E('box_cool',1,'2-3 мин',0,'Грудные, передняя дельта, предплечья')
+],extra:'Разминка 2–3 мин',logic:'Не в день тяжёлого хвата/виса и не при усталых кистях. Без мешка и спаррингов — только тень и лёгкие интервалы.'},
+  'F-GYM-5':{id:'F-GYM-5',v:'F',day:'',location:'gym',name:'Гребля',focus:'Форс-мажор · зал',dur:20,exercises:[
+  E('row_machine',1,'15-25 мин',0,'Разговорный темп. Damper 3–5. 20–24 гребка/мин.')
+],extra:'—',logic:'Если в этот день силовая — сначала силовая, гребля после. Не ставить длинную греблю сразу после тяжёлых RDL/поясницы. Не добивать хват перед висом.'},
 };
 
 const ALL_TEMPLATES = Object.assign({}, TEMPLATES, FORCE_TEMPLATES);
@@ -414,10 +435,18 @@ function todayStr(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMon
 function parseDate(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
 function fmtRu(s){const d=parseDate(s);return `${d.getDate()} ${MONTHS[d.getMonth()]}`;}
 function fmtTime(s){return `${pad(Math.floor(s/60))}:${pad(s%60)}`;}
+function weekStartMonday(d){
+  const x=new Date(d);
+  const day=x.getDay();
+  const diff=day===0?-6:1-day;
+  x.setDate(x.getDate()+diff);
+  x.setHours(0,0,0,0);
+  return x;
+}
 function weekOfDate(st, dateStr){
-  const start=parseDate(st.startDate);
+  const startMon=weekStartMonday(parseDate(st.startDate));
   const d=parseDate(dateStr);
-  const diff=Math.floor((d-start)/86400000);
+  const diff=Math.round((d-startMon)/86400000);
   if(diff<0)return 1;
   return Math.floor(diff/7)+1;
 }
@@ -440,9 +469,9 @@ function weekMode(w){
   return (m&&MODES[m])?m:'gym';
 }
 function dateForWeekDay(week, day){
-  const start=parseDate(state.startDate);
+  const startMon=weekStartMonday(parseDate(state.startDate));
   const offset=(week-1)*7+DAY_ORDER.indexOf(day);
-  const d=new Date(start);
+  const d=new Date(startMon);
   d.setDate(d.getDate()+offset);
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 }
@@ -462,21 +491,15 @@ function templateIdForDate(dateStr, day){
   const m=weekMode(w);
   return `${MODES[m].version}-${day}`;
 }
-function getTemplateForDate(dateStr, day){
-  return getTpl(templateIdForDate(dateStr,day));
-}
+function getTemplateForDate(dateStr, day){return getTpl(templateIdForDate(dateStr,day));}
 function getTodayTemplate(){return getTemplateForDate(todayStr(), todayDay());}
 function exRepsIsTime(reps){return /сек|мин|—/.test(reps);}
-function feelLabel(v){
-  if(!v)return '—';
-  const f=FEELS.find(x=>x.v===v);
-  return f?`${f.emoji} ${f.label}`:String(v);
-}
+function feelLabel(v){if(!v)return '—';const f=FEELS.find(x=>x.v===v);return f?`${f.emoji} ${f.label}`:String(v);}
 function allTplOptions(){
   const opts=[];
-  Object.entries(TEMPLATES).forEach(([id,t])=>{if(t.exercises&&t.exercises.length)opts.push({id,name:t.name,group:'Встроенные'});});
-  Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{opts.push({id,name:'🚨 '+t.name,group:'Форс-мажор'});});
-  Object.entries(state.customTemplates||{}).forEach(([id,t])=>{opts.push({id,name:'✏️ '+t.name,group:'Мои'});});
+  Object.entries(TEMPLATES).forEach(([id,t])=>{if(t.exercises&&t.exercises.length)opts.push({id,name:t.name});});
+  Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{opts.push({id,name:'🚨 '+t.name});});
+  Object.entries(state.customTemplates||{}).forEach(([id,t])=>{opts.push({id,name:'✏️ '+t.name});});
   return opts;
 }
 
@@ -490,6 +513,7 @@ function defaultState(){return{
   weekOverrides:{},
   customTemplates:{},
   groupDays:{},
+  archivedCycles:[],
   flags:{snow:false,knees:false},
   sessions:[],
   benchmarks:{hangSec:[],pushups:[],plankSec:[]},
@@ -531,6 +555,7 @@ function migrateState(s){
   if(!s.weekOverrides)s.weekOverrides={};
   if(!s.customTemplates)s.customTemplates={};
   if(!s.groupDays)s.groupDays={};
+  if(!s.archivedCycles)s.archivedCycles=[];
   if(!s.benchmarks)s.benchmarks={hangSec:[],pushups:[],plankSec:[]};
   if(!s.benchmarks.hangSec)s.benchmarks.hangSec=[];
   if(!s.benchmarks.pushups)s.benchmarks.pushups=[];
@@ -636,16 +661,22 @@ function barChart(data){
 function renderToday(){
   const w=weekNum();
   const todayStr_=todayStr();
+  const beforeStart=todayStr_<state.startDate;
   const todayOverride=state.dayOverrides[todayStr_]||null;
   const effForce=todayOverride&&todayOverride.force?todayOverride.force:null;
   const effMode=todayOverride&&todayOverride.mode?todayOverride.mode:weekMode(w);
-  const tpl=getTodayTemplate();
+  const tpl=beforeStart?null:getTodayTemplate();
   const tplId=tpl?tpl.id:null;
   const deload=w===7||w===8;
   const done=state.sessions.find(s=>s.date===todayStr_&&s.templateId===tplId&&!s.isGroup);
   const groupType=state.groupDays[todayStr_];
   const groupDone=state.sessions.find(s=>s.date===todayStr_&&s.isGroup);
   let h=header('Сегодня',`${fmtRu(todayStr_)} · Неделя ${w} · ${phase(w)}`);
+
+  if(beforeStart){
+    const daysToStart=Math.max(1,Math.ceil((parseDate(state.startDate)-parseDate(todayStr_))/86400000));
+    h+=`<div class="banner info">До старта ${daysToStart} дн. Первая тренировка — ${fmtRu(state.startDate)}. <button class="btn sm ghost" style="margin-left:8px" data-action="set-start-today">Начать сегодня</button></div>`;
+  }
 
   h+=`<h3 class="mb">Режим на сегодня</h3>`;
   h+=`<div class="mode-grid">`;
@@ -655,10 +686,8 @@ function renderToday(){
   h+=`</div>`;
   h+=`<div class="hint">Меняет <b>только сегодня</b>. Режим всей недели — в «Плане». Сейчас неделя: ${MODES[weekMode(w)].icon} ${MODES[weekMode(w)].name}.</div>`;
 
-  if(effForce&&tpl){
-    h+=`<div class="banner info">Форс-мажор на сегодня: <b>${esc(tpl.name)}</b> <button class="btn sm ghost" style="margin-left:8px" data-action="clear-day-override">Сбросить</button></div>`;
-  }
-  if(deload)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
+  if(effForce&&tpl){h+=`<div class="banner info">Форс-мажор на сегодня: <b>${esc(tpl.name)}</b> <button class="btn sm ghost" style="margin-left:8px" data-action="clear-day-override">Сбросить</button></div>`;}
+  if(deload&&!beforeStart)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
 
   const target=weekMode(w)==='gym'?4:3;
   const doneThisWeek=state.sessions.filter(s=>weekOfDate(state,s.date)===w).length;
@@ -667,7 +696,9 @@ function renderToday(){
 
   h+=`<div class="row wrap gap mb"><button class="chip ${state.flags.snow?'active':''}" data-flag="snow">❄ Был снег</button><button class="chip ${state.flags.knees?'active':''}" data-flag="knees">🦵 Колени</button></div>`;
 
-  if(!tpl||tpl.exercises.length===0){
+  if(beforeStart){
+    // ничего не показываем
+  } else if(!tpl||tpl.exercises.length===0){
     h+=`<div class="card"><h2>Отдых</h2><p class="muted small">Сегодня по плану отдых.</p></div>`;
   } else if(done){
     h+=`<div class="card"><div class="row between mb"><div><h2>${esc(tpl.name)}</h2><div class="muted small">${esc(tpl.focus||'')}</div></div><div class="tag ok">✓ Выполнено</div></div><div class="small muted">Оценка: ${feelLabel(done.feel)}${done.note?` · ${esc(done.note)}`:''}${done.xpGained?` · +${done.xpGained} XP`:''}</div></div>`;
@@ -678,21 +709,21 @@ function renderToday(){
   h+=`<div class="row between mb mt"><h3>Групповое · опционально</h3><button class="chip ${groupType?'active':''}" data-action="open-group-picker" data-date="${todayStr_}">👥 ${groupType?'Изменить':'Добавить'}</button></div>`;
   if(groupType){
     const g=GROUP_TEMPLATES[groupType];
-    if(groupDone){
-      h+=`<div class="group-card"><div class="row between"><div><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted">${esc(g.focus)}</div></div><div class="tag ok">✓</div></div></div>`;
-    } else {
-      h+=`<div class="group-card"><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted mt">${esc(g.desc)}</div><div class="row gap mt"><button class="btn sm ghost grow" data-action="open-group-finish" data-date="${todayStr_}" data-type="${groupType}">Отметить</button><button class="btn sm ghost" data-action="clear-group" data-date="${todayStr_}">Убрать</button></div></div>`;
-    }
+    if(groupDone){h+=`<div class="group-card"><div class="row between"><div><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted">${esc(g.focus)}</div></div><div class="tag ok">✓</div></div></div>`;}
+    else{h+=`<div class="group-card"><div style="font-weight:600">${esc(g.name)}</div><div class="xs muted mt">${esc(g.desc)}</div><div class="row gap mt"><button class="btn sm ghost grow" data-action="open-group-finish" data-date="${todayStr_}" data-type="${groupType}">Отметить</button><button class="btn sm ghost" data-action="clear-group" data-date="${todayStr_}">Убрать</button></div></div>`;}
   }
 
   h+=`<h3 class="mb mt">Дальше</h3>`;
-  for(let i=1;i<=3;i++){
+  let added=0;
+  for(let i=1;i<=10&&added<3;i++){
     const nd=new Date();nd.setDate(nd.getDate()+i);
     const ds=`${nd.getFullYear()}-${pad(nd.getMonth()+1)}-${pad(nd.getDate())}`;
+    if(ds<state.startDate)continue;
     const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][nd.getDay()];
     const t=getTemplateForDate(ds,dn);
     if(t&&t.exercises.length>0){
       h+=`<div class="card clickable" data-action="view-template" data-tpl="${t.id}"><div class="row between"><div><div class="small">${DAYS[dn]} · ${esc(t.name)}</div><div class="xs muted">${esc(t.focus||'')}</div></div><div class="muted xs">${t.dur?t.dur+' мин':''}</div></div></div>`;
+      added++;
     }
   }
   return h;
@@ -725,6 +756,7 @@ function renderPlan(){
   h+=`</div>`;
 
   if(deload)h+=`<div class="banner">Разгрузочная неделя: −30–40% объёма, без рекордов.</div>`;
+  if(w>12)h+=`<div class="banner info">12 недель пройдены. Можно продолжать или завершить цикл в архив (Настройки ⚙).</div>`;
 
   h+=`<div class="week-grid">`;
   DAY_ORDER.forEach(dn=>{
@@ -734,25 +766,26 @@ function renderPlan(){
     const hasS=t&&state.sessions.some(s=>s.templateId===t.id&&weekOfDate(state,s.date)===vw&&!s.isGroup);
     const hasGroup=state.groupDays[date];
     const hasOv=state.weekOverrides[vw]&&state.weekOverrides[vw][dn];
-    const title=t&&t.name&&t.exercises.length>0?t.name:'—';
-    h+=`<div class="day-cell ${isToday?'today':''} ${hasS?'done':''}" data-action="view-day" data-day="${dn}" data-week="${vw}">
+    const isBefore=date<state.startDate;
+    const title=isBefore?'—':(t&&t.name&&t.exercises.length>0?t.name:'—');
+    h+=`<div class="day-cell ${isToday?'today':''} ${hasS?'done':''} ${isBefore?'before':''}" data-action="view-day" data-day="${dn}" data-week="${vw}">
       <div class="d">${DAYS[dn]}${hasOv?' ✏️':''}</div>
       <div class="t">${esc(title)}</div>
-      ${t&&t.dur?`<div class="xs muted">${t.dur}м</div>`:''}
+      ${!isBefore&&t&&t.dur?`<div class="xs muted">${t.dur}м</div>`:''}
       ${hasGroup?`<div class="xs">👥</div>`:''}
       ${hasS?`<div class="dot" style="background:var(--accent2)"></div>`:''}
     </div>`;
   });
   h+=`</div>`;
 
-  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. ✏️ — на день назначен свой шаблон.</div></div>`;
+  h+=`<div class="card"><div class="xs muted">Правило 24 часов: между тяжёлым бегом и тяжёлыми ногами — минимум сутки. ✏️ — на день назначен свой шаблон. Приглушённые дни — до старта.</div></div>`;
   return h;
 }
 
 // ============ WORKOUT ============
 function getEntryConfig(exId){
   const tpl=getTpl(session.templateId);
-  const tplEx=tpl.exercises.find(x=>x.ex===exId);
+  const tplEx=tpl&&tpl.exercises.find(x=>x.ex===exId);
   const extra=(session.extra||[]).find(x=>x.ex===exId);
   const base=extra||tplEx;
   if(!base)return null;
@@ -829,9 +862,10 @@ function renderWorkout(){
 // ============ PROGRESS ============
 function renderProgress(){
   let h=header('Прогресс',`Тренировок: ${state.sessions.length} · Наград: ${state.badges.length}/${BADGES.length}`);
-  h+=`<div class="prog-tabs"><button class="${progTab==='stats'?'active':''}" data-action="prog-tab" data-tab="stats">Статы</button><button class="${progTab==='gallery'?'active':''}" data-action="prog-tab" data-tab="gallery">Галерея</button><button class="${progTab==='history'?'active':''}" data-action="prog-tab" data-tab="history">История</button></div>`;
+  h+=`<div class="prog-tabs"><button class="${progTab==='stats'?'active':''}" data-action="prog-tab" data-tab="stats">Статы</button><button class="${progTab==='gallery'?'active':''}" data-action="prog-tab" data-tab="gallery">Галерея</button><button class="${progTab==='history'?'active':''}" data-action="prog-tab" data-tab="history">История</button><button class="${progTab==='cycles'?'active':''}" data-action="prog-tab" data-tab="cycles">Циклы</button></div>`;
   if(progTab==='gallery')return h+renderGallery();
   if(progTab==='history')return h+renderHistory();
+  if(progTab==='cycles')return h+renderCycles();
   const bench=state.benchmarks;
   const lastHang=bench.hangSec.length?bench.hangSec[bench.hangSec.length-1].v:'—';
   const lastPush=bench.pushups.length?bench.pushups[bench.pushups.length-1].v:'—';
@@ -874,8 +908,22 @@ function renderHistory(){
   const recent=state.sessions.slice().reverse();
   if(!recent.length)h+=`<div class="muted small">Пока пусто.</div>`;
   else recent.forEach(s=>{const tag=s.isGroup?'👥 ':s.light?'⏱ ':'';h+=`<div class="sess-item"><div><div class="small">${fmtRu(s.date)} · ${tag}${esc(s.templateTitle||s.templateName||s.templateId)}</div><div class="xs muted">${feelLabel(s.feel)}${s.note?` · ${esc(s.note)}`:''}${s.xpGained?` · +${s.xpGained} XP`:''}</div></div></div>`;});
-  h+=`</div><div class="card"><h3 class="mb">Данные</h3><div class="row gap"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div><div class="xs muted mt">Экспорт включает свои тренировки и назначения на недели. Фото — отдельно (IndexedDB).</div></div>`;
+  h+=`</div><div class="card"><h3 class="mb">Данные</h3><div class="row gap"><button class="btn sm ghost grow" data-action="export">Экспорт JSON</button><button class="btn sm ghost grow" data-action="import">Импорт</button></div><div class="xs muted mt">Экспорт включает свои тренировки, назначения и архив циклов. Фото — отдельно (IndexedDB).</div></div>`;
   return h;
+}
+function renderCycles(){
+  if(!state.archivedCycles.length)return `<div class="empty">Нет завершённых циклов.<br>Кнопка «Завершить цикл в архив» в настройках ⚙.<br><span class="xs">Пройдено 12 недель или хочешь начать с чистого листа — сохрани текущий цикл.</span></div>`;
+  return state.archivedCycles.slice().reverse().map(c=>`
+    <div class="card">
+      <div class="row between mb"><h3>${esc(c.name)}</h3><span class="xs muted">${fmtRu(c.startDate)} — ${fmtRu(c.endDate)}</span></div>
+      <div class="stat-row">
+        <div class="stat"><div class="v">${c.sessionsCount}</div><div class="l">Тренировок</div></div>
+        <div class="stat"><div class="v">${c.xp}</div><div class="l">XP</div></div>
+        <div class="stat"><div class="v">${c.badges.length}</div><div class="l">Наград</div></div>
+      </div>
+      <div class="xs muted mt">Вис: ${c.benchmarks.hangSec.length?c.benchmarks.hangSec[c.benchmarks.hangSec.length-1].v+'с':'—'} · Отжимания: ${c.benchmarks.pushups.length?c.benchmarks.pushups[c.benchmarks.pushups.length-1].v:'—'} · Планка: ${c.benchmarks.plankSec.length?c.benchmarks.plankSec[c.benchmarks.plankSec.length-1].v+'с':'—'}</div>
+    </div>
+  `).join('');
 }
 
 // ============ LIBRARY ============
@@ -897,28 +945,18 @@ function renderLibrary(){
       const v=md.version;
       h+=`<h3 class="mb mt">${md.icon} ${md.name} <span class="muted" style="text-transform:none;font-weight:400">· ${md.desc}</span></h3><div class="card">`;
       let any=false;
-      DAY_ORDER.forEach(dn=>{
-        const t=TEMPLATES[`${v}-${dn}`];
-        if(!t||t.exercises.length===0)return;
-        any=true;
-        h+=`<div class="tpl-row" data-action="view-template" data-tpl="${t.id}"><div class="d">${DAYS[dn]}</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;
-      });
+      DAY_ORDER.forEach(dn=>{const t=TEMPLATES[`${v}-${dn}`];if(!t||t.exercises.length===0)return;any=true;h+=`<div class="tpl-row" data-action="view-template" data-tpl="${t.id}"><div class="d">${DAYS[dn]}</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;});
       if(!any)h+=`<div class="xs muted">Нет тренировок</div>`;
       h+=`</div>`;
     });
-
     h+=`<div class="row between mb mt"><h3>✏️ Мои тренировки</h3><button class="chip" data-action="new-custom-tpl">+ Создать</button></div><div class="card">`;
     const cts=Object.entries(state.customTemplates||{});
     if(!cts.length)h+=`<div class="xs muted">Собери свою тренировку из упражнений — она появится в списке шаблонов на «Плане».</div>`;
-    else cts.forEach(([id,t])=>{
-      h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}"><div class="d">✏️</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus||'')} · ${t.exercises.length} упр.</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;
-    });
+    else cts.forEach(([id,t])=>{h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}"><div class="d">✏️</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus||'')} · ${t.exercises.length} упр.</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;});
     h+=`</div>`;
-
     h+=`<h3 class="mb mt">🚨 Форс-мажор (на день)</h3><div class="card">`;
     Object.entries(FORCE_TEMPLATES).forEach(([id,t])=>{h+=`<div class="tpl-row" data-action="view-template" data-tpl="${id}"><div class="d">${t.location==='gym'?'🏋️':'🏠'}</div><div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.focus)}</div></div><div class="xs muted">${t.dur?t.dur+'м':''}</div></div>`;});
     h+=`<div class="xs muted mt">Выбирается на «Сегодня» через кнопку «Форс-мажор».</div></div>`;
-
     h+=`<h3 class="mb mt">👥 Групповые (опционально)</h3><div class="card">`;
     Object.entries(GROUP_TEMPLATES).forEach(([id,g])=>{h+=`<div class="tpl-row" data-action="view-group-info" data-type="${id}"><div class="d">👥</div><div class="grow"><div class="t">${esc(g.name)}</div><div class="s">${esc(g.focus)}</div></div><div class="xs muted">60м</div></div>`;});
     h+=`<div class="xs muted mt">Добавляются в конкретный день через «Сегодня» или карточку дня в «Плане».</div></div>`;
@@ -935,14 +973,21 @@ function renderSettings(){
   <div class="card"><h3 class="mb">Профиль</h3><label class="field mb">Имя / ник<input type="text" value="${esc(state.profile.name||'')}" data-input="profileName" placeholder="Как к тебе обращаться"></label></div>
   <div class="card"><h3 class="mb">Цикл</h3>
     <label class="field mb">Дата старта<input type="date" value="${state.startDate}" data-input="startDate"></label>
+    <button class="btn sm ghost block mb" data-action="set-start-today">Начать сегодня</button>
+    <div class="xs muted mb">Если ещё не начинала тренироваться — поставь дату старта на нужный день. Недели считаются по календарным Пн–Вс от этой даты.</div>
     <label class="field mb">Принудительная неделя (тест)<input type="number" min="0" max="99" value="${state.settings.forceWeek||0}" data-input="forceWeek"></label>
     <label class="field">Принудительный день (тест)<select data-input="forceDay"><option value="">Авто</option>${DAY_ORDER.map(d=>`<option value="${d}" ${state.settings.forceDay===d?'selected':''}>${DAYS[d]}</option>`).join('')}</select></label>
+  </div>
+  <div class="card"><h3 class="mb">Архив циклов</h3>
+    <button class="btn ghost block mb" data-action="archive-cycle">📦 Завершить цикл в архив</button>
+    <div class="xs muted">Сохранит текущий цикл (сессии, XP, награды, замеры) в архив, счётчик недель начнётся с 1, старт — сегодня. Настройки и свои тренировки останутся. Смотреть архив: Прогресс → Циклы.</div>
   </div>
   <div class="card"><h3 class="mb">Как это работает</h3><div class="xs muted" style="line-height:1.6">
     <b>Режим недели</b> — Зал / Дом. Настраивается в «Плане».<br>
     <b>Режим на сегодня</b> — на «Сегодня»: Зал / Дом / Форс-мажор. Только текущий день.<br>
     <b>Мои тренировки</b> — Библиотека → Тренировки → «+ Создать».<br>
-    <b>Назначить свой шаблон на день недели</b> — План → клик на день → селект внизу. Можно применить «ко всем следующим неделям».
+    <b>Назначить шаблон на день недели</b> — План → клик на день → селект внизу, можно «ко всем следующим неделям».<br>
+    <b>Недели после 12</b> продолжаются (13, 14, …). Когда захочешь начать новый цикл — кнопка «Завершить цикл в архив».
   </div></div>
   <div class="card"><h3 class="mb">Установка на телефон</h3>
     ${deferredInstallPrompt?`<div class="install-banner"><div class="grow">Добавить на домашний экран</div><button class="btn sm primary" data-action="install-pwa">Установить</button></div>`:''}
@@ -975,10 +1020,7 @@ function startWorkout(tplId){
 function toggleSet(idx){
   if(!session)return;
   const s=session.sets[idx];s.done=!s.done;saveSession();
-  if(s.done){
-    const cfg=getEntryConfig(s.ex);
-    if(cfg&&cfg.rest>0)startTimer(cfg.rest);
-  }
+  if(s.done){const cfg=getEntryConfig(s.ex);if(cfg&&cfg.rest>0)startTimer(cfg.rest);}
   render();
 }
 function skipEx(exId){
@@ -1081,11 +1123,8 @@ function playDing(){try{const ctx=new (window.AudioContext||window.webkitAudioCo
 
 // ============ CUSTOM TEMPLATE EDITOR ============
 function openCustomEditor(id){
-  if(id&&state.customTemplates[id]){
-    modalData={type:'custom-edit',id,draft:JSON.parse(JSON.stringify(state.customTemplates[id]))};
-  } else {
-    modalData={type:'custom-edit',id:null,draft:{id:null,name:'',focus:'',dur:30,exercises:[],custom:true}};
-  }
+  if(id&&state.customTemplates[id]){modalData={type:'custom-edit',id,draft:JSON.parse(JSON.stringify(state.customTemplates[id]))};}
+  else{modalData={type:'custom-edit',id:null,draft:{id:null,name:'',focus:'',dur:30,exercises:[],custom:true}};}
   renderCustomEditor();
 }
 function renderCustomEditor(){
@@ -1097,25 +1136,9 @@ function renderCustomEditor(){
   <h3 class="mb mt">Упражнения (${d.exercises.length})</h3>`;
   d.exercises.forEach((ex,i)=>{
     const e=EXERCISES[ex.ex];
-    html+=`<div class="ct-ex">
-      <div class="row-top">
-        <div class="grow"><div class="small" style="font-weight:600">${esc(e.name)}</div></div>
-        <button class="btn icon ghost" data-action="ct-remove-ex" data-idx="${i}">✕</button>
-      </div>
-      <div class="row gap mt">
-        <input class="num" type="number" min="1" max="10" value="${ex.sets}" data-ct-sets="${i}" placeholder="подх">
-        <input class="num" type="text" value="${esc(ex.reps)}" data-ct-reps="${i}" placeholder="повт">
-        <input class="num" type="number" value="${ex.rest||0}" data-ct-rest="${i}" placeholder="отдых">
-        <span class="xs muted">сек</span>
-      </div>
-    </div>`;
+    html+=`<div class="ct-ex"><div class="row-top"><div class="grow"><div class="small" style="font-weight:600">${esc(e.name)}</div></div><button class="btn icon ghost" data-action="ct-remove-ex" data-idx="${i}">✕</button></div><div class="row gap mt"><input class="num" type="number" min="1" max="10" value="${ex.sets}" data-ct-sets="${i}" placeholder="подх"><input class="num" type="text" value="${esc(ex.reps)}" data-ct-reps="${i}" placeholder="повт"><input class="num" type="number" value="${ex.rest||0}" data-ct-rest="${i}" placeholder="отдых"><span class="xs muted">сек</span></div></div>`;
   });
-  html+=`<button class="btn ghost block mt" data-action="ct-add-ex">＋ Добавить упражнение</button>
-  <div class="row gap mt">
-    ${modalData.id?`<button class="btn danger grow" data-action="ct-delete">Удалить</button>`:''}
-    <button class="btn ghost grow" data-action="close-modal">Отмена</button>
-    <button class="btn primary grow" data-action="ct-save">Сохранить</button>
-  </div>`;
+  html+=`<button class="btn ghost block mt" data-action="ct-add-ex">＋ Добавить упражнение</button><div class="row gap mt">${modalData.id?`<button class="btn danger grow" data-action="ct-delete">Удалить</button>`:''}<button class="btn ghost grow" data-action="close-modal">Отмена</button><button class="btn primary grow" data-action="ct-save">Сохранить</button></div>`;
   openModal(html);
 }
 function addExToCustom(exId){
@@ -1129,32 +1152,19 @@ function addExToCustom(exId){
 function openTemplateModal(tplId,dateStr,week,day){
   const tpl=getTpl(tplId);
   if(!tpl||tpl.exercises.length===0){
-    openModal(`<h2>Отдых</h2><p class="muted small mb">Свободный день или отдых.</p><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
+    openModal(`<h2>Отдых</h2><p class="muted small mb">Свободный день.</p><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
     return;
   }
   const isCustom=!!(state.customTemplates&&state.customTemplates[tpl.id]);
-  let html=`<div class="row between mb"><h2>${esc(tpl.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${esc(tpl.focus||'')}${tpl.dur?` · ~${tpl.dur} мин`:''}</div>`;
-  tpl.exercises.forEach((ex,i)=>{
-    html+=`<div class="sess-item"><div><div class="small">${i+1}. ${esc(EXERCISES[ex.ex].name)}</div><div class="xs muted">${ex.sets}×${ex.reps}${ex.rest?` · ${ex.rest}с`:''}</div></div></div>`;
-  });
+  let html=`<div class="row between mb"><h2>${esc(tpl.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(tpl.focus||'')}${tpl.dur?` · ~${tpl.dur} мин`:''}</div>`;
+  tpl.exercises.forEach((ex,i)=>{html+=`<div class="sess-item"><div><div class="small">${i+1}. ${esc(EXERCISES[ex.ex].name)}</div><div class="xs muted">${ex.sets}×${ex.reps}${ex.rest?` · ${ex.rest}с`:''}</div></div></div>`;});
   if(tpl.extra&&tpl.extra!=='—')html+=`<div class="xs muted mt">+ ${esc(tpl.extra)}</div>`;
   if(tpl.logic)html+=`<div class="xs muted mt">${esc(tpl.logic)}</div>`;
 
   if(dateStr&&week&&day){
     const wov=state.weekOverrides[week]&&state.weekOverrides[week][day];
     const opts=allTplOptions();
-    html+=`<div class="mt" style="padding-top:12px;border-top:1px solid var(--border)">
-      <div class="small mb">Шаблон на ${DAYS[day]} · неделя ${week}:</div>
-      <select id="dayTplSelect" data-week="${week}" data-day="${day}">
-        <option value="">По режиму недели</option>
-        ${opts.map(o=>`<option value="${o.id}" ${wov===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}
-      </select>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;cursor:pointer">
-        <input type="checkbox" id="dayTplAll" style="width:auto;margin:0"> Применить ко всем следующим неделям
-      </label>
-      <div class="xs muted mt">Если просто выбрать — изменится только эта неделя.</div>
-    </div>`;
+    html+=`<div class="mt" style="padding-top:12px;border-top:1px solid var(--border)"><div class="small mb">Шаблон на ${DAYS[day]} · неделя ${week}:</div><select id="dayTplSelect" data-week="${week}" data-day="${day}"><option value="">По режиму недели</option>${opts.map(o=>`<option value="${o.id}" ${wov===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select><label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;cursor:pointer"><input type="checkbox" id="dayTplAll" style="width:auto;margin:0"> Применить ко всем следующим неделям</label><div class="xs muted mt">Если просто выбрать — изменится только эта неделя.</div></div>`;
   }
 
   if(dateStr){
@@ -1167,22 +1177,14 @@ function openTemplateModal(tplId,dateStr,week,day){
   html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-
 function openExerciseModal(exId){
   const e=EXERCISES[exId];if(!e)return;
-  let html=`<div class="row between mb"><h2>${esc(e.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div>
-    <div class="small muted mb">${CATS[e.cat]} · ${EQS[e.eq]}</div>
-    <div class="row wrap gap mb"><span class="tag">Колени: ${e.knee==='low'?'низк.':e.knee==='med'?'средн.':'высок.'}</span><span class="tag">Флейта: ${e.flute==='low'?'низк.':e.flute==='med'?'средн.':'высок.'}</span></div>
-    <div class="small mb">${esc(e.note)}</div>`;
+  let html=`<div class="row between mb"><h2>${esc(e.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${CATS[e.cat]} · ${EQS[e.eq]}</div><div class="row wrap gap mb"><span class="tag">Колени: ${e.knee==='low'?'низк.':e.knee==='med'?'средн.':'высок.'}</span><span class="tag">Флейта: ${e.flute==='low'?'низк.':e.flute==='med'?'средн.':'высок.'}</span></div><div class="small mb">${esc(e.note)}</div>`;
   if(e.cheat)html+=`<div class="xs muted mb"><b>Техника:</b> ${esc(e.cheat)}</div>`;
-  html+=`<div class="xs muted mb"><b>Альтернативы:</b> ${e.alts.map(id=>esc(EXERCISES[id]?.name||id)).join(', ')}</div>`;
-  html+=`<button class="btn ghost block" data-action="close-modal">Закрыть</button>`;
+  html+=`<div class="xs muted mb"><b>Альтернативы:</b> ${e.alts.map(id=>esc(EXERCISES[id]?.name||id)).join(', ')}</div><button class="btn ghost block" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-function openGroupInfo(type){
-  const g=GROUP_TEMPLATES[type];if(!g)return;
-  openModal(`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(g.focus)} · ~60 мин</div><div class="small mb">${esc(g.desc)}</div><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);
-}
+function openGroupInfo(type){const g=GROUP_TEMPLATES[type];if(!g)return;openModal(`<div class="row between mb"><h2>${esc(g.name)}</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(g.focus)} · ~60 мин</div><div class="small mb">${esc(g.desc)}</div><button class="btn ghost block" data-action="close-modal">Закрыть</button>`);}
 function openForcePicker(dateStr){
   const cur=state.dayOverrides[dateStr]&&state.dayOverrides[dateStr].force;
   let html=`<div class="row between mb"><h2>Форс-мажор на день</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="xs muted mb">Короткая тренировка.</div>`;
@@ -1194,16 +1196,11 @@ function openForcePicker(dateStr){
   html+=`<button class="btn ghost block mt" data-action="close-modal">Закрыть</button>`;
   openModal(html);
 }
-function openReplaceModal(oldExId){
-  const e=EXERCISES[oldExId];if(!e)return;
-  modalData={type:'replace',oldExId,search:'',catFilter:'all'};
-  renderReplaceModal();
-}
+function openReplaceModal(oldExId){const e=EXERCISES[oldExId];if(!e)return;modalData={type:'replace',oldExId,search:'',catFilter:'all'};renderReplaceModal();}
 function renderReplaceModal(){
   const {oldExId,search,catFilter}=modalData;
   const e=EXERCISES[oldExId];
-  let html=`<div class="row between mb"><h2>Заменить</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(e.name)} →</div>`;
-  html+=`<h3 class="mb">Рекомендуемые</h3>`;
+  let html=`<div class="row between mb"><h2>Заменить</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><div class="small muted mb">${esc(e.name)} →</div><h3 class="mb">Рекомендуемые</h3>`;
   (e.alts||[]).forEach(id=>{const a=EXERCISES[id];if(!a||id===oldExId)return;html+=`<div class="card clickable" data-action="do-replace" data-old="${oldExId}" data-new="${id}"><div style="font-weight:600">${esc(a.name)}</div><div class="xs muted">${CATS[a.cat]} · ${EQS[a.eq]} · ${esc(a.note)}</div></div>`;});
   html+=`<h3 class="mb mt">Все упражнения</h3><input type="text" placeholder="Поиск..." value="${esc(search)}" id="replace-search" class="mb"><div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="replace-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
   let list=Object.entries(EXERCISES);
@@ -1213,10 +1210,7 @@ function renderReplaceModal(){
   html+=`<button class="btn ghost block mt" data-action="close-modal">Отмена</button>`;
   openModal(html);
 }
-function openAddExModal(target){
-  modalData={type:'add-ex',search:'',catFilter:'all',target:target||'session'};
-  renderAddExModal();
-}
+function openAddExModal(target){modalData={type:'add-ex',search:'',catFilter:'all',target:target||'session'};renderAddExModal();}
 function renderAddExModal(){
   const {search,catFilter}=modalData;
   let html=`<div class="row between mb"><h2>Добавить упражнение</h2><button class="btn icon ghost" data-action="close-modal">✕</button></div><input type="text" placeholder="Поиск..." value="${esc(search)}" id="add-ex-search" class="mb"><div class="filter-row">${['all',...Object.keys(CATS)].map(c=>`<button class="chip ${catFilter===c?'active':''}" data-action="add-ex-cat" data-cat="${c}">${c==='all'?'Все':CATS[c]}</button>`).join('')}</div>`;
@@ -1234,24 +1228,13 @@ function openParamsModal(exId){
 }
 
 // ============ NAVIGATION ============
-function navigate(s){
-  screen=s;closeModal();
-  if(s==='plan'&&!planViewWeek)planViewWeek=weekNum();
-  render();window.scrollTo(0,0);
-}
+function navigate(s){screen=s;closeModal();if(s==='plan'&&!planViewWeek)planViewWeek=weekNum();render();window.scrollTo(0,0);}
 function handleAction(d,el){
   const a=d.action;
   if(a==='start-today'){const tpl=getTodayTemplate();if(tpl&&tpl.exercises.length>0)startWorkout(tpl.id);else toast('Сегодня нет тренировки');return;}
   if(a==='start-tpl'){closeModal();startWorkout(d.tpl);return;}
   if(a==='view-template'){openTemplateModal(d.tpl);return;}
-  if(a==='view-day'){
-    const w=+d.week||weekNum();
-    const day=d.day;
-    const date=dateForWeekDay(w,day);
-    const cur=templateIdForDate(date,day);
-    openTemplateModal(cur,date,w,day);
-    return;
-  }
+  if(a==='view-day'){const w=+d.week||weekNum();const day=d.day;const date=dateForWeekDay(w,day);const cur=templateIdForDate(date,day);openTemplateModal(cur,date,w,day);return;}
   if(a==='view-ex'){openExerciseModal(d.ex);return;}
   if(a==='view-group-info'){openGroupInfo(d.type);return;}
   if(a==='view-week'){planViewWeek=+d.week;render();return;}
@@ -1261,25 +1244,38 @@ function handleAction(d,el){
   if(a==='clear-day-override'){delete state.dayOverrides[todayStr()];saveState();closeModal();toast('Сброшено');render();return;}
   if(a==='set-week-mode'){state.weekMode[+d.week]=d.mode;saveState();render();return;}
   if(a==='light-version'){openForcePicker(todayStr());return;}
+  if(a==='set-start-today'){state.startDate=todayStr();saveState();toast('Старт перенесён на сегодня');render();return;}
+  if(a==='archive-cycle'){
+    if(!confirm('Завершить текущий цикл в архив? Начнётся новый с сегодня, счётчик недель сбросится к 1.'))return;
+    const cyc={
+      id:'cyc_'+Date.now(),
+      name:'Цикл '+(state.archivedCycles.length+1),
+      startDate:state.startDate,
+      endDate:todayStr(),
+      sessions:state.sessions.slice(),
+      xp:state.xp,
+      badges:state.badges.slice(),
+      benchmarks:{hangSec:state.benchmarks.hangSec.slice(),pushups:state.benchmarks.pushups.slice(),plankSec:state.benchmarks.plankSec.slice()},
+      weights:state.weights.slice(),
+      sessionsCount:state.sessions.length
+    };
+    state.archivedCycles.push(cyc);
+    state.sessions=[];state.xp=0;state.badges=[];
+    state.benchmarks={hangSec:[],pushups:[],plankSec:[]};state.weights=[];
+    state.startDate=todayStr();
+    state.weekMode={};state.dayOverrides={};state.weekOverrides={};state.groupDays={};
+    state.flags={snow:false,knees:false};
+    saveState();toast('Цикл в архиве · новый старт с сегодня');
+    navigate('settings');return;
+  }
   if(a==='toggle-warmup'){if(session){session.warmupDone=!session.warmupDone;saveSession();render();}return;}
   if(a==='toggle-set'){toggleSet(+d.idx);return;}
   if(a==='add-set'){addSetForEx(d.ex);return;}
   if(a==='remove-set'){removeLastSet(d.ex);return;}
   if(a==='edit-ex-params'){openParamsModal(d.ex);return;}
-  if(a==='save-params'){
-    if(!session||!modalData)return;
-    const reps=document.getElementById('paramReps').value;
-    const rest=+document.getElementById('paramRest').value||0;
-    if(!session.overrides)session.overrides={};
-    session.overrides[modalData.ex]={reps,rest};
-    saveSession();closeModal();render();return;
-  }
+  if(a==='save-params'){if(!session||!modalData)return;const reps=document.getElementById('paramReps').value;const rest=+document.getElementById('paramRest').value||0;if(!session.overrides)session.overrides={};session.overrides[modalData.ex]={reps,rest};saveSession();closeModal();render();return;}
   if(a==='open-add-ex'){openAddExModal('session');return;}
-  if(a==='add-ex'){
-    if(modalData&&modalData.target==='custom')addExToCustom(d.ex);
-    else addExerciseToSession(d.ex);
-    return;
-  }
+  if(a==='add-ex'){if(modalData&&modalData.target==='custom')addExToCustom(d.ex);else addExerciseToSession(d.ex);return;}
   if(a==='add-ex-cat'){if(modalData&&modalData.type==='add-ex'){modalData.catFilter=d.cat;renderAddExModal();}return;}
   if(a==='skip-ex'){skipEx(d.ex);return;}
   if(a==='replace-ex'){openReplaceModal(d.ex);return;}
@@ -1313,15 +1309,8 @@ function handleAction(d,el){
   if(a==='install-pwa'){if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.finally(()=>{deferredInstallPrompt=null;render();});}else{toast('На iPhone: Поделиться → На экран «Домой»');}return;}
   if(a==='add-weight'){const inp=document.getElementById('inWeight');const v=parseFloat(inp&&inp.value);if(!v||v<20||v>300){toast('Введи вес');return;}state.weights.push({d:todayStr(),v});saveState();toast('Вес записан');render();return;}
   if(a==='del-photo'){if(!confirm('Удалить фото?'))return;const id=d.id;state.photos=state.photos.filter(p=>p.id!==id);if(photoCache[id]){URL.revokeObjectURL(photoCache[id]);delete photoCache[id];}deletePhotoBlob(id).catch(()=>{});saveState();toast('Удалено');render();return;}
-  if(a==='view-photo'){
-    const p=state.photos.find(x=>x.id===d.id);if(!p)return;
-    const src=photoCache[p.id];if(!src)return;
-    let host=document.getElementById('modal-host');if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}
-    host.innerHTML=`<div class="lightbox" data-action="close-lightbox"><img src="${src}"><div class="lb-meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div><button class="btn ghost mt" data-action="close-lightbox" style="margin-top:16px">Закрыть</button></div>`;
-    document.body.style.overflow='hidden';return;
-  }
+  if(a==='view-photo'){const p=state.photos.find(x=>x.id===d.id);if(!p)return;const src=photoCache[p.id];if(!src)return;let host=document.getElementById('modal-host');if(!host){host=document.createElement('div');host.id='modal-host';document.body.appendChild(host);}host.innerHTML=`<div class="lightbox" data-action="close-lightbox"><img src="${src}"><div class="lb-meta">${fmtRu(p.date)}${p.note?` · ${esc(p.note)}`:''}</div><button class="btn ghost mt" data-action="close-lightbox" style="margin-top:16px">Закрыть</button></div>`;document.body.style.overflow='hidden';return;}
   if(a==='close-lightbox'){closeModal();return;}
-  // CUSTOM TEMPLATES
   if(a==='new-custom-tpl'){openCustomEditor(null);return;}
   if(a==='edit-custom-tpl'){openCustomEditor(d.id);return;}
   if(a==='edit-custom-from-view'){closeModal();openCustomEditor(d.id);return;}
@@ -1343,12 +1332,7 @@ function handleAction(d,el){
     if(!modalData||!modalData.id)return;
     if(!confirm('Удалить тренировку?'))return;
     delete state.customTemplates[modalData.id];
-    // убрать ссылки на неё в weekOverrides
-    Object.keys(state.weekOverrides).forEach(w=>{
-      const o=state.weekOverrides[w]||{};
-      Object.keys(o).forEach(day=>{if(o[day]===modalData.id)delete o[day];});
-      if(!Object.keys(o).length)delete state.weekOverrides[w];
-    });
+    Object.keys(state.weekOverrides).forEach(w=>{const o=state.weekOverrides[w]||{};Object.keys(o).forEach(day=>{if(o[day]===modalData.id)delete o[day];});if(!Object.keys(o).length)delete state.weekOverrides[w];});
     saveState();closeModal();toast('Удалено');render();return;
   }
 }
@@ -1407,7 +1391,6 @@ document.addEventListener('change',e=>{
     }
     saveState();
     toast(applyAll?'Применено ко всем следующим':'Шаблон обновлён');
-    // перерисовать модалку
     const date=dateForWeekDay(week,day);
     const newId=templateIdForDate(date,day);
     openTemplateModal(newId,date,week,day);
