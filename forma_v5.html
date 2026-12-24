@@ -139,10 +139,10 @@ nav#nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;
 .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
 .stat .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
 .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
-.bar-chart{display:flex;align-items:flex-end;gap:4px;height:90px;padding:20px 0;position:relative}
-.bar-chart .bar{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px;position:relative}
-.bar-chart .bar .lbl{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);white-space:nowrap;font-weight:600}
-.bar-chart .bar .dt{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);white-space:nowrap}
+.bar-chart{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:100px;padding:24px 0 22px;position:relative}
+.bar-chart .bar{width:26px;flex-shrink:0;background:var(--accent);border-radius:8px 8px 0 0;min-height:3px;position:relative;opacity:.9}
+.bar-chart .bar .lbl{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--muted);white-space:nowrap;font-weight:600}
+.bar-chart .bar .dt{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--muted);white-space:nowrap}
 .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .badge{background:var(--elev);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;opacity:.4}
 .badge.unlocked{opacity:1;border-color:var(--accent);background:rgba(79,209,197,.08)}
@@ -194,13 +194,14 @@ const EXERCISES = {
   table_row:{name:'Горизонтальные подтягивания под столом',cat:'spine',eq:'body',knee:'low',flute:'med',alts:['cable_row','band_row'],note:'Корпус ровный'},
   band_pulldown:{name:'Пуловер с резинкой',cat:'spine',eq:'band',knee:'low',flute:'low',alts:['lat_pulldown'],note:'Прямые руки'},
   superman:{name:'Лодочка',cat:'core',eq:'body',knee:'low',flute:'low',alts:['superman'],note:'Не запрокидывай голову'},
+  hyperextension:{name:'Гиперэкстензия',cat:'spine',eq:'gym',knee:'low',flute:'low',alts:['superman','glute_bridge'],note:'Скамья/тренажёр. Спина ровная, без переразгибания в пояснице.',cheat:'Таз в опоре, движение за счёт ягодиц и задней поверхности бедра. Не запрокидывать голову, не разгибаться до «замка» в пояснице. Вниз — медленно.'},
   dead_bug:{name:'Мёртвый жук',cat:'core',eq:'body',knee:'low',flute:'low',alts:['plank'],note:'Подкрути таз чуть на себя'},
   cat_cow:{name:'Кошка-корова',cat:'mobility',eq:'body',knee:'low',flute:'low',alts:['cat_cow'],note:'10 медленных повторов'},
   goblet_squat:{name:'Кубковые приседания',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['bodyweight_squat'],note:'Поддерживающий объём'},
   leg_press:{name:'Жим ногами',cat:'legs',eq:'gym',knee:'med',flute:'low',alts:['goblet_squat'],note:'Пятки не отрывать, колени ровно'},
   rdl:{name:'Румынская тяга с гантелями',cat:'legs',eq:'gym',knee:'low',flute:'low',alts:['glute_bridge'],note:'Спина ровная, движение от таза'},
-  glute_bridge:{name:'Ягодичный мостик',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge_one'],note:'Пауза 1 сек в верхней точке'},
-  glute_bridge_one:{name:'Ягодичный мостик на одной ноге',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge'],note:'Таз ровный'},
+  glute_bridge:{name:'Ягодичный мостик',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge_one','hyperextension'],note:'Пауза 1 сек в верхней точке'},
+  glute_bridge_one:{name:'Ягодичный мостик на одной ноге',cat:'legs',eq:'body',knee:'low',flute:'low',alts:['glute_bridge', 'hyperextension'],note:'Таз ровный'},
   lunge:{name:'Выпады на месте',cat:'legs',eq:'body',knee:'med',flute:'low',alts:['reverse_lunge'],note:'Баланс и стабильность коленей'},
   reverse_lunge:{name:'Выпады назад',cat:'legs',eq:'body',knee:'med',flute:'low',alts:['lunge','bulgarian'],note:'Колено не уходит за носок'},
   bulgarian:{name:'Болгарские выпады',cat:'legs',eq:'body',knee:'med',flute:'low',alts:['reverse_lunge'],note:'Опора на стул'},
@@ -785,7 +786,12 @@ function renderPlan(){
 // ============ WORKOUT ============
 function getEntryConfig(exId){
   const tpl=getTpl(session.templateId);
-  const tplEx=tpl&&tpl.exercises.find(x=>x.ex===exId);
+  let tplEx=tpl&&tpl.exercises.find(x=>x.ex===exId);
+  if(!tplEx&&session.replaced){
+    for(const [oldId,newId] of Object.entries(session.replaced)){
+      if(newId===exId){tplEx=tpl.exercises.find(x=>x.ex===oldId);break;}
+    }
+  }
   const extra=(session.extra||[]).find(x=>x.ex===exId);
   const base=extra||tplEx;
   if(!base)return null;
@@ -833,8 +839,11 @@ function renderWorkout(){
   if(!tpl)return `<div class="empty">Шаблон не найден.<br><button class="btn primary mt" data-action="abort-workout">К сегодня</button></div>`;
   const elapsed=Math.floor((Date.now()-session.startedAt)/1000);
   const entries=[];
-  tpl.exercises.forEach(ex=>{if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:false});});
-  (session.extra||[]).forEach(ex=>{if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:true});});
+tpl.exercises.forEach(ex=>{
+  const effEx=(session.replaced&&session.replaced[ex.ex])||ex.ex;
+  if(session.sets.some(s=>s.ex===effEx))entries.push({...ex,ex:effEx,isExtra:false});
+});
+(session.extra||[]).forEach(ex=>{if(session.sets.some(s=>s.ex===ex.ex))entries.push({...ex,isExtra:true});});
 
   let h=`<div class="row between mb"><div><div style="font-size:20px;font-weight:600">${esc(tpl.name)}</div><div class="muted xs">${esc(tpl.focus||'')}</div></div><div class="row gap"><span class="muted small" id="elapsed">${fmtTime(elapsed)}</span><button class="btn sm ghost" data-action="abort-workout">✕</button></div></div>`;
 
@@ -1002,7 +1011,7 @@ function makeSession(tplId){
   const w=weekNum();
   const tpl=getTpl(tplId);
   const m=weekMode(w);
-  const s={templateId:tplId,templateTitle:tpl.name,templateName:tpl.name,date:todayStr(),startedAt:Date.now(),week:w,mode:m,warmupDone:false,sets:[],extra:[],overrides:{},feel:null,note:'',light:false,isGroup:false};
+  const s={templateId:tplId,templateTitle:tpl.name,templateName:tpl.name,date:todayStr(),startedAt:Date.now(),week:w,mode:m,warmupDone:false,sets:[],extra:[],overrides:{},replaced:{},feel:null,note:'',light:false,isGroup:false};
   tpl.exercises.forEach(ex=>{
     let sets=ex.sets;
     if(w<=2&&sets>=3)sets=2;
@@ -1035,13 +1044,23 @@ function doReplace(oldId,newId){
   const oldSets=session.sets.filter(s=>s.ex===oldId);
   const oldCfg=getEntryConfig(oldId)||defaultExConfig(newId);
   session.sets=session.sets.filter(s=>s.ex!==oldId);
-  if(session.extra)session.extra=session.extra.filter(x=>x.ex!==oldId);
-  if(!session.extra)session.extra=[];
-  const newEntry={ex:newId,sets:oldSets.length||oldCfg.sets,reps:oldCfg.reps,rest:oldCfg.rest,note:EXERCISES[newId].note};
-  session.extra.push(newEntry);
-  const isTime=exRepsIsTime(newEntry.reps);
+  if(!session.replaced)session.replaced={};
+  const tpl=getTpl(session.templateId);
+  const isReplacementValue=Object.values(session.replaced).includes(oldId);
+  const isTemplateEx=tpl&&tpl.exercises.some(x=>x.ex===oldId);
+  if(isReplacementValue){
+    for(const k in session.replaced){if(session.replaced[k]===oldId)session.replaced[k]=newId;}
+  } else if(isTemplateEx){
+    session.replaced[oldId]=newId;
+  } else {
+    if(session.extra)session.extra=session.extra.filter(x=>x.ex!==oldId);
+    if(!session.extra)session.extra=[];
+    session.extra.push({ex:newId,sets:oldSets.length||oldCfg.sets,reps:oldCfg.reps,rest:oldCfg.rest,note:EXERCISES[newId].note});
+  }
+  const isTime=exRepsIsTime(oldCfg.reps);
   const count=oldSets.length||1;
-  for(let i=0;i<count;i++)session.sets.push({ex:newId,idx:i,weight:'',reps:isTime?'':newEntry.reps.split('-')[0].split(' ')[0],done:false});
+  const repsLower=isTime?'':(oldCfg.reps.split('-')[0].split(' ')[0]||'10');
+  for(let i=0;i<count;i++)session.sets.push({ex:newId,idx:i,weight:'',reps:repsLower,done:false});
   saveSession();closeModal();render();
 }
 
