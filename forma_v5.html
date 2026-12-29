@@ -833,6 +833,27 @@ function addExerciseToSession(exId){
   for(let i=0;i<cfg.sets;i++)session.sets.push({ex:exId,idx:i,weight:'',reps,done:false});
   saveSession();closeModal();render();toast('Добавлено');
 }
+function getPrevSetsForEx(exId){
+  if(!state.sessions||!state.sessions.length)return null;
+  for(let i=state.sessions.length-1;i>=0;i--){
+    const s=state.sessions[i];
+    if(!s.sets)continue;
+    const sets=s.sets.filter(x=>x.ex===exId&&(x.done||(x.weight&&x.weight!=='')||(x.reps&&x.reps!=='')));
+    if(sets.length)return {date:s.date,sets:sets};
+  }
+  return null;
+}
+function formatPrevSets(prev,isTime){
+  if(!prev||!prev.sets.length)return '';
+  return prev.sets.map(s=>{
+    const w=(s.weight||'').toString().trim();
+    const r=(s.reps||'').toString().trim();
+    if(w&&r)return `${w}×${r}`;
+    if(w)return w;
+    if(r)return r;
+    return '—';
+  }).join(' · ');
+}
 function renderWorkout(){
   if(!session)return `<div class="empty">Нет активной тренировки.<br><button class="btn primary mt" data-nav="today">К сегодня</button></div>`;
   const tpl=getTpl(session.templateId);
@@ -849,20 +870,25 @@ tpl.exercises.forEach(ex=>{
 
   h+=`<div class="warmup-card ${session.warmupDone?'done':''}"><div class="row between"><div style="font-weight:600">Разминка 7–10 мин</div><button class="check ${session.warmupDone?'on':''}" data-action="toggle-warmup">${session.warmupDone?'✓':''}</button></div><ul class="warmup-list"><li>Вращения кистями, локтями, плечами</li><li>Грудной отдел, мягкие наклоны шеи</li><li>«Кошка-корова» / круги тазом</li><li>10–15 полуприседов + 3–5 мин ходьбы</li><li>Для флейтистки: наружная ротация 2×12–15, «раскрыть–сжать» кисть 1–2 мин</li></ul></div>`;
 
-  entries.forEach((entry,exIdx)=>{
+entries.forEach((entry,exIdx)=>{
     const e=EXERCISES[entry.ex];
     const cfg=getEntryConfig(entry.ex)||entry;
     const sets=session.sets.filter(s=>s.ex===entry.ex);
     const allDone=sets.length&&sets.every(s=>s.done);
     const isTime=exRepsIsTime(cfg.reps);
     const note=entry.note||e.note;
-    h+=`<div class="ex-card ${allDone?'done':''}"><div class="row between"><div class="grow"><div style="font-weight:600">${exIdx+1}. ${esc(e.name)}</div><div class="xs muted mt">${sets.length}×${esc(cfg.reps)}${cfg.rest?` · отдых ${cfg.rest}с`:''}</div>${note?`<div class="xs muted">${esc(note)}</div>`:''}</div></div><div class="sets">`;
+    const prev=getPrevSetsForEx(entry.ex);
+    const prevHtml=prev&&prev.sets.length?`<div class="xs" style="color:var(--accent);margin-top:3px">↺ ${fmtRu(prev.date)}: ${esc(formatPrevSets(prev,isTime))}</div>`:'';
+    h+=`<div class="ex-card ${allDone?'done':''}"><div class="row between"><div class="grow"><div style="font-weight:600">${exIdx+1}. ${esc(e.name)}</div><div class="xs muted mt">${sets.length}×${esc(cfg.reps)}${cfg.rest?` · отдых ${cfg.rest}с`:''}</div>${note?`<div class="xs muted">${esc(note)}</div>`:''}${prevHtml}</div></div><div class="sets">`;
     sets.forEach(s=>{
       const idx=session.sets.indexOf(s);
-      h+=`<div class="set-row ${s.done?'done':''}"><span class="sn">${s.idx+1}</span>${isTime?``:`<input class="num" type="text" inputmode="decimal" placeholder="вес" value="${esc(s.weight||'')}" data-set-weight="${idx}">`}${isTime?``:`<span class="xs muted">×</span>`}<input class="num" type="text" placeholder="${isTime?'сек/мин':'повт'}" value="${esc(s.reps||'')}" data-set-reps="${idx}"><div class="grow"></div><button class="check ${s.done?'on':''}" data-action="toggle-set" data-idx="${idx}">${s.done?'✓':''}</button></div>`;
+      const ps=prev&&prev.sets?prev.sets.find(x=>x.idx===s.idx):null;
+      const wPh=ps&&ps.weight&&ps.weight!==''?String(ps.weight):'вес';
+      const rPh=ps&&ps.reps&&ps.reps!==''?String(ps.reps):(isTime?'сек/мин':'повт');
+      h+=`<div class="set-row ${s.done?'done':''}"><span class="sn">${s.idx+1}</span>${isTime?``:`<input class="num" type="text" inputmode="decimal" placeholder="${esc(wPh)}" value="${esc(s.weight||'')}" data-set-weight="${idx}">`}${isTime?``:`<span class="xs muted">×</span>`}<input class="num" type="text" placeholder="${esc(rPh)}" value="${esc(s.reps||'')}" data-set-reps="${idx}"><div class="grow"></div><button class="check ${s.done?'on':''}" data-action="toggle-set" data-idx="${idx}">${s.done?'✓':''}</button></div>`;
     });
     h+=`</div><div class="row gap mt"><button class="btn sm ghost grow" data-action="add-set" data-ex="${entry.ex}">＋ подход</button><button class="btn sm ghost grow" data-action="remove-set" data-ex="${entry.ex}">－ подход</button></div><div class="row gap mt"><button class="btn sm ghost grow" data-action="replace-ex" data-ex="${entry.ex}">Заменить</button><button class="btn sm ghost grow" data-action="skip-ex" data-ex="${entry.ex}">Пропустить</button><button class="btn sm ghost grow" data-action="edit-ex-params" data-ex="${entry.ex}">Параметры</button></div></div>`;
-  });
+});
 
   h+=`<button class="btn ghost block mt" data-action="open-add-ex">＋ Добавить упражнение</button><button class="btn primary block mt" data-action="finish-workout">Завершить тренировку</button><div style="height:20px"></div>`;
   return h;
